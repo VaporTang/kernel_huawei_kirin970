@@ -995,7 +995,6 @@ static ssize_t ffs_epfile_io(struct file *file, struct ffs_io_data *io_data)
 	} else if (!io_data->aio) {
 		DECLARE_COMPLETION_ONSTACK(done);
 		bool interrupted = false;
-		int ep_status;
 
 		req = ep->req;
 		req->buf      = data;
@@ -1024,11 +1023,11 @@ static ssize_t ffs_epfile_io(struct file *file, struct ffs_io_data *io_data)
 
 		if (interrupted)
 			ret = -EINTR;
-		else if (io_data->read && ep_status > 0)
-			ret = __ffs_epfile_read_data(epfile, data, ep_status,
+		else if (io_data->read && ep->status > 0)
+			ret = __ffs_epfile_read_data(epfile, data, ep->status,
 						     &io_data->data);
 		else
-			ret = ep_status;
+			ret = ep->status;
 		goto error_mutex;
 	} else if (!(req = usb_ep_alloc_request(ep->ep, GFP_ATOMIC))) {
 		ret = -ENOMEM;
