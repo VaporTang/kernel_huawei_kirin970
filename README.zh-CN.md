@@ -25,9 +25,25 @@ JOBS=4 bash ci/build-snow.sh
 (cd out/snow && sha256sum -c SHA256SUMS)
 ```
 
-[构建脚本](ci/build-snow.sh) 使用 merge_kirin970_defconfig，添加 +community 版本后缀，并检查 CFC、FunctionFS 和 gzip 完整性。构建时间默认取提交时间，可通过 SOURCE_DATE_EPOCH 指定。若旧构建遗留空的 cfc_data.c，请换用干净输出目录。
+根目录 build.sh 调用同一个[构建脚本](ci/build-snow.sh)，使用 merge_kirin970_defconfig，默认采用提交时间。请使用干净的 Git 工作树。切换提交、版本通道或 SOURCE_DATE_EPOCH 时先将 out/ 移到别处，防止旧时间戳混入。运行 `python3 ci/test_snow.py -v` 可以单独测试打包逻辑。
 
-[GitHub Actions](.github/workflows/snow.yml) 在推送到 snow、向 snow 提交 PR 或手动触发时运行。推送和手动构建成功后保留 Image.gz、kernel.config、kernel.release 和 SHA256SUMS 共 14 天。Image.gz 仅含压缩的 ARM64 内核，缺少 Android 启动头。流程不会自动发布版本或部署。
+## 社区版本
+
+[ci/VERSION](ci/VERSION) 保存下一目标版本，采用主版本、次版本和修订号三段数字。变更记入 [CHANGELOG.md](CHANGELOG.md)。保留原作者 v1.0 和 v2.0 标签。
+
+| 构建来源 | 目标版本为 2.0.1 时的示例 |
+| --- | --- |
+| 普通分支或 PR | 2.0.1-dev.g0123456789ab |
+| 标签 snow-v2.0.1-rc.1 | 2.0.1-rc.1.g0123456789ab |
+| 标签 snow-v2.0.1 | 2.0.1.g0123456789ab |
+
+末尾 12 位十六进制字符标识源码提交。文件名和 kernel.release 中 +community. 后的版本对应。标签必须匹配版本文件。本地复现标签构建时，将 RELEASE_TAG 设为指向当前 HEAD 的已有标签。完成正式标签后，继续开发前先推进目标版本。标签不会自动发布 GitHub Release。
+
+## 打包与校验
+
+[自动构建](.github/workflows/snow.yml)覆盖 snow 推送、PR、snow-v* 标签和手动触发。除 PR 外，成功的构建保留 out/snow/ 产物 14 天。外层 SHA256SUMS 覆盖两个 ZIP 和原始 Image.gz、kernel.config、kernel.release。两个 ZIP 请分目录解压并各自校验内部 SHA256SUMS。ZIP 仅作分发，不包含 Recovery 安装程序。
+
+每包包含一个未签名的独立内核 .img、manifest.json、kernel.config、kernel.release、COPYING 和校验表。两包共用内核载荷。enforcing 请求启用 SELinux 强制执行，permissive 会放宽保护，仅供受控兼容性测试。Android 9 与 2019-11 是沿用的历史头字段，不能据此判断当前补丁水平。校验值用于检测损坏，不能认证发布者。流程不会自动刷写或部署。
 
 ## 参与维护
 

@@ -25,9 +25,25 @@ JOBS=4 bash ci/build-snow.sh
 (cd out/snow && sha256sum -c SHA256SUMS)
 ```
 
-The [build script](ci/build-snow.sh) selects merge_kirin970_defconfig, adds a +community suffix, and checks CFC, FunctionFS and gzip integrity. The timestamp defaults to the commit time. Set SOURCE_DATE_EPOCH to override it. If an old build left an empty cfc_data.c, start with a clean output directory.
+The root build.sh calls the same [build script](ci/build-snow.sh). It uses merge_kirin970_defconfig and defaults to the commit time. A clean Git checkout is required. Move out/ aside if you change commits, version channels or SOURCE_DATE_EPOCH. This avoids stale generated timestamps. Run `python3 ci/test_snow.py -v` to test packaging without a kernel build.
 
-[Actions](.github/workflows/snow.yml) runs on pushes and pull requests targeting snow, and on manual dispatch. Successful non-PR builds retain Image.gz, kernel.config, kernel.release and SHA256SUMS for 14 days. Image.gz is a compressed ARM64 kernel without an Android boot header. No release or deployment is automated.
+## Community versions
+
+[ci/VERSION](ci/VERSION) contains the next MAJOR.MINOR.PATCH target. Keep [CHANGELOG.md](CHANGELOG.md) up to date. The upstream v1.0 and v2.0 tags remain untouched.
+
+| Build input | Example when the target is 2.0.1 |
+| --- | --- |
+| Branch or PR | 2.0.1-dev.g0123456789ab |
+| Tag snow-v2.0.1-rc.1 | 2.0.1-rc.1.g0123456789ab |
+| Tag snow-v2.0.1 | 2.0.1.g0123456789ab |
+
+The 12 hex digits identify the source commit. The same version appears in filenames and kernel.release after +community. Tags must match the version file. To reproduce a tag locally set RELEASE_TAG to an existing tag pointing at HEAD. After a final tag, advance the target before further development. Tags do not publish GitHub Releases.
+
+## Packages
+
+[Actions](.github/workflows/snow.yml) runs for snow pushes and PRs, snow-v* tags and manual requests. Successful non-PR runs retain out/snow/ for 14 days. The outer SHA256SUMS covers both ZIPs and the raw Image.gz, kernel.config and kernel.release. Check the inner SHA256SUMS in each separately extracted ZIP. ZIPs are transport archives without recovery installers.
+
+Each archive includes one unsigned, kernel-only .img, manifest.json, kernel.config, kernel.release, COPYING and checksums. Both profiles use the same payload. The enforcing profile requests SELinux enforcement. The permissive profile relaxes enforcement and is for controlled compatibility tests only. The Android 9 and 2019-11 values are inherited header fields and convey no current patch guarantee. Checksums detect corruption and provide no publisher authentication. No flashing or deployment is automated.
 
 ## Contributing
 
