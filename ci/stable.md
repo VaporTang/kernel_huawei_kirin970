@@ -101,3 +101,5 @@ Omit the unused second vmx/vmx.c source introduced here and deleted in 4.9.215.
 Keep Huawei USB quirks and the conditional iSCSI task path. Align ext4 writeback locking and its get_context callback with the vendor signature. Include the prerequisite stable ALSA priority-queue API. Bound RAM disk minors including dynamic Huawei IDs. xt_bpf already checks the length. Skip absent Intel reload, rk808 regulator and objtool sources and the transient x86 file omitted in 4.9.214.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.214-215.xz) SHA-256 `0de1bae910efc29b44620031044e64704f8f970f578005ad9fdbc4268729e7e9`
+
+**4.9.215 follow-up.** Use the corrected build after 8b2d4ea12. Only the eCryptfs tag 1 cleanup correction from [4.9.216](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.215-216.xz) is included early. Skip this already applied hunk on the next port.
