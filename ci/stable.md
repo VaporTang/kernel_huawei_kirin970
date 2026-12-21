@@ -146,3 +146,9 @@ Apply only the power_supply_core.c unwind hunk from
 [4.9.337](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.336-337.xz).
 The kernel version remains 4.9.220. Check for this prior fix at 4.9.337.
 No charging policy or current limit is changed.
+
+## 4.9.221 · Kirin 970 ARM64
+
+Keep HiSilicon vmalloc hooks and existing overflow helpers. Check the new pgoff argument at both callers. Use chip_good for timeout and completion of the buffered write. Adapt the remoteproc vring index. Defer objtool changes because INSN_BUG and orc_dump.c are absent.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.220-221.xz) SHA-256 `61cb3c130a5d87c15c7ddebf10f44f696d914b1721eb82dfddb1a65e326ef8a9`
