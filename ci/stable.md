@@ -42,3 +42,9 @@ Apply both upstream paths directly, including the SO_MARK revert in net/core/soc
 Retain task and stack cleanup on ARM64 secondary boot failure. Keep the vendor MicroBlaze strip rule. Adapt FEC runtime PM to the local IPG clock lifecycle and release the netdev last. Merge mlx5 debugfs setup. Two absent regulator drivers (Palmas and TPS65910) are outside the port.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.205-206.xz) SHA-256 `6a5882e95ff5fa934d322bcc2bee6501f2002085a93617de7852a07b3de48adc`
+
+## 4.9.207 · Kirin 970 ARM64
+
+Keep the single configfs lock initialization from 4.9.201. Adapt UAS capacity flags, thermal polling and TCP SACK accounting to the vendor branches. Apply the x86 shared MSR update only. The TAA helper and the s390 zfcp helper are absent.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.206-207.xz) SHA-256 `b8934da102a3b95bcb59a1a4f9ea16799d69943f4e0f6aaa4f5bd47c105a0c1c`
