@@ -777,6 +777,7 @@ static int mce_no_way_out(struct mce *m, char **msg, unsigned long *validp,
 				quirk_no_way_out(i, m, regs);
 		}
 
+		m->bank = i;
 		if (mce_severity(m, mca_cfg.tolerant, &tmp, true) >= MCE_PANIC_SEVERITY) {
 			*msg = tmp;
 			ret = 1;

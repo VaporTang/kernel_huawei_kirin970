@@ -48,3 +48,9 @@ Retain task and stack cleanup on ARM64 secondary boot failure. Keep the vendor M
 Keep the single configfs lock initialization from 4.9.201. Adapt UAS capacity flags, thermal polling and TCP SACK accounting to the vendor branches. Apply the x86 shared MSR update only. The TAA helper and the s390 zfcp helper are absent.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.206-207.xz) SHA-256 `b8934da102a3b95bcb59a1a4f9ea16799d69943f4e0f6aaa4f5bd47c105a0c1c`
+
+## 4.9.208 · Kirin 970 ARM64
+
+Preserve HiSilicon pinned timer state in the WRITE_ONCE updates and clear the UFS descriptor before unlocking. Adapt Btrfs replay cleanup, iSCSI task reassignment and the existing eSDHC quirk. Tegra SLINK already pairs runtime prepare/enable with disable/unprepare. Skip absent powerpc security, max8907 regulator and objtool opcode sources.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.207-208.xz) SHA-256 `28441f58e1ee63eb21c7a8c6491ae126922f653fbb1e4949cbfb5fb196c66bf1`
