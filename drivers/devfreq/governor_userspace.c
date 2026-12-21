@@ -106,6 +106,10 @@ static int userspace_init(struct devfreq *devfreq)
 	devfreq->data = data;
 
 	err = sysfs_create_group(&devfreq->dev.kobj, &dev_attr_group);
+	if (err) {
+		devfreq->data = NULL;
+		kfree(data);
+	}
 out:
 	return err;
 }

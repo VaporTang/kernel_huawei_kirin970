@@ -54,3 +54,10 @@ Keep the single configfs lock initialization from 4.9.201. Adapt UAS capacity fl
 Preserve HiSilicon pinned timer state in the WRITE_ONCE updates and clear the UFS descriptor before unlocking. Adapt Btrfs replay cleanup, iSCSI task reassignment and the existing eSDHC quirk. Tegra SLINK already pairs runtime prepare/enable with disable/unprepare. Skip absent powerpc security, max8907 regulator and objtool opcode sources.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.207-208.xz) SHA-256 `28441f58e1ee63eb21c7a8c6491ae126922f653fbb1e4949cbfb5fb196c66bf1`
+
+## 4.9.209 · Kirin 970 ARM64
+
+Keep HiSilicon LB mappings while changing ARM64 execute-only semantics. Pair devfreq list initialization with safe error removal and release via device references only. No immutable governor branch here. Adapt Telit to the pointer-based blacklist and check replay operation counts inline in nfsd. Skip absent ab8500 and rn5t618 regulators.
+Do not stop an unstarted governor. Undo userspace and Mali allocations on failed sysfs setup.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.208-209.xz) SHA-256 `30239deaecb4621c0d9b56c05fcb41799435b879e3e1a43dae5428e3e000a7f8`

@@ -3005,6 +3005,7 @@ nfsd4_sequence(struct svc_rqst *rqstp,
 	       struct nfsd4_compound_state *cstate,
 	       struct nfsd4_sequence *seq)
 {
+	struct nfsd4_compoundargs *argp = rqstp->rq_argp;
 	struct nfsd4_compoundres *resp = rqstp->rq_resp;
 	struct xdr_stream *xdr = &resp->xdr;
 	struct nfsd4_session *session;
@@ -3058,6 +3059,12 @@ nfsd4_sequence(struct svc_rqst *rqstp,
 	if (status == nfserr_replay_cache) {
 		status = nfserr_seq_misordered;
 		if (!(slot->sl_flags & NFSD4_SLOT_INITIALIZED))
+			goto out_put_session;
+		/* Only an error reply may have fewer operations. */
+		status = nfserr_seq_false_retry;
+		if (slot->sl_opcnt > argp->opcnt ||
+		    (slot->sl_opcnt < argp->opcnt &&
+		     !slot->sl_status))
 			goto out_put_session;
 		cstate->slot = slot;
 		cstate->session = session;

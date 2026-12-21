@@ -558,11 +558,6 @@ static int devfreq_notifier_call(struct notifier_block *nb, unsigned long type,
 static void _remove_devfreq(struct devfreq *devfreq)
 {
 	mutex_lock(&devfreq_list_lock);
-	if (IS_ERR(find_device_devfreq(devfreq->dev.parent))) {
-		mutex_unlock(&devfreq_list_lock);
-		dev_warn(&devfreq->dev, "releasing devfreq which doesn't exist\n");
-		return;
-	}
 	list_del(&devfreq->node);
 	mutex_unlock(&devfreq_list_lock);
 
@@ -634,6 +629,7 @@ struct devfreq *devfreq_add_device(struct device *dev,
 	devfreq->dev.parent = dev;
 	devfreq->dev.class = devfreq_class;
 	devfreq->dev.release = devfreq_dev_release;
+	INIT_LIST_HEAD(&devfreq->node);
 	devfreq->profile = profile;
 	strncpy(devfreq->governor_name, governor_name, DEVFREQ_NAME_LEN);
 	devfreq->previous_freq = profile->initial_freq;
@@ -684,6 +680,8 @@ struct devfreq *devfreq_add_device(struct device *dev,
 	if (err) {
 		dev_err(dev, "%s: Unable to start governor for the device\n",
 			__func__);
+		/* A failed START has no matching STOP in dev_release. */
+		devfreq->governor = NULL;
 		goto err_init;
 	}
 	mutex_unlock(&devfreq_list_lock);
@@ -691,13 +689,13 @@ struct devfreq *devfreq_add_device(struct device *dev,
 	return devfreq;
 
 err_init:
-	list_del(&devfreq->node);
+	list_del_init(&devfreq->node);
 	mutex_unlock(&devfreq_list_lock);
 
 	device_unregister(&devfreq->dev);
+	return ERR_PTR(err);
 err_dev:
-	if (devfreq)
-		kfree(devfreq);
+	put_device(&devfreq->dev);
 err_out:
 	return ERR_PTR(err);
 }
@@ -1061,15 +1059,14 @@ static ssize_t available_governors_show(struct device *d,
 					struct device_attribute *attr,
 					char *buf)
 {
-	struct devfreq *df = to_devfreq(d);
+	struct devfreq_governor *governor;
 	ssize_t count = 0;
 
 	mutex_lock(&devfreq_list_lock);
 
-	struct devfreq_governor *governor;
 	list_for_each_entry(governor, &devfreq_governor_list, node)
-			count += scnprintf(&buf[count], (PAGE_SIZE - count - 2),
-					   "%s ", governor->name);
+		count += scnprintf(&buf[count], (PAGE_SIZE - count - 2),
+				   "%s ", governor->name);
 	mutex_unlock(&devfreq_list_lock);
 
 	/* Truncate the trailing space */
