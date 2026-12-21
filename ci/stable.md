@@ -116,3 +116,10 @@ Reviewed vendor context for TUN writability, Intel RX workqueue failure, huge-pa
 Apply the ACPI watchdog opt-out at both vendor entry points. Use the batched classid helper for both task flows with rescheduling after unlocking. Preserve the local batman-adv context.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.216-217.xz) SHA-256 `a57009ea761c8db19333e0864f4d170f188ade78ed6050757b2584f400cdeb6c`
+
+## 4.9.218 · Kirin 970 ARM64
+
+Preserve the Huawei SMP stop interval and SLUB sanitizer, using the same freelist snapshot as the compare-exchange. Keep find_vmap_area and the local SCSI limit annotation. Map four USB serial entries to local interface masks. TILE has a legacy vmalloc helper outside ARM64 coverage.
+The x86 VMX call uses the local emulate_instruction helper.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.217-218.xz) SHA-256 `3624325a1e755c5ca4ee23f3a681c9fe1da2f4a1a2a6a43ad1cc10b3363d188f`
