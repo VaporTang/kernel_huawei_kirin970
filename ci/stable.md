@@ -208,3 +208,9 @@ The vendor kernel/kprobes.c has a truncated duplicate prefix and raw line number
 Free both local USB test allocations and keep swap preload within GFP_RECLAIM_MASK. Preserve the Huawei SLUB debug loop and include the matching pointer correction from Linux 4.9.236 (patch-4.9.235-236.xz, mm/slub.c only). Pass the caller freelist by address to isolate a corrupted chain before stage two.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.229-230.xz) SHA-256 `0d2292ec8c4b5a5391bdd21ba5e5a930870523a6e79e181a6e3f3065b0ad4bef`
+
+## 4.9.231 · Kirin 970 ARM64
+
+Keep the MPTCP socket reset while using cgroup_sk_clone. Drop the previous L2TP destination before transmit and retain ICMP fields in the local flow setup. Pair EG95 QMI interface 4 with the local option blacklist, add the GM500 IDs and retain partial drain handling. Defer the x86 cache bits assignment as the local cpuinfo_x86 lacks that field.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.230-231.xz) SHA-256 `7b0668ce1bede7d632d3cc7737ca7446f84fb9adc5489819dea8721a81223a2e`
