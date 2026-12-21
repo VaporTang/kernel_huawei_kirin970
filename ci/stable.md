@@ -30,3 +30,9 @@ Keep the HiSilicon SPI guard around the OF warning. Snow F2FS already restores U
 Guard vDSO generation for external modules without removing the kpatch guard. Adapt three USB serial IDs to Snow's reserved-interface bitmap and merge OCFS2 read cleanup. Three F2FS changes were already present. Defer the missing PowerPC and x86 mitigation prerequisites and associated documentation, absent Keystone host and objtool generator, and the ASUS WMI series that depends on a newer quirk table.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.203-204.xz) SHA-256 `3907487f78a43cca61cf2d7478955ef461000a630d2c298a0ac3dd0de18354c4`
+
+## 4.9.205 · Kirin 970 ARM64
+
+Apply both upstream paths directly, including the SO_MARK revert in net/core/sock.c. The CAP_NET_ADMIN check is retained. All prior Kirin-specific exclusions still apply.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.204-205.xz) SHA-256 `6402af934925b9ed4fceefe84c53e6ab8c4138c6842410e869957e1e2a63e0e8`
