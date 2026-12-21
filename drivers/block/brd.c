@@ -585,7 +585,7 @@ static struct kobject *brd_probe(dev_t dev, int *part, void *data)
 static int brd_get_avail_id(void)
 {
 	struct brd_device *brd = NULL;
-	int minor_limit = 1UL << MINORBITS;
+	int minor_limit = (1UL << MINORBITS) / max_part;
 	unsigned int occupied;
 	int i;
 
@@ -614,7 +614,7 @@ int brd_create(unsigned int size)
 	mutex_lock(&brd_devices_mutex);
 
 	id = brd_get_avail_id();
-	if (id == (1UL << MINORBITS)) {
+	if (id < 0) {
 		mutex_unlock(&brd_devices_mutex);
 		return -1;
 	}
@@ -659,6 +659,25 @@ int brd_delete(int nr)
 }
 #endif
 
+static inline void brd_check_and_reset_par(void)
+{
+	if (unlikely(max_part <= 0))
+		max_part = 1;
+
+	/*
+	 * make sure 'max_part' can be divided exactly by (1U << MINORBITS),
+	 * otherwise, it is possible to get same dev_t when adding partitions.
+	 */
+	if (max_part <= DISK_MAX_PARTS && (1U << MINORBITS) % max_part)
+		max_part = 1UL << fls(max_part);
+
+	if (max_part > DISK_MAX_PARTS) {
+		pr_info("brd: max_part can't be larger than %d, reset max_part = %d.\n",
+			DISK_MAX_PARTS, DISK_MAX_PARTS);
+		max_part = DISK_MAX_PARTS;
+	}
+}
+
 static int __init brd_init(void)
 {
 	struct brd_device *brd, *next;
@@ -679,11 +698,12 @@ static int __init brd_init(void)
 	 *	dynamically.
 	 */
 
+	brd_check_and_reset_par();
+	if (rd_nr < 0 || rd_nr > (1U << MINORBITS) / max_part)
+		return -EINVAL;
+
 	if (register_blkdev(RAMDISK_MAJOR, "ramdisk"))
 		return -EIO;
-
-	if (unlikely(!max_part))
-		max_part = 1;
 
 	for (i = 0; i < rd_nr; i++) {
 		brd = brd_alloc(i);

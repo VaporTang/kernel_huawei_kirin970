@@ -95,3 +95,9 @@ Use the vendor backing_dev_info pointer while initializing the DM request handle
 Omit the unused second vmx/vmx.c source introduced here and deleted in 4.9.215.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.213-214.xz) SHA-256 `1f3023c0e8a1b98eeb192812b8f94590142095f860afec4697cf0c20d93dc8f1`
+
+## 4.9.215 · Kirin 970 ARM64
+
+Keep Huawei USB quirks and the conditional iSCSI task path. Align ext4 writeback locking and its get_context callback with the vendor signature. Include the prerequisite stable ALSA priority-queue API. Bound RAM disk minors including dynamic Huawei IDs. xt_bpf already checks the length. Skip absent Intel reload, rk808 regulator and objtool sources and the transient x86 file omitted in 4.9.214.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.214-215.xz) SHA-256 `0de1bae910efc29b44620031044e64704f8f970f578005ad9fdbc4268729e7e9`
