@@ -28,6 +28,17 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def release_prefix():
+    source = (ROOT / "Makefile").read_text()
+    numbers = []
+    for key in ("VERSION", "PATCHLEVEL", "SUBLEVEL"):
+        fields = re.findall(rf"^{key}[ \t]*=[ \t]*([0-9]+)[ \t]*$", source, re.M)
+        require(len(fields) == 1, "missing or ambiguous " + key)
+        numbers.append(fields[0])
+    require(numbers[:2] == ["4", "9"], "expected the 4.9 kernel series")
+    return ".".join(numbers) + "-Miku-Snow+community."
+
+
 def version(base, commit, tag=""):
     require(re.fullmatch(r"(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2}", base, re.ASCII),
             "ci/VERSION must be MAJOR.MINOR.PATCH")
@@ -39,7 +50,7 @@ def version(base, commit, tag=""):
     else:
         label = base + "-dev"
     result = label + ".g" + commit[:12]
-    require(len("4.9.200-Miku-Snow+community." + result) <= 64, "kernel release too long")
+    require(len(release_prefix() + result) <= 64, "kernel release too long")
     return result
 
 
@@ -100,7 +111,7 @@ def package(folder, label, commit, epoch):
     payload = kernel.read_bytes()
     raw = gzip.decompress(payload)
     release = (folder / "kernel.release").read_text().strip()
-    require(release == "4.9.200-Miku-Snow+community." + label, "wrong release file")
+    require(release == release_prefix() + label, "wrong release file")
     require(raw[56:60] == b"ARM\x64" and b"Linux version " + release.encode() + b" " in raw,
             "not the expected ARM64 build")
     config = (folder / "kernel.config").read_bytes()

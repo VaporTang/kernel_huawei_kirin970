@@ -42,7 +42,7 @@ class SnowTests(unittest.TestCase):
 
     def test_packages(self):
         label = snow.version("2.0.1", SHA)
-        release = "4.9.200-Miku-Snow+community." + label
+        release = snow.release_prefix() + label
         config = b"CONFIG_TEST=y\n"
         data = (bytes(56) + b"ARM\x64Linux version " + release.encode() +
                 b" (test)\nIKCFG_ST" + gzip.compress(config, mtime=0) + b"IKCFG_ED")
@@ -52,6 +52,10 @@ class SnowTests(unittest.TestCase):
             (p / "kernel.config").write_bytes(config)
             (p / "kernel.release").write_text(release + "\n")
             snow.package(p, label, SHA, 1700000000)
+            (p / "kernel.release").write_text("4.9.0-Miku-Snow+community." + label)
+            with self.assertRaisesRegex(ValueError, "wrong release file"):
+                snow.package(p, label, SHA, 1700000000)
+            (p / "kernel.release").write_text(release + "\n")
             sums = (p / "SHA256SUMS").read_bytes()
             self.assertEqual(len(list(p.glob("*.zip"))), 2)
             for path in p.glob("*.zip"):
