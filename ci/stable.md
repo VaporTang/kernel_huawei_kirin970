@@ -103,3 +103,10 @@ Keep Huawei USB quirks and the conditional iSCSI task path. Align ext4 writeback
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.214-215.xz) SHA-256 `0de1bae910efc29b44620031044e64704f8f970f578005ad9fdbc4268729e7e9`
 
 **4.9.215 follow-up.** Use the corrected build after 8b2d4ea12. Only the eCryptfs tag 1 cleanup correction from [4.9.216](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.215-216.xz) is included early. Skip this already applied hunk on the next port.
+
+## 4.9.216 · Kirin 970 ARM64
+
+eCryptfs tag 1 cleanup is already present from 14fbbb4cc. Validate WDAT access widths before conversion in both resource paths. Restore the Dell 5821e interface 0 prerequisite alongside interface 1.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.215-216.xz) SHA-256 `0a9da159f0c9846f7236466913914bc27451a58de6baa4c0d32ba1f47f4d76ea`
+Reviewed vendor context for TUN writability, Intel RX workqueue failure, huge-page head selection and repeated SCTP ABORT checks.
