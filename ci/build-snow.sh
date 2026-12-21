@@ -40,7 +40,10 @@ mkdir -p out
 printf '%s %s\n' "$version" "$epoch" >out/.snow-build
 python3 --version
 aarch64-linux-android-gcc --version
-args=(O=out HOSTCFLAGS="-O2 -fcommon" PYTHON=python3)
+# Linux 4.9.224 disables diagnostics that Snow's bundled GCC 4.9
+# previously reported. Keep the baseline visible in maintenance builds.
+args=(O=out HOSTCFLAGS="-O2 -fcommon" PYTHON=python3
+      "KCFLAGS=${KCFLAGS:-} -Warray-bounds -Wmaybe-uninitialized")
 make "${args[@]}" merge_kirin970_defconfig
 make "${args[@]}" -j"$jobs" Image.gz
 # Recheck the actual linked object. DEBUG_SECTION_MISMATCH changes inlining.
