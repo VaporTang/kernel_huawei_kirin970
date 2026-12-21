@@ -158,3 +158,9 @@ Keep HiSilicon vmalloc hooks and existing overflow helpers. Check the new pgoff 
 All 21 paths apply directly. Checked EXT4_IGET_SPECIAL, the verity hash_start field and SELinux netlink permission handling against the local APIs.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.221-222.xz) SHA-256 `4777f1feb0ca4dcb0046d9d1b74a54b690940fd148fd232d90a7fc8cc90cd4e2`
+
+## 4.9.223 · Kirin 970 ARM64
+
+Use ieee80211_is_any_nullfunc for all three RX cases including the local QoS-only duplicate check. Keep the local stmmac clock interface and use the same PTP rate as the addend calculation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.222-223.xz) SHA-256 `06653855ab254b54ab9b4550696196fb5b0b8a86bb34b86cda4a39fd19612ecd`
