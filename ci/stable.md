@@ -36,3 +36,9 @@ Guard vDSO generation for external modules without removing the kpatch guard. Ad
 Apply both upstream paths directly, including the SO_MARK revert in net/core/sock.c. The CAP_NET_ADMIN check is retained. All prior Kirin-specific exclusions still apply.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.204-205.xz) SHA-256 `6402af934925b9ed4fceefe84c53e6ab8c4138c6842410e869957e1e2a63e0e8`
+
+## 4.9.206 · Kirin 970 ARM64
+
+Retain task and stack cleanup on ARM64 secondary boot failure. Keep the vendor MicroBlaze strip rule. Adapt FEC runtime PM to the local IPG clock lifecycle and release the netdev last. Merge mlx5 debugfs setup. Two absent regulator drivers (Palmas and TPS65910) are outside the port.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.205-206.xz) SHA-256 `6a5882e95ff5fa934d322bcc2bee6501f2002085a93617de7852a07b3de48adc`
