@@ -88,3 +88,10 @@ Track the additional ARM64 compressed image targets without replacing the vendor
 The vendor DWC3 core uses dwc3_set_prtcap to reset the port direction at teardown.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.212-213.xz) SHA-256 `baf7d9579645347b57701f4fcd8388866795c13895514e8b07bf81e41d24d4f7`
+
+## 4.9.214 · Kirin 970 ARM64
+
+Use the vendor backing_dev_info pointer while initializing the DM request handler before loading a table. UFS already propagates the WLUN failure and retains its Huawei UE check. Adapt VMREAD error handling to the local emulation context. Skip absent x86 TSX and Keystone PCI sources.
+Omit the unused second vmx/vmx.c source introduced here and deleted in 4.9.215.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.213-214.xz) SHA-256 `1f3023c0e8a1b98eeb192812b8f94590142095f860afec4697cf0c20d93dc8f1`
