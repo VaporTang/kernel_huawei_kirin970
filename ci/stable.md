@@ -68,3 +68,10 @@ Use the local pointer-based option table for Telit FN980 SBL, restrict ZLP to ou
 Supply the missing SIM7600 interface 7 mask found by compiling the optional driver.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.209-210.xz) SHA-256 `936b18320893f0857f46ffed27a344977e9f07ed9b35d212a574f659d5f735b9`
+
+## 4.9.211 · Kirin 970 ARM64
+
+Preserve HiSilicon HKIP registration and flush the TLB in create_mapping_late for all vendor call sites, including the split text and constant data updates. Use the linear alias in fixmap setup and retain the Fusion target bound check.
+Restore the TETRA ID macro continuation so all five IDs are compiled.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.210-211.xz) SHA-256 `dd4d43bd50fc3c6532fefcd8c7e513ee8319f5840c0ae9c9dddcd79260186152`
