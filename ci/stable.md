@@ -12,3 +12,9 @@ The experimental branch is separate from snow. It targets the Kirin 970 configur
 ## 中文摘要
 
 本分支不改变 snow 的版本。首个增量涉及 84 个路径，实际修改 82 个。cxgb4 的两处改动已存在，仓库没有 Tegra PCI 驱动。USB 合并保留 Android 与华为的控制请求、配件断开及 EP0 清理逻辑。构建和打包检查只能覆盖当前配置，硬件行为仍待实测。每次升级单独保存来源、差异与验证结果。
+
+## 4.9.202 · Kirin 970 ARM64
+
+Port the USB gadget DMA, Bluetooth, CPU mitigation helpers and shared KVM changes. Preserve Huawei idle notifiers and convert all users of kvm_lock together. This is a target-specific port. Defer x86 TAA and iTLB multihit code, their sysfs reporting and documentation because the vendor tree lacks the prerequisite x86 framework. No claim of x86 coverage.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.201-202.xz) SHA-256 `7c7e4711504779283b3c52cba00675c32454a4331cf3e9448a1abc36bf1fe5ec`
