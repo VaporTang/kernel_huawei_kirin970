@@ -23,7 +23,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Test version rules and Android image format
-        run: python3 ci/test_snow.py -v
+        run: |
+          python3 ci/test_snow.py -v
+          python3 ci/test_stable_gate.py -v
       - name: Install build dependencies
         run: |
           sudo apt-get update
