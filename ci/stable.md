@@ -152,3 +152,9 @@ No charging policy or current limit is changed.
 Keep HiSilicon vmalloc hooks and existing overflow helpers. Check the new pgoff argument at both callers. Use chip_good for timeout and completion of the buffered write. Adapt the remoteproc vring index. Defer objtool changes because INSN_BUG and orc_dump.c are absent.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.220-221.xz) SHA-256 `61cb3c130a5d87c15c7ddebf10f44f696d914b1721eb82dfddb1a65e326ef8a9`
+
+## 4.9.222 · Kirin 970 ARM64
+
+All 21 paths apply directly. Checked EXT4_IGET_SPECIAL, the verity hash_start field and SELinux netlink permission handling against the local APIs.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.221-222.xz) SHA-256 `4777f1feb0ca4dcb0046d9d1b74a54b690940fd148fd232d90a7fc8cc90cd4e2`
