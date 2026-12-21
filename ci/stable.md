@@ -182,3 +182,9 @@ Check L2TP netlink tunnel references, UAPI debug flags and socket overhead decla
 Keep the local mlx5 timeout cleanup and release canceled queued commands. Enqueue the cachefiles monitor under work_lock without duplicating the existing retrieval put. Restore GFS2 allowed initialization with the capability check. The local xpad driver lacks the required init packet table and matching device IDs, so defer that change.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.225-226.xz) SHA-256 `d9999fc1b15910c517513111e93569aaeb816cd7a59c7376f958e5ccc48d65ac`
+
+## 4.9.227 · Kirin 970 ARM64
+
+Pair the local UFS runtime PM get with put on UPIU, DMA mapping and Hibern8 exit failures. Unmap only after a successful map. This driver has no matching ufshcd_hold/release. Adapt Telit DTR and option masks, add the L2TP datagram prerequisite, and retain the local uprobe barrier. Defer the x86 SRBDS group, CPU stepping infrastructure, sysfs and associated docs missing prerequisites on this ARM64 tree.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.226-227.xz) SHA-256 `e6f35a145abf767faeb3b9489b8b3ee7a9d843917b199316d65ac5f43401c2d9`

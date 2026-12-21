@@ -2027,18 +2027,12 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
 
 	/* form UPIU before issuing the command */
 	err = ufshcd_comp_scsi_upiu(hba, lrbp);
-	if (err) {
-		lrbp->cmd = NULL;
-		clear_bit_unlock(tag, &hba->lrb_in_use);
-		goto out;
-	}
+	if (err)
+		goto out_put;
 
 	err = ufshcd_map_sg(hba, lrbp);
-	if (err) {
-		lrbp->cmd = NULL;
-		clear_bit_unlock(tag, &hba->lrb_in_use);
-		goto out;
-	}
+	if (err)
+		goto out_put;
 
 	/* Make sure descriptors are ready before ringing the doorbell */
 	wmb();
@@ -2052,9 +2046,8 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
 		WARN_ON(1);
 		err = ufshcd_uic_hibern8_exit(hba);
 		if (err) {
-			lrbp->cmd = NULL;
-			clear_bit_unlock(tag, &hba->lrb_in_use);
-			goto out;
+			scsi_dma_unmap(cmd);
+			goto out_put;
 		}
 		spin_lock_irqsave(hba->host->host_lock, flags);
 	}
@@ -2068,6 +2061,12 @@ out_unlock:
 	spin_unlock_irqrestore(hba->host->host_lock, flags);
 
 out:
+	return err;
+
+out_put:
+	lrbp->cmd = NULL;
+	clear_bit_unlock(tag, &hba->lrb_in_use);
+	pm_runtime_put_sync(hba->dev);
 	return err;
 }
 
