@@ -214,3 +214,9 @@ Free both local USB test allocations and keep swap preload within GFP_RECLAIM_MA
 Keep the MPTCP socket reset while using cgroup_sk_clone. Drop the previous L2TP destination before transmit and retain ICMP fields in the local flow setup. Pair EG95 QMI interface 4 with the local option blacklist, add the GM500 IDs and retain partial drain handling. Defer the x86 cache bits assignment as the local cpuinfo_x86 lacks that field.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.230-231.xz) SHA-256 `7b0668ce1bede7d632d3cc7737ca7446f84fb9adc5489819dea8721a81223a2e`
+
+## 4.9.232 · Kirin 970 ARM64
+
+Apply virtual console bounds with zeroed allocation and local error returns. Validate TCP tail loss probe state against both send and ACK paths and retire the temporary NFS inode reference workaround now that direct I/O ends before request release. Preserve the ARM64 task flag checks.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.231-232.xz) SHA-256 `2a397079afe646be17d393621116fd32b9bdf90a791b7807751662bd974e5fec`
