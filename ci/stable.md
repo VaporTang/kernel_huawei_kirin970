@@ -137,3 +137,12 @@ Bound UFS interrupt rechecks and preserve Kirin timestamps. No upstream async cl
 Reviewed Btrfs relocation bookkeeping and NFS direct I/O reference releases in the vendor contexts.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.219-220.xz) SHA-256 `fa6b8a57df143307dc895bf65a6e8ed70a9cb0e3e4dbba3a7a700fbec1b4168d`
+
+### Cumulative review at 4.9.220
+
+The 4.9.212 registration order puts device_add before device_init_wakeup.
+On wakeup failure the registered device must be deleted before put_device.
+Apply only the power_supply_core.c unwind hunk from
+[4.9.337](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.336-337.xz).
+The kernel version remains 4.9.220. Check for this prior fix at 4.9.337.
+No charging policy or current limit is changed.
