@@ -18,3 +18,9 @@ The experimental branch is separate from snow. It targets the Kirin 970 configur
 Port the USB gadget DMA, Bluetooth, CPU mitigation helpers and shared KVM changes. Preserve Huawei idle notifiers and convert all users of kvm_lock together. This is a target-specific port. Defer x86 TAA and iTLB multihit code, their sysfs reporting and documentation because the vendor tree lacks the prerequisite x86 framework. No claim of x86 coverage.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.201-202.xz) SHA-256 `7c7e4711504779283b3c52cba00675c32454a4331cf3e9448a1abc36bf1fe5ec`
+
+## 4.9.203 · Kirin 970 ARM64
+
+Keep the HiSilicon SPI guard around the OF warning. Snow F2FS already restores UID/GID alongside project quota handling. The two Intel PFSID macros are absent with no consumers. Retain ARM64 PAN fixups. This is a Kirin-targeted port.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.202-203.xz) SHA-256 `6be331f79ff9981b191e194ca04bec4886633d4ea1b516449a2a74ff646ec6b2`
