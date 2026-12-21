@@ -110,3 +110,9 @@ eCryptfs tag 1 cleanup is already present from 14fbbb4cc. Validate WDAT access w
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.215-216.xz) SHA-256 `0a9da159f0c9846f7236466913914bc27451a58de6baa4c0d32ba1f47f4d76ea`
 Reviewed vendor context for TUN writability, Intel RX workqueue failure, huge-page head selection and repeated SCTP ABORT checks.
+
+## 4.9.217 · Kirin 970 ARM64
+
+Apply the ACPI watchdog opt-out at both vendor entry points. Use the batched classid helper for both task flows with rescheduling after unlocking. Preserve the local batman-adv context.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.216-217.xz) SHA-256 `a57009ea761c8db19333e0864f4d170f188ade78ed6050757b2584f400cdeb6c`

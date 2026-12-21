@@ -17,6 +17,8 @@
 
 #include "internal.h"
 
+static bool acpi_no_watchdog;
+
 /**
  * Returns true if this system should prefer ACPI based watchdog instead of
  * the native one (which are typically the same hardware).
@@ -25,12 +27,20 @@ bool acpi_has_watchdog(void)
 {
 	struct acpi_table_header hdr;
 
-	if (acpi_disabled)
+	if (acpi_disabled || acpi_no_watchdog)
 		return false;
 
 	return ACPI_SUCCESS(acpi_get_table_header(ACPI_SIG_WDAT, 0, &hdr));
 }
 EXPORT_SYMBOL_GPL(acpi_has_watchdog);
+
+/* ACPI watchdog can be disabled on boot command line */
+static int __init disable_acpi_watchdog(char *str)
+{
+	acpi_no_watchdog = true;
+	return 1;
+}
+__setup("acpi_no_watchdog", disable_acpi_watchdog);
 
 void __init acpi_watchdog_init(void)
 {
@@ -43,6 +53,9 @@ void __init acpi_watchdog_init(void)
 	size_t nresources = 0;
 	acpi_status status;
 	int i;
+
+	if (acpi_disabled || acpi_no_watchdog)
+		return;
 
 	status = acpi_get_table(ACPI_SIG_WDAT, 0,
 				(struct acpi_table_header **)&wdat);
