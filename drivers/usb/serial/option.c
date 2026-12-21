@@ -553,6 +553,40 @@ struct option_blacklist_info {
 	const unsigned long sendsetup;
 	/* bitmask of interface numbers that are reserved */
 	const unsigned long reserved;
+	bool use_zlp;
+};
+
+static const struct option_blacklist_info sim5218_blacklist = {
+	.sendsetup = BIT(0) | BIT(1) | BIT(2) | BIT(3),
+	.reserved = BIT(4),
+};
+
+static const struct option_blacklist_info telit_noctrl0_res12_blacklist = {
+	.sendsetup = BIT(0),
+	.reserved = BIT(1) | BIT(2),
+};
+
+static const struct option_blacklist_info telit_noctrl0_res1_blacklist = {
+	.sendsetup = BIT(0),
+	.reserved = BIT(1),
+};
+
+static const struct option_blacklist_info telit_noctrl2_res3_blacklist = {
+	.sendsetup = BIT(2),
+	.reserved = BIT(3),
+};
+
+static const struct option_blacklist_info telit_noctrl0_blacklist = {
+	.sendsetup = BIT(0),
+};
+
+static const struct option_blacklist_info cinterion_cls8_blacklist = {
+	.reserved = BIT(0) | BIT(4),
+};
+
+static const struct option_blacklist_info telit_fn980_sbl_blacklist = {
+	.sendsetup = BIT(0),
+	.use_zlp = true,
 };
 
 static const struct option_blacklist_info net_intf016_blacklist = {
@@ -632,6 +666,10 @@ static const struct option_blacklist_info net_intf4_blacklist = {
 
 static const struct option_blacklist_info net_intf5_blacklist = {
 	.reserved = BIT(5),
+};
+
+static const struct option_blacklist_info net_intf7_blacklist = {
+	.reserved = BIT(7),
 };
 
 static const struct option_blacklist_info net_intf6_blacklist = {
@@ -1205,7 +1243,7 @@ static const struct usb_device_id option_ids[] = {
 	{ USB_DEVICE(QUALCOMM_VENDOR_ID, 0x6613)}, /* Onda H600/ZTE MF330 */
 	{ USB_DEVICE(QUALCOMM_VENDOR_ID, 0x0023)}, /* ONYX 3G device */
 	{ USB_DEVICE(QUALCOMM_VENDOR_ID, 0x9000), /* SIMCom SIM5218 */
-	  .driver_info = NCTRL(0) | NCTRL(1) | NCTRL(2) | NCTRL(3) | RSVD(4) },
+		.driver_info = (kernel_ulong_t)&sim5218_blacklist },
 	/* Quectel products using Qualcomm vendor ID */
 	{ USB_DEVICE(QUALCOMM_VENDOR_ID, QUECTEL_PRODUCT_UC15)},
 	{ USB_DEVICE(QUALCOMM_VENDOR_ID, QUECTEL_PRODUCT_UC20),
@@ -1277,20 +1315,22 @@ static const struct usb_device_id option_ids[] = {
 		.driver_info = (kernel_ulong_t)&telit_le922_blacklist_usbcfg3 },
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, TELIT_PRODUCT_LE922_USBCFG5, 0xff),
 		.driver_info = (kernel_ulong_t)&telit_le922_blacklist_usbcfg0 },
+	{ USB_DEVICE(TELIT_VENDOR_ID, 0x9010), /* Telit FN980 SBL */
+		.driver_info = (kernel_ulong_t)&telit_fn980_sbl_blacklist },
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1050, 0xff),	/* Telit FN980 (rmnet) */
-	  .driver_info = NCTRL(0) | RSVD(1) | RSVD(2) },
+		.driver_info = (kernel_ulong_t)&telit_noctrl0_res12_blacklist },
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1051, 0xff),	/* Telit FN980 (MBIM) */
-	  .driver_info = NCTRL(0) | RSVD(1) },
+		.driver_info = (kernel_ulong_t)&telit_noctrl0_res1_blacklist },
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1052, 0xff),	/* Telit FN980 (RNDIS) */
-	  .driver_info = NCTRL(2) | RSVD(3) },
+		.driver_info = (kernel_ulong_t)&telit_noctrl2_res3_blacklist },
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1053, 0xff),	/* Telit FN980 (ECM) */
-	  .driver_info = NCTRL(0) | RSVD(1) },
+		.driver_info = (kernel_ulong_t)&telit_noctrl0_res1_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_ME910),
 		.driver_info = (kernel_ulong_t)&telit_me910_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_ME910_DUAL_MODEM),
 		.driver_info = (kernel_ulong_t)&telit_me910_dual_modem_blacklist },
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1102, 0xff),	/* Telit ME910 (ECM) */
-	  .driver_info = NCTRL(0) },
+		.driver_info = (kernel_ulong_t)&telit_noctrl0_blacklist },
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x110a, 0xff),	/* Telit ME910G1 */
 		.driver_info = (kernel_ulong_t)&telit_me910_dual_modem_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_LE910),
@@ -1310,9 +1350,9 @@ static const struct usb_device_id option_ids[] = {
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_LE920A4_1214),
 		.driver_info = (kernel_ulong_t)&telit_le922_blacklist_usbcfg3 },
 	{ USB_DEVICE(TELIT_VENDOR_ID, 0x1260),
-	  .driver_info = NCTRL(0) | RSVD(1) | RSVD(2) },
+		.driver_info = (kernel_ulong_t)&telit_noctrl0_res12_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, 0x1261),
-	  .driver_info = NCTRL(0) | RSVD(1) | RSVD(2) },
+		.driver_info = (kernel_ulong_t)&telit_noctrl0_res12_blacklist },
 	{ USB_DEVICE_AND_INTERFACE_INFO(ZTE_VENDOR_ID, ZTE_PRODUCT_MF622, 0xff, 0xff, 0xff) }, /* ZTE WCDMA products */
 	{ USB_DEVICE_AND_INTERFACE_INFO(ZTE_VENDOR_ID, 0x0002, 0xff, 0xff, 0xff),
 		.driver_info = (kernel_ulong_t)&net_intf1_blacklist },
@@ -1977,7 +2017,7 @@ static const struct usb_device_id option_ids[] = {
 	{ USB_DEVICE_INTERFACE_CLASS(CINTERION_VENDOR_ID, CINTERION_PRODUCT_AHXX_2RMNET, 0xff) },
 	{ USB_DEVICE_INTERFACE_CLASS(CINTERION_VENDOR_ID, CINTERION_PRODUCT_AHXX_AUDIO, 0xff) },
 	{ USB_DEVICE_INTERFACE_CLASS(CINTERION_VENDOR_ID, CINTERION_PRODUCT_CLS8, 0xff),
-	  .driver_info = RSVD(0) | RSVD(4) },
+		.driver_info = (kernel_ulong_t)&cinterion_cls8_blacklist },
 	{ USB_DEVICE(CINTERION_VENDOR_ID, CINTERION_PRODUCT_HC28_MDM) },
 	{ USB_DEVICE(CINTERION_VENDOR_ID, CINTERION_PRODUCT_HC28_MDMNET) },
 	{ USB_DEVICE(SIEMENS_VENDOR_ID, CINTERION_PRODUCT_HC25_MDM) },
@@ -2172,7 +2212,8 @@ static int option_probe(struct usb_serial *serial,
 	 * the Windows driver .INF files for reserved interface numbers.
 	 */
 	blacklist = (void *)id->driver_info;
-	if (blacklist && test_bit(iface_desc->bInterfaceNumber,
+	if (blacklist && iface_desc->bInterfaceNumber < BITS_PER_LONG &&
+	    test_bit(iface_desc->bInterfaceNumber,
 						&blacklist->reserved))
 		return -ENODEV;
 	/*
@@ -2205,10 +2246,13 @@ static int option_attach(struct usb_serial *serial)
 
 	iface_desc = &serial->interface->cur_altsetting->desc;
 
-	if (!blacklist || !test_bit(iface_desc->bInterfaceNumber,
+	if (!blacklist || iface_desc->bInterfaceNumber >= BITS_PER_LONG ||
+	    !test_bit(iface_desc->bInterfaceNumber,
 						&blacklist->sendsetup)) {
 		data->use_send_setup = 1;
 	}
+	if (blacklist && blacklist->use_zlp)
+		data->use_zlp = 1;
 	spin_lock_init(&data->susp_lock);
 
 	usb_set_serial_data(serial, data);

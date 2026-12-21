@@ -61,3 +61,10 @@ Keep HiSilicon LB mappings while changing ARM64 execute-only semantics. Pair dev
 Do not stop an unstarted governor. Undo userspace and Mali allocations on failed sysfs setup.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.208-209.xz) SHA-256 `30239deaecb4621c0d9b56c05fcb41799435b879e3e1a43dae5428e3e000a7f8`
+
+## 4.9.210 · Kirin 970 ARM64
+
+Use the local pointer-based option table for Telit FN980 SBL, restrict ZLP to outbound transfers, and translate nine existing flag-based entries to equivalent interface masks. Bound the bitmap lookup by BITS_PER_LONG.
+Supply the missing SIM7600 interface 7 mask found by compiling the optional driver.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.209-210.xz) SHA-256 `936b18320893f0857f46ffed27a344977e9f07ed9b35d212a574f659d5f735b9`
