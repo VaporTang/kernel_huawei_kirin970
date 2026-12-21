@@ -555,6 +555,10 @@ struct option_blacklist_info {
 	const unsigned long reserved;
 };
 
+static const struct option_blacklist_info net_intf016_blacklist = {
+	.reserved = BIT(0) | BIT(1) | BIT(6),
+};
+
 static const struct option_blacklist_info four_g_w14_blacklist = {
 	.sendsetup = BIT(0) | BIT(1),
 };
@@ -1165,6 +1169,12 @@ static const struct usb_device_id option_ids[] = {
 	{ USB_DEVICE_AND_INTERFACE_INFO(DELL_VENDOR_ID, DELL_PRODUCT_5800_MINICARD_VZW, 0xff, 0xff, 0xff) },
 	{ USB_DEVICE_AND_INTERFACE_INFO(DELL_VENDOR_ID, DELL_PRODUCT_5800_V2_MINICARD_VZW, 0xff, 0xff, 0xff) },
 	{ USB_DEVICE_AND_INTERFACE_INFO(DELL_VENDOR_ID, DELL_PRODUCT_5804_MINICARD_ATT, 0xff, 0xff, 0xff) },
+	{ USB_DEVICE(DELL_VENDOR_ID, 0x81e0), /* Dell 5821e eSIM */
+	  .driver_info = (kernel_ulong_t)&net_intf016_blacklist },
+	{ USB_DEVICE(0x0489, 0xe0b4), /* Foxconn T77W968 */
+	  .driver_info = (kernel_ulong_t)&net_intf016_blacklist },
+	{ USB_DEVICE(0x0489, 0xe0b5), /* Foxconn T77W968 eSIM */
+	  .driver_info = (kernel_ulong_t)&net_intf016_blacklist },
 	{ USB_DEVICE(ANYDATA_VENDOR_ID, ANYDATA_PRODUCT_ADU_E100A) },	/* ADU-E100, ADU-310 */
 	{ USB_DEVICE(ANYDATA_VENDOR_ID, ANYDATA_PRODUCT_ADU_500A) },
 	{ USB_DEVICE(ANYDATA_VENDOR_ID, ANYDATA_PRODUCT_ADU_620UW) },

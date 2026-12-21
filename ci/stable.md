@@ -24,3 +24,9 @@ Port the USB gadget DMA, Bluetooth, CPU mitigation helpers and shared KVM change
 Keep the HiSilicon SPI guard around the OF warning. Snow F2FS already restores UID/GID alongside project quota handling. The two Intel PFSID macros are absent with no consumers. Retain ARM64 PAN fixups. This is a Kirin-targeted port.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.202-203.xz) SHA-256 `6be331f79ff9981b191e194ca04bec4886633d4ea1b516449a2a74ff646ec6b2`
+
+## 4.9.204 · Kirin 970 ARM64
+
+Guard vDSO generation for external modules without removing the kpatch guard. Adapt three USB serial IDs to Snow's reserved-interface bitmap and merge OCFS2 read cleanup. Three F2FS changes were already present. Defer the missing PowerPC and x86 mitigation prerequisites and associated documentation, absent Keystone host and objtool generator, and the ASUS WMI series that depends on a newer quirk table.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.203-204.xz) SHA-256 `3907487f78a43cca61cf2d7478955ef461000a630d2c298a0ac3dd0de18354c4`
