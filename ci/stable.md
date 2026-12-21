@@ -123,3 +123,10 @@ Preserve the Huawei SMP stop interval and SLUB sanitizer, using the same freelis
 The x86 VMX call uses the local emulate_instruction helper.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.217-218.xz) SHA-256 `3624325a1e755c5ca4ee23f3a681c9fe1da2f4a1a2a6a43ad1cc10b3363d188f`
+
+## 4.9.219 · Kirin 970 ARM64
+
+Retain ENTRY_NOTAG for the 64-bit early CPU status. Keep DWC3 bottom-half setup with is_otg already disabled. Use the stable SCTP IPv4 route selection with vendor queue links, local Ceph debugfs ordering and guarded MSM scatterlist cleanup. Adapt blk-mq to the local context.
+Reviewed the additional CMA path count reset.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.218-219.xz) SHA-256 `f76b7f61ef4c8b0b82d1ed2c6d5895d6e78282ba3ccddfcc7a8dc135e882e2db`
