@@ -43,6 +43,12 @@ aarch64-linux-android-gcc --version
 args=(O=out HOSTCFLAGS="-O2 -fcommon" PYTHON=python3)
 make "${args[@]}" merge_kirin970_defconfig
 make "${args[@]}" -j"$jobs" Image.gz
+# Recheck the actual linked object. DEBUG_SECTION_MISMATCH changes inlining.
+# -E fails on a mismatch even when the device config only warns.
+(cd out && test -s vmlinux.o && scripts/mod/modpost -E vmlinux.o)
+# Check the final ELF too: the TEE code must be allocated and executable.
+"${CROSS_COMPILE}readelf" -SW out/vmlinux |
+    grep -E '[[:space:]]\.cfc\.text[[:space:]]+PROGBITS[[:space:]].*[[:space:]]AX[[:space:]]'
 test -s "$gen"
 python3 ci/check-cfc.py "$gen"
 grep -qx 'CONFIG_TEE_CFC=y' out/.config
