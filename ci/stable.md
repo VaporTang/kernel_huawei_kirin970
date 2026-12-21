@@ -202,3 +202,9 @@ Check the PowerPC memory limit, NFS direct I/O references, kprobe busy marker an
 The vendor kernel/kprobes.c has a truncated duplicate prefix and raw line numbers before a second source copy. Use the Linux 4.9.229 file, restoring the optimizer lock change on the live implementation and matching the probe reuse return path. Verified separately with CONFIG_KPROBES enabled.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.228-229.xz) SHA-256 `d04a8ad764898831b90db4e54cb8e3213b7f4d312af9ded1e04826a93d04d6bc`
+
+## 4.9.230 · Kirin 970 ARM64
+
+Free both local USB test allocations and keep swap preload within GFP_RECLAIM_MASK. Preserve the Huawei SLUB debug loop and include the matching pointer correction from Linux 4.9.236 (patch-4.9.235-236.xz, mm/slub.c only). Pass the caller freelist by address to isolate a corrupted chain before stage two.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.229-230.xz) SHA-256 `0d2292ec8c4b5a5391bdd21ba5e5a930870523a6e79e181a6e3f3065b0ad4bef`
