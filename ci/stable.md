@@ -81,3 +81,9 @@ Restore the TETRA ID macro continuation so all five IDs are compiled.
 Preserve HiSilicon maximum-load tracking while using the allocated load array consistently. Bring the LLC negative-length guard into the common skb cleanup path. Five absent regulator drivers (pv88060, pv88080, pv88090, tps65086 and wm831x-dcdc) are outside this tree.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.211-212.xz) SHA-256 `b35672196dfbc3457a16cc14644b28060ce1e77de86ef9efdb829038bf8e2c43`
+
+## 4.9.213 · Kirin 970 ARM64
+
+Track the additional ARM64 compressed image targets without replacing the vendor DTB rules. The Snow build still produces Image.gz.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.212-213.xz) SHA-256 `baf7d9579645347b57701f4fcd8388866795c13895514e8b07bf81e41d24d4f7`
