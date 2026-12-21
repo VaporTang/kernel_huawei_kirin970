@@ -85,5 +85,6 @@ Preserve HiSilicon maximum-load tracking while using the allocated load array co
 ## 4.9.213 · Kirin 970 ARM64
 
 Track the additional ARM64 compressed image targets without replacing the vendor DTB rules. The Snow build still produces Image.gz.
+The vendor DWC3 core uses dwc3_set_prtcap to reset the port direction at teardown.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.212-213.xz) SHA-256 `baf7d9579645347b57701f4fcd8388866795c13895514e8b07bf81e41d24d4f7`
