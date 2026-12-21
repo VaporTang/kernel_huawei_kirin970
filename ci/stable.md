@@ -236,3 +236,9 @@ Check ext4 directory matches and deletions against the supplied buffers, preserv
 Epoll dependency exception in fs/eventpoll.c only. [a9ed4a6560b8](https://github.com/torvalds/linux/commit/a9ed4a6560b8562b7e2e2bed9527e88001f7b682) retains temporary reverse-check entries. Take the [77f4689de17c](https://github.com/torvalds/linux/commit/77f4689de17c0887775bb77896f4cc11a39bf848) hunk from 4.9.236 to use get_file_rcu() on the nested path. A file with zero references is already closing and must stay off the list. Leave direct descriptors and the common fput() cleanup intact. Recognize this hunk as present at 4.9.236. Increment SHA-256 `e5a1a14d6033cd4b638861427c4232e2e6349f3bd8c744737f726cf6878a9852`.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.233-234.xz) SHA-256 `801226104398f961c9e44498f469e7eb418940bb49e5fa66d4b07e97f58eab28`
+
+## 4.9.235 · Kirin 970 ARM64
+
+Keep HiSilicon UFS interrupt timestamps while skipping empty status and bounding retries. There is no matching local ufshcd_hold clock-gating path. Keep the PL011 vendor setup, clear failed registrations and retain console helpers at runtime. Balance connector PM references in the local non-polling variants. Review the suspend barrier, writeback queue locking and trace signature. The overflow helpers and dm-table parameter rename are already present.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.234-235.xz) SHA-256 `c43e41f561a06cab2b8f79fb5f9e91aacaf2031956041efebd7cd300ec597cc5`
