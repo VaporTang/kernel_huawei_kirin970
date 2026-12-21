@@ -195,3 +195,10 @@ Pair x86 jiffies with its linker alias. Defer missing x86 speculation infrastruc
 Pass NULL for the vendor target_vma in both huge page unmap paths, matching the existing migration callers.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.227-228.xz) SHA-256 `1d37bfa66495955853e0c2ff99bc5c679893d251852fd569b04cc9b598cbddcc`
+
+## 4.9.229 · Kirin 970 ARM64
+
+Check the PowerPC memory limit, NFS direct I/O references, kprobe busy marker and socket TX queue reset. Keep the composite gadget default alt 0 wrapper. Skip absent Aardvark and R-Car PCI hosts and defer the paired DWC2 UDC registration move because this tree lacks the corresponding control request cleanup. Keep its independent L0 wakeup change.
+The vendor kernel/kprobes.c has a truncated duplicate prefix and raw line numbers before a second source copy. Use the Linux 4.9.229 file, restoring the optimizer lock change on the live implementation and matching the probe reuse return path. Verified separately with CONFIG_KPROBES enabled.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.228-229.xz) SHA-256 `d04a8ad764898831b90db4e54cb8e3213b7f4d312af9ded1e04826a93d04d6bc`
