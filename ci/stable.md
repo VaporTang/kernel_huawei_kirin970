@@ -176,3 +176,9 @@ Keep randomized layout macros and pair rawmidi buffer references on normal and f
 Check L2TP netlink tunnel references, UAPI debug flags and socket overhead declarations. Confirm the ARM64 kexec end address and Alienware output lifetime. Keep the custom standalone plugin recipes without the absent upstream HOST_EXTRACXXFLAGS warning override.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.224-225.xz) SHA-256 `de4c12381cc60f3ea53eb6283ced15fe326b8ade1cea5e199435580fd87c3dc4`
+
+## 4.9.226 · Kirin 970 ARM64
+
+Keep the local mlx5 timeout cleanup and release canceled queued commands. Enqueue the cachefiles monitor under work_lock without duplicating the existing retrieval put. Restore GFS2 allowed initialization with the capability check. The local xpad driver lacks the required init packet table and matching device IDs, so defer that change.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.225-226.xz) SHA-256 `d9999fc1b15910c517513111e93569aaeb816cd7a59c7376f958e5ccc48d65ac`
