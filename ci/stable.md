@@ -188,3 +188,10 @@ Keep the local mlx5 timeout cleanup and release canceled queued commands. Enqueu
 Pair the local UFS runtime PM get with put on UPIU, DMA mapping and Hibern8 exit failures. Unmap only after a successful map. This driver has no matching ufshcd_hold/release. Adapt Telit DTR and option masks, add the L2TP datagram prerequisite, and retain the local uprobe barrier. Defer the x86 SRBDS group, CPU stepping infrastructure, sysfs and associated docs missing prerequisites on this ARM64 tree.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.226-227.xz) SHA-256 `e6f35a145abf767faeb3b9489b8b3ee7a9d843917b199316d65ac5f43401c2d9`
+
+## 4.9.228 · Kirin 970 ARM64
+
+Pair x86 jiffies with its linker alias. Defer missing x86 speculation infrastructure and the absent EVM portable-signature path. Preserve Huawei USB audio wakeup and system suspend counters. Retain the block queue RCU ordering, GTT readback, talitos selection and kvaser command changes. Omit the SLUB kobject_put addition already reverted by Linux 4.9.254 (patch-4.9.253-254.xz, mm/slub.c only): the release callback can free the cache before caller cleanup.
+Pass NULL for the vendor target_vma in both huge page unmap paths, matching the existing migration callers.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.227-228.xz) SHA-256 `1d37bfa66495955853e0c2ff99bc5c679893d251852fd569b04cc9b598cbddcc`
