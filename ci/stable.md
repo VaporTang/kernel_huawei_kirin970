@@ -228,3 +228,11 @@ Reject Binder self-targets via vendor reference cleanup and reject a context man
 Kprobe dependency exception in kernel/kprobes.c only. [0cb2f1372baa](https://github.com/torvalds/linux/commit/0cb2f1372baa60af8456388a574af6133edd7d80) adds ftrace cleanup. Include the enabled and already-gone guards from 4.9.238 ([3031313eb3d5](https://github.com/torvalds/linux/commit/3031313eb3d549b7ad6f9fbcc52ba04412e3eb9e), [b0399092cceb](https://github.com/torvalds/linux/commit/b0399092ccebd9feef68d4ceb8d6219a8c0caa05)). As in [0c76ef3f26d5](https://github.com/torvalds/linux/commit/0c76ef3f26d5ef2ac2c21b47e7620cff35809fbb), disarm before setting GONE because kprobe_disabled() includes that flag. This avoids duplicate teardown without skipping an enabled probe. Reconcile this path when porting 4.9.238. Increment SHA-256 `12b972feaa44bc4113e0191f65cd35dc6a20371b07686c4c6cd09773e1125a2e`.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.232-233.xz) SHA-256 `44d30911217c12f670f5ef8e94c8a7bbfcda068c4bcd500dcddc91595904aecf`
+
+## 4.9.234 · Kirin 970 ARM64
+
+Check ext4 directory matches and deletions against the supplied buffers, preserving the existing bool matching path. Carry the block split fallback, PCP count clamp and postcore watermark initialization. Pair FEC runtime PM cleanup with the vendor probe paths before regulator shutdown. The local Micron UFS ID already exists. Defer the low-power delay quirk as this controller has no UFS rail-mode consumer.
+
+Epoll dependency exception in fs/eventpoll.c only. [a9ed4a6560b8](https://github.com/torvalds/linux/commit/a9ed4a6560b8562b7e2e2bed9527e88001f7b682) retains temporary reverse-check entries. Take the [77f4689de17c](https://github.com/torvalds/linux/commit/77f4689de17c0887775bb77896f4cc11a39bf848) hunk from 4.9.236 to use get_file_rcu() on the nested path. A file with zero references is already closing and must stay off the list. Leave direct descriptors and the common fput() cleanup intact. Recognize this hunk as present at 4.9.236. Increment SHA-256 `e5a1a14d6033cd4b638861427c4232e2e6349f3bd8c744737f726cf6878a9852`.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.233-234.xz) SHA-256 `801226104398f961c9e44498f469e7eb418940bb49e5fa66d4b07e97f58eab28`
