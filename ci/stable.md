@@ -130,3 +130,10 @@ Retain ENTRY_NOTAG for the 64-bit early CPU status. Keep DWC3 bottom-half setup 
 Reviewed the additional CMA path count reset.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.218-219.xz) SHA-256 `f76b7f61ef4c8b0b82d1ed2c6d5895d6e78282ba3ccddfcc7a8dc135e882e2db`
+
+## 4.9.220 · Kirin 970 ARM64
+
+Bound UFS interrupt rechecks and preserve Kirin timestamps. No upstream async clock-gating block here. Use the local SCSI request cleanup, raw IRQ lockdep guards and QRTR checks. ARM64 errata change is present. Keep local VMX initialization without absent L1TF setup. Defer absent SSBD, Intel microcode and objtool helpers and the nonmatching Qualcomm UFS quirk.
+Reviewed Btrfs relocation bookkeeping and NFS direct I/O reference releases in the vendor contexts.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.219-220.xz) SHA-256 `fa6b8a57df143307dc895bf65a6e8ed70a9cb0e3e4dbba3a7a700fbec1b4168d`
