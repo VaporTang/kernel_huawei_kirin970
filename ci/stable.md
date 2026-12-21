@@ -220,3 +220,11 @@ Keep the MPTCP socket reset while using cgroup_sk_clone. Drop the previous L2TP 
 Apply virtual console bounds with zeroed allocation and local error returns. Validate TCP tail loss probe state against both send and ACK paths and retire the temporary NFS inode reference workaround now that direct I/O ends before request release. Preserve the ARM64 task flag checks.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.231-232.xz) SHA-256 `2a397079afe646be17d393621116fd32b9bdf90a791b7807751662bd974e5fec`
+
+## 4.9.233 · Kirin 970 ARM64
+
+Reject Binder self-targets via vendor reference cleanup and reject a context manager's own descriptor acquisition under its mutex. Retain Android mount-aware xattr permission checks and retry delegations outside the inode lock. Match the new zonelist and per-CPU random interfaces to boot, hotplug and HiSilicon timer paths. Keep the existing F2FS bounds check and cryptouser types include. Review HCI lengths, 9p callbacks, Intel IOMMU masks and ASMedia ASPM independently. Defer Xen netfront module queue and DWC2 late UDC error cleanup because their prerequisite paths are absent.
+
+Kprobe dependency exception in kernel/kprobes.c only. [0cb2f1372baa](https://github.com/torvalds/linux/commit/0cb2f1372baa60af8456388a574af6133edd7d80) adds ftrace cleanup. Include the enabled and already-gone guards from 4.9.238 ([3031313eb3d5](https://github.com/torvalds/linux/commit/3031313eb3d549b7ad6f9fbcc52ba04412e3eb9e), [b0399092cceb](https://github.com/torvalds/linux/commit/b0399092ccebd9feef68d4ceb8d6219a8c0caa05)). As in [0c76ef3f26d5](https://github.com/torvalds/linux/commit/0c76ef3f26d5ef2ac2c21b47e7620cff35809fbb), disarm before setting GONE because kprobe_disabled() includes that flag. This avoids duplicate teardown without skipping an enabled probe. Reconcile this path when porting 4.9.238. Increment SHA-256 `12b972feaa44bc4113e0191f65cd35dc6a20371b07686c4c6cd09773e1125a2e`.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.232-233.xz) SHA-256 `44d30911217c12f670f5ef8e94c8a7bbfcda068c4bcd500dcddc91595904aecf`
