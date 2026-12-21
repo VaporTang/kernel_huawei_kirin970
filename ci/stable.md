@@ -164,3 +164,9 @@ All 21 paths apply directly. Checked EXT4_IGET_SPECIAL, the verity hash_start fi
 Use ieee80211_is_any_nullfunc for all three RX cases including the local QoS-only duplicate check. Keep the local stmmac clock interface and use the same PTP rate as the addend calculation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.222-223.xz) SHA-256 `06653855ab254b54ab9b4550696196fb5b0b8a86bb34b86cda4a39fd19612ecd`
+
+## 4.9.224 · Kirin 970 ARM64
+
+Keep randomized layout macros and pair rawmidi buffer references on normal and fault exits under the local IRQ and realloc locks. Restore idempotent blktrace enable with the queue mutex. Check IPv6 net arguments including SCTP and the WireGuard 4.9.224 switch, and both CIPSO category paths. Skip the absent objtool CFI model.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.223-224.xz) SHA-256 `331c53df89aaeea78b4112736513820ff804d6848d06c3dfbfd8a3dfc14577f5`
