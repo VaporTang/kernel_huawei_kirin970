@@ -1479,7 +1479,7 @@ err_mem_release:
 }
 
 
-static int __init hisee_probe(struct platform_device *pdev)
+static int hisee_probe(struct platform_device *pdev)
 {
 	struct device *pdevice = &(pdev->dev);
 	int ret = HISEE_OK;

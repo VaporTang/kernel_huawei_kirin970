@@ -48,9 +48,8 @@ struct pmalloc_data {
 	struct list_head node; /* list of pools */
 };
 
-static LIST_HEAD(pmalloc_final_list);
-static __initdata LIST_HEAD(pmalloc_tmp_list);
-static struct list_head *pmalloc_list = &pmalloc_tmp_list;
+/* Pools can outlive init even when creation of the sysfs root fails. */
+static LIST_HEAD(pmalloc_list);
 static DEFINE_MUTEX(pmalloc_mutex);
 static struct kobject *pmalloc_kobject;
 
@@ -181,7 +180,7 @@ struct gen_pool *pmalloc_create_pool(const char *name, int min_alloc_order)
 		return NULL;
 
 	mutex_lock(&pmalloc_mutex);
-	list_for_each_entry(data, pmalloc_list, node)
+	list_for_each_entry(data, &pmalloc_list, node)
 		if (!strcmp(name, data->pool->name))/*lint !e421*/
 			goto same_name_err;
 
@@ -202,8 +201,8 @@ struct gen_pool *pmalloc_create_pool(const char *name, int min_alloc_order)
 	pool->data = data;
 	pool->name = pool_name;
 
-	list_add(&data->node, pmalloc_list);
-	if (pmalloc_list == &pmalloc_final_list)
+	list_add(&data->node, &pmalloc_list);
+	if (pmalloc_kobject)
 		data->pool_kobject = pmalloc_connect(data);
 	mutex_unlock(&pmalloc_mutex);
 	return pool;
@@ -477,19 +476,20 @@ int pmalloc_destroy_pool(struct gen_pool *pool)
  */
 static int __init pmalloc_late_init(void)
 {
-	struct pmalloc_data *data, *n;
+	struct pmalloc_data *data;
+	struct kobject *root;
 
-	pmalloc_kobject = kobject_create_and_add("pmalloc", kernel_kobj);
+	root = kobject_create_and_add("pmalloc", kernel_kobj);
+	if (!root)
+		return -ENOMEM;
 
+	/* Publish the root and attach existing pools under the same lock
+	 * pmalloc_create_pool() uses to register a new pool.
+	 */
 	mutex_lock(&pmalloc_mutex);
-	pmalloc_list = &pmalloc_final_list;
-
-	if (likely(pmalloc_kobject != NULL)) {
-		list_for_each_entry_safe(data, n, &pmalloc_tmp_list, node) {
-			list_move(&data->node, &pmalloc_final_list);
-			pmalloc_connect(data);
-		}
-	}
+	pmalloc_kobject = root;
+	list_for_each_entry(data, &pmalloc_list, node)
+		data->pool_kobject = pmalloc_connect(data);
 	mutex_unlock(&pmalloc_mutex);
 	return 0;
 }

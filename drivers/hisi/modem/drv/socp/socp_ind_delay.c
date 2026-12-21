@@ -233,7 +233,7 @@ static const struct of_device_id socp_dev_of_memalloc_match[] = {
 * 返 回 值  : 成功与否
 *****************************************************************************/
 
-static int __init socp_memalloc_probe(struct platform_device *pdev)
+static int socp_memalloc_probe(struct platform_device *pdev)
 {
     u32 ulTimeout=0;
     s32 ret;
@@ -305,7 +305,7 @@ static struct platform_driver socp_mem_driver = {
 *
 * 返 回 值  : 成功与否
 *****************************************************************************/
-static int socp_reserve_area(struct reserved_mem *rmem)
+static int __init socp_reserve_area(struct reserved_mem *rmem)
 {
     char *status  ;
 

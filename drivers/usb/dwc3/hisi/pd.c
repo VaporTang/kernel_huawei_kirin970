@@ -999,7 +999,7 @@ static void tca_devouces_rel(void)
 }
 
 /*lint +e715 +e747 +e455*/
-static int __init pd_probe(struct platform_device *pdev)
+static int pd_probe(struct platform_device *pdev)
 {
 	int ret;
 	struct device *dev = &pdev->dev;
