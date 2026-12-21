@@ -170,3 +170,9 @@ Use ieee80211_is_any_nullfunc for all three RX cases including the local QoS-onl
 Keep randomized layout macros and pair rawmidi buffer references on normal and fault exits under the local IRQ and realloc locks. Restore idempotent blktrace enable with the queue mutex. Check IPv6 net arguments including SCTP and the WireGuard 4.9.224 switch, and both CIPSO category paths. Skip the absent objtool CFI model.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.223-224.xz) SHA-256 `331c53df89aaeea78b4112736513820ff804d6848d06c3dfbfd8a3dfc14577f5`
+
+## 4.9.225 · Kirin 970 ARM64
+
+Check L2TP netlink tunnel references, UAPI debug flags and socket overhead declarations. Confirm the ARM64 kexec end address and Alienware output lifetime. Keep the custom standalone plugin recipes without the absent upstream HOST_EXTRACXXFLAGS warning override.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.224-225.xz) SHA-256 `de4c12381cc60f3ea53eb6283ced15fe326b8ade1cea5e199435580fd87c3dc4`
