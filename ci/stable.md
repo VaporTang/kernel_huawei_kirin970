@@ -1,0 +1,14 @@
+# Snow 4.9.y port log
+
+The experimental branch is separate from snow. It targets the Kirin 970 configuration. No device boot or hardware compatibility claim. The stable series is no longer maintained upstream.
+
+## 4.9.200 → 4.9.201
+
+- Base 43d289a37. [Upstream incremental patch](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.200-201.xz), SHA-256 `82820c3944f5294682dcf2aeb34ded2241624e5b129730003d6fe1b25addf689`. The full Linux 4.9.200 tarball was used for three-way comparisons.
+- 84 paths reviewed. 78 direct applications plus i915, e1000, qmi_wwan and USB configfs adaptations. The two cxgb4 callbacks already omit the redundant skb frees. No Tegra PCI host file exists here.
+- Preserve Android setup, disconnect, accessory and Huawei workqueue handling in the guarded configfs callbacks. Keep the Huawei EP0 cleanup. Initialize the new lock before driver registration.
+- Recheck the exact Linux release, strict modpost, executable CFC, CFC graph, FunctionFS symbol, and both Android kernel packages for each step. Hardware acceptance still needs boot, ADB reconnect, USB mode switches, suspend/resume, charging and camera tests. A Kirin build does not exercise unrelated architectures or every modified driver.
+
+## 中文摘要
+
+本分支不改变 snow 的版本。首个增量涉及 84 个路径，实际修改 82 个。cxgb4 的两处改动已存在，仓库没有 Tegra PCI 驱动。USB 合并保留 Android 与华为的控制请求、配件断开及 EP0 清理逻辑。构建和打包检查只能覆盖当前配置，硬件行为仍待实测。每次升级单独保存来源、差异与验证结果。

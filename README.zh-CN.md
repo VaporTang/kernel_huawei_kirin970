@@ -1,5 +1,7 @@
 # Miku Kernel · 麒麟 970 Snow
 
+**稳定版补丁实验分支 · Linux 4.9.201**。以 Snow 4.9.200 为基线，仅做构建验证，尚未上机。详见[移植记录](ci/stable.md)。
+
 [English](README.md) · [自动构建记录](https://github.com/VaporTang/kernel_huawei_kirin970/actions/workflows/snow.yml) · [原版 v2.0](https://github.com/xiaoleGun/kernel_huawei_kirin970/releases/tag/v2.0)
 
 本项目从 [xiaoleGun 的 Snow 分支](https://github.com/xiaoleGun/kernel_huawei_kirin970/tree/577503531aa9a10660604c58ca2199ce3946c3d4) 继续维护 Linux 4.9.200，属于非官方社区分支。首个目标设备为使用 Android 9 vendor 的华为 P20 Pro（CLT-AL00）。现阶段优先解决构建可靠性与 USB FunctionFS 问题。

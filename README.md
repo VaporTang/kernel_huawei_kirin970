@@ -1,5 +1,7 @@
 # Miku Kernel · Kirin 970 Snow
 
+**Experimental stable port · Linux 4.9.201.** Based on Snow 4.9.200. Build validation only. No device tests. See [port notes](ci/stable.md).
+
 [简体中文](README.zh-CN.md) · [Build runs](https://github.com/VaporTang/kernel_huawei_kirin970/actions/workflows/snow.yml) · [Original release](https://github.com/xiaoleGun/kernel_huawei_kirin970/releases/tag/v2.0)
 
 Unofficial maintenance fork of [xiaoleGun's Snow branch](https://github.com/xiaoleGun/kernel_huawei_kirin970/tree/577503531aa9a10660604c58ca2199ce3946c3d4), based on Linux 4.9.200. The initial target is a Huawei P20 Pro (CLT-AL00) with an Android 9 vendor partition. Development starts with build reliability and USB FunctionFS.
