@@ -242,3 +242,11 @@ Epoll dependency exception in fs/eventpoll.c only. [a9ed4a6560b8](https://github
 Keep HiSilicon UFS interrupt timestamps while skipping empty status and bounding retries. There is no matching local ufshcd_hold clock-gating path. Keep the PL011 vendor setup, clear failed registrations and retain console helpers at runtime. Balance connector PM references in the local non-polling variants. Review the suspend barrier, writeback queue locking and trace signature. The overflow helpers and dm-table parameter rename are already present.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.234-235.xz) SHA-256 `c43e41f561a06cab2b8f79fb5f9e91aacaf2031956041efebd7cd300ec597cc5`
+
+## 4.9.236 · Kirin 970 ARM64
+
+Keep the stack-based EL2 context intact on deferred entry. Restore the vCPU flag used by offsets and reset, the missing bnxt link mutex and its users, and both sides of Btrfs FIEMAP caching. Adapt VFIO memory locking to the local PCI code, retain zram compression and the local Digi model. The epoll and SLUB fixes are already present.
+
+保留本地 EL2 栈布局，补齐 vCPU 状态、bnxt 链路锁和 Btrfs FIEMAP 缓存依赖。沿用本地 zram 压缩路径。epoll 和 SLUB 修复已提前合入。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.235-236.xz) SHA-256 `e5a1a14d6033cd4b638861427c4232e2e6349f3bd8c744737f726cf6878a9852`
