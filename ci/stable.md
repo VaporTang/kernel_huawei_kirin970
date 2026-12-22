@@ -258,3 +258,11 @@ Preserve the existing option driver interface-7 reservation and the four-argumen
 保留本地串口接口预留和 NFS 错误处理签名。检查 USB 端点重置与省电恢复，消除可选 KVM 路径中的 PSCI 宏重定义。EL2 指令和重定位与上一版一致。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.236-237.xz) SHA-256 `2e9951149f2fdd6bbedc10fbcc216f22d75986922cb3fb2826b0a0416afb011f`
+
+## 4.9.238 · Kirin 970 ARM64
+
+Keep the existing kprobe teardown guards and disarm-before-GONE ordering. Use the full zeroed olduname snapshot with the local syscall wrapper, check UCMA sizes before taking a context, mask reply ECN and use the local objtool ignore representation. Restore the CFI retry variable assignment and the local retry constant, and pair ATM LEC with its missing nospec include and checked device lookup. No matching x86 MDS helpers or kvm_mmu_set_spte trace event exist in this tree.
+
+保留提前合入的探针释放顺序，补齐 CFI 旧重试分支和 ATM 设备索引依赖。上游 x86 MDS 辅助函数及 KVM SPTE 追踪事件在本树中不存在，未引入无关子系统。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.237-238.xz) SHA-256 `12b972feaa44bc4113e0191f65cd35dc6a20371b07686c4c6cd09773e1125a2e`
