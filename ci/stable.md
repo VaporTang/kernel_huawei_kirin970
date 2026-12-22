@@ -266,3 +266,11 @@ Keep the existing kprobe teardown guards and disarm-before-GONE ordering. Use th
 保留提前合入的探针释放顺序，补齐 CFI 旧重试分支和 ATM 设备索引依赖。上游 x86 MDS 辅助函数及 KVM SPTE 追踪事件在本树中不存在，未引入无关子系统。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.237-238.xz) SHA-256 `12b972feaa44bc4113e0191f65cd35dc6a20371b07686c4c6cd09773e1125a2e`
+
+## 4.9.239 · Kirin 970 ARM64
+
+Keep both HiSilicon memory headers next to the khugepaged dependency. Apply the epoll generation and rollback changes on top of the existing file-reference fix. Deliver the final NCM datagram before honoring the terminator. For the optional networking objects use this tree's IPv6 fragment types, complete the bonding nesting state used by detach and compare six-byte MAC fields without requiring padding.
+
+保留海思内存依赖，在既有引用修正上更新 epoll 的遍历与回滚。验证 NCM 末帧交付。可选网络配置沿用本地 IPv6 分片定义，补齐 bonding 嵌套状态并按六字节比较地址。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.238-239.xz) SHA-256 `a7c33f74931a9212cd0c59c07c03f58ad6a4c419565a58837249946f3e1f1f06`
