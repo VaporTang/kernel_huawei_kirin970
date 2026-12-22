@@ -1348,6 +1348,9 @@ static const struct usb_device_id option_ids[] = {
 	/* Telit FT980-KS */
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1054, 0xff),
 		.driver_info = (kernel_ulong_t)&telit_noctrl2_res3_blacklist },
+	/* Telit FN980 (PCIe) */
+	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1055, 0xff),
+		.driver_info = (kernel_ulong_t)&telit_noctrl0_res1_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_ME910),
 		.driver_info = (kernel_ulong_t)&telit_me910_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_ME910_DUAL_MODEM),
@@ -1360,6 +1363,9 @@ static const struct usb_device_id option_ids[] = {
 	  .driver_info = (kernel_ulong_t)&telit_noctrl0_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_LE910),
 		.driver_info = (kernel_ulong_t)&telit_le910_blacklist },
+	/* Telit LE910Cx (RNDIS) */
+	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1203, 0xff),
+		.driver_info = (kernel_ulong_t)&telit_noctrl2_res3_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_LE910_USBCFG4),
 		.driver_info = (kernel_ulong_t)&telit_le922_blacklist_usbcfg3 },
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_LE920),
@@ -1374,6 +1380,12 @@ static const struct usb_device_id option_ids[] = {
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, TELIT_PRODUCT_LE920A4_1213, 0xff) },
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_LE920A4_1214),
 		.driver_info = (kernel_ulong_t)&telit_le922_blacklist_usbcfg3 },
+	/* Telit LE910Cx (rmnet) */
+	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1230, 0xff),
+		.driver_info = (kernel_ulong_t)&telit_noctrl0_res12_blacklist },
+	/* Telit LE910Cx (RNDIS) */
+	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1231, 0xff),
+		.driver_info = (kernel_ulong_t)&telit_noctrl2_res3_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, 0x1260),
 		.driver_info = (kernel_ulong_t)&telit_noctrl0_res12_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, 0x1261),

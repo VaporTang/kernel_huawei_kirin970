@@ -298,3 +298,15 @@ The x86 KVM NX recovery routine and the NVMe target rearm site in nvmet_start_ct
 本树没有对应的 x86 KVM NX 恢复函数和 NVMe 控制器启动时的定时器重设语句，本地定时器启动已有 KATO 判断。另编译 232 个 ARM64 对象，用户态提取 NCM 函数验证 10 组速率、160 组队列和 10 处分配失败。尚未实机验证。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.240-241.xz) SHA-256 `187d872372c261648fd1b63007183ab1d63a938423e24c701665f04dfa636848`
+
+## 4.9.242 · Kirin 970 ARM64
+
+Use the existing split fscrypt headers, ioctl wrappers and EEXIST behavior. Keep the vendor filesystem checks and update six ext4 and F2FS cross-policy paths to EXDEV. Retain F2FS checkpoint diagnostics. Reuse dwc3_core_exit after successful core initialization, respecting the local OTG step and single ULPI cleanup. Map four Telit IDs to local interface masks and check the 9p Unix address before measuring it.
+
+The extra ARM64 builds cover KVM, NUMA and both fscrypt consumers. Check CP14 table indices and the 12-digit automatic Git suffix. The optional Ceph and ath10k sources still have older API gaps. Only their isolated disconnect and VHT rate functions were exercised in userspace.
+
+本树已经拆分 fscrypt 头文件，两个文件系统已使用新接口。保留厂商检查，在 ext4 与 F2FS 的六处跨策略操作中返回 EXDEV。保留 F2FS 检查点循环诊断。DWC3 复用已有的退出函数，按初始化阶段回收 OTG、PHY 和 ULPI。四个 Telit 设备沿用本地接口表，9p 先检查地址。
+
+额外编译 ARM64 KVM、NUMA 与两个文件系统，核对 CP14 映射和 12 位 Git 自动后缀。可选的 Ceph 和 ath10k 仍存在旧接口差异，仅在用户态单独验证断开清理和 VHT 速率函数。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.241-242.xz) SHA-256 `36d318d5aa57cb26f07a34542aac3b4e55ba04a97c072f02652f2a75b9411ad1`
