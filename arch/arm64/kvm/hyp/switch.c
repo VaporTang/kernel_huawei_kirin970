@@ -17,9 +17,7 @@
 
 #include <linux/types.h>
 #include <linux/jump_label.h>
-#include <uapi/linux/psci.h>
-
-#include <kvm/arm_psci.h>
+#include <linux/kvm_host.h>
 
 #include <asm/kvm_asm.h>
 #include <asm/kvm_emulate.h>

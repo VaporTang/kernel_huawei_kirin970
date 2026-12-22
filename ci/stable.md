@@ -250,3 +250,11 @@ Keep the stack-based EL2 context intact on deferred entry. Restore the vCPU flag
 保留本地 EL2 栈布局，补齐 vCPU 状态、bnxt 链路锁和 Btrfs FIEMAP 缓存依赖。沿用本地 zram 压缩路径。epoll 和 SLUB 修复已提前合入。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.235-236.xz) SHA-256 `e5a1a14d6033cd4b638861427c4232e2e6349f3bd8c744737f726cf6878a9852`
+
+## 4.9.237 · Kirin 970 ARM64
+
+Preserve the existing option driver interface-7 reservation and the four-argument NFS recall error callback. Check USB endpoint reset ordering, LPM cleanup, framebuffer scrollback removal and the GCC 10 counter format. Drop unused PSCI includes from the optional EL2 switch after the 4.9.236 uaccess import. The compiled EL2 instructions and exception-table relocations match the previous build.
+
+保留本地串口接口预留和 NFS 错误处理签名。检查 USB 端点重置与省电恢复，消除可选 KVM 路径中的 PSCI 宏重定义。EL2 指令和重定位与上一版一致。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.236-237.xz) SHA-256 `2e9951149f2fdd6bbedc10fbcc216f22d75986922cb3fb2826b0a0416afb011f`
