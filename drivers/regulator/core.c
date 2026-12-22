@@ -1126,11 +1126,14 @@ static int machine_constraints_current(struct regulator_dev *rdev,
 }
 
 static int _regulator_do_enable(struct regulator_dev *rdev);
+static int regulator_resolve_supply(struct regulator_dev *rdev,
+				    bool *supply_enabled);
 
 /**
  * set_machine_constraints - sets regulator constraints
  * @rdev: regulator source
  * @constraints: constraints to apply
+ * @supply_enabled: whether an early supply enable must be unwound on failure
  *
  * Allows platform initialisation code to define and constrain
  * regulator circuits e.g. valid voltage/current ranges, etc.  NOTE:
@@ -1139,7 +1142,7 @@ static int _regulator_do_enable(struct regulator_dev *rdev);
  * set_mode.
  */
 static int set_machine_constraints(struct regulator_dev *rdev,
-	const struct regulation_constraints *constraints)
+	const struct regulation_constraints *constraints, bool *supply_enabled)
 {
 	int ret = 0;
 	const struct regulator_ops *ops = rdev->desc->ops;
@@ -1154,6 +1157,18 @@ static int set_machine_constraints(struct regulator_dev *rdev,
 		return -ENOMEM;
 
 	ret = machine_constraints_voltage(rdev, rdev->constraints);
+	if (ret == -EPROBE_DEFER && rdev->supply_name && !rdev->supply) {
+		/*
+		 * A bypassed regulator needs its parent voltage. Retry only
+		 * the voltage step, using the same constraints allocation.
+		 */
+		ret = regulator_resolve_supply(rdev, supply_enabled);
+		if (ret)
+			return ret;
+		if (!rdev->supply)
+			return -EPROBE_DEFER;
+		ret = machine_constraints_voltage(rdev, rdev->constraints);
+	}
 	if (ret != 0)
 		return ret;
 
@@ -1264,8 +1279,6 @@ static int set_machine_constraints(struct regulator_dev *rdev,
 static int set_supply(struct regulator_dev *rdev,
 		      struct regulator_dev *supply_rdev)
 {
-	int err;
-
 	rdev_info(rdev, "supplied by %s\n", rdev_get_name(supply_rdev));
 
 	if (!try_module_get(supply_rdev->owner))
@@ -1273,8 +1286,8 @@ static int set_supply(struct regulator_dev *rdev,
 
 	rdev->supply = create_regulator(supply_rdev, &rdev->dev, "SUPPLY");
 	if (rdev->supply == NULL) {
-		err = -ENOMEM;
-		return err;
+		module_put(supply_rdev->owner);
+		return -ENOMEM;
 	}
 	supply_rdev->open_count++;
 
@@ -1627,11 +1640,12 @@ static struct regulator_dev *regulator_dev_lookup(struct device *dev,
 	return NULL;
 }
 
-static int regulator_resolve_supply(struct regulator_dev *rdev)
+static int regulator_resolve_supply(struct regulator_dev *rdev,
+				    bool *supply_enabled)
 {
 	struct regulator_dev *r;
 	struct device *dev = rdev->dev.parent;
-	int ret;
+	int ret = 0;
 
 	/* No supply to resovle? */
 	if (!rdev->supply_name)
@@ -1666,7 +1680,7 @@ static int regulator_resolve_supply(struct regulator_dev *rdev)
 	}
 
 	/* Recursively resolve the supply of the supply */
-	ret = regulator_resolve_supply(r);
+	ret = regulator_resolve_supply(r, NULL);
 	if (ret < 0) {
 		put_device(&r->dev);
 		return ret;
@@ -1678,17 +1692,25 @@ static int regulator_resolve_supply(struct regulator_dev *rdev)
 		return ret;
 	}
 
-	/* Cascade always-on state to supply */
-	if (_regulator_is_enabled(rdev)) {
+	/* An early lookup can precede the child's boot-time enable. */
+	ret = _regulator_is_enabled(rdev);
+	if (ret < 0)
+		goto put_supply;
+	if (ret || (supply_enabled && (rdev->constraints->always_on ||
+				       rdev->constraints->boot_on))) {
 		ret = regulator_enable(rdev->supply);
-		if (ret < 0) {
-			_regulator_put(rdev->supply);
-			rdev->supply = NULL;
-			return ret;
-		}
+		if (ret < 0)
+			goto put_supply;
+		if (supply_enabled)
+			*supply_enabled = true;
 	}
 
 	return 0;
+
+put_supply:
+	regulator_put(rdev->supply);
+	rdev->supply = NULL;
+	return ret;
 }
 
 /* Internal regulator request function */
@@ -1760,7 +1782,7 @@ found:
 		return regulator;
 	}
 
-	ret = regulator_resolve_supply(rdev);
+	ret = regulator_resolve_supply(rdev, NULL);
 	if (ret < 0) {
 		regulator = ERR_PTR(ret);
 		put_device(&rdev->dev);
@@ -3297,6 +3319,9 @@ static int _regulator_get_voltage(struct regulator_dev *rdev)
 		ret = rdev->desc->fixed_uV;
 	} else if (rdev->supply) {
 		ret = _regulator_get_voltage(rdev->supply->rdev);
+	} else if (rdev->supply_name && !device_is_registered(&rdev->dev)) {
+		/* A pass-through switch may need a supply during registration. */
+		return -EPROBE_DEFER;
 	} else {
 		return -EINVAL;
 	}
@@ -4018,7 +4043,7 @@ static int regulator_register_resolve_supply(struct device *dev, void *data)
 {
 	struct regulator_dev *rdev = dev_to_rdev(dev);
 
-	if (regulator_resolve_supply(rdev))
+	if (regulator_resolve_supply(rdev, NULL))
 		rdev_dbg(rdev, "unable to resolve supply\n");
 
 	return 0;
@@ -4041,6 +4066,7 @@ regulator_register(const struct regulator_desc *regulator_desc,
 	const struct regulator_init_data *init_data;
 	struct regulator_config *config = NULL;
 	static atomic_t regulator_no = ATOMIC_INIT(-1);
+	bool supply_enabled = false;
 	struct regulator_dev *rdev;
 	struct device *dev;
 	int ret, i;
@@ -4088,6 +4114,12 @@ regulator_register(const struct regulator_desc *regulator_desc,
 		return ERR_PTR(-ENOMEM);
 	}
 
+	/* Keep one release path even if constraint setup or device_add fails. */
+	device_initialize(&rdev->dev);
+	rdev->dev.class = &regulator_class;
+	rdev->dev.parent = dev;
+	dev_set_drvdata(&rdev->dev, rdev);
+
 	init_data = regulator_of_get_init_data(dev, regulator_desc, config,
 					       &rdev->dev.of_node);
 	if (!init_data) {
@@ -4129,11 +4161,10 @@ regulator_register(const struct regulator_desc *regulator_desc,
 		}
 	}
 
-	/* register with sysfs */
-	rdev->dev.class = &regulator_class;
-	rdev->dev.parent = dev;
-	dev_set_name(&rdev->dev, "regulator.%lu",
-		    (unsigned long) atomic_inc_return(&regulator_no));
+	ret = dev_set_name(&rdev->dev, "regulator.%lu",
+			   (unsigned long)atomic_inc_return(&regulator_no));
+	if (ret)
+		goto wash;
 
 	/* set regulator constraints */
 	if (init_data)
@@ -4144,15 +4175,7 @@ regulator_register(const struct regulator_desc *regulator_desc,
 	else if (regulator_desc->supply_name)
 		rdev->supply_name = regulator_desc->supply_name;
 
-	/*
-	 * Attempt to resolve the regulator supply, if specified,
-	 * but don't return an error if we fail because we will try
-	 * to resolve it again later as more regulators are added.
-	 */
-	if (regulator_resolve_supply(rdev))
-		rdev_dbg(rdev, "unable to resolve supply\n");
-
-	ret = set_machine_constraints(rdev, constraints);
+	ret = set_machine_constraints(rdev, constraints, &supply_enabled);
 	if (ret < 0)
 		goto wash;
 
@@ -4175,13 +4198,18 @@ regulator_register(const struct regulator_desc *regulator_desc,
 	    !rdev->desc->fixed_uV)
 		rdev->is_switch = true;
 
-	ret = device_register(&rdev->dev);
-	if (ret != 0) {
-		put_device(&rdev->dev);
+	ret = device_add(&rdev->dev);
+	if (ret)
 		goto unset_supplies;
-	}
 
-	dev_set_drvdata(&rdev->dev, rdev);
+	/* An early SUPPLY link had no sysfs target before device_add(). */
+	if (rdev->supply) {
+		ret = sysfs_create_link_nowarn(&rdev->supply->rdev->dev.kobj,
+					       &rdev->dev.kobj,
+					       rdev->supply->supply_name);
+		if (ret)
+			rdev_dbg(rdev, "could not link early supply: %d\n", ret);
+	}
 
 #if defined (CONFIG_HISI_PMIC_DEBUG) || defined(CONFIG_HISI_SR_DEBUG)
         list_add(&rdev->list, &regulator_list);
@@ -4200,12 +4228,17 @@ unset_supplies:
 	unset_regulator_supplies(rdev);
 	mutex_unlock(&regulator_list_mutex);
 wash:
-	kfree(rdev->constraints);
+	if (rdev->supply) {
+		if (supply_enabled && regulator_disable(rdev->supply))
+			rdev_warn(rdev, "failed to disable early supply\n");
+		regulator_put(rdev->supply);
+		rdev->supply = NULL;
+	}
 	mutex_lock(&regulator_list_mutex);
 	regulator_ena_gpio_free(rdev);
 	mutex_unlock(&regulator_list_mutex);
 clean:
-	kfree(rdev);
+	put_device(&rdev->dev);
 	kfree(config);
 	return ERR_PTR(ret);
 }

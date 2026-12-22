@@ -286,3 +286,15 @@ The 4.9.236–240 review covered the pre-applied epoll, SLUB and kprobe changes.
 本轮复核提前合入的 epoll、SLUB 和 kprobe 改动。USB 网络共享 NCM 接收函数在用户态模拟的 320 组合法输入中，从交付 1,120 帧改善为 4.9.239 起交付全部 1,440 帧。FunctionFS 未改动，尚未进行硬件验证。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.239-240.xz) SHA-256 `3d338a15ec58d32fae9ef81b29c8b8bc82303bdb0f5ccb7d23f99c6859d77fb6`
+
+## 4.9.241 · Kirin 970 ARM64
+
+Apply the regulator constraints before resolving the supply. Retry a deferred voltage check once for a named supply, reusing one allocation. Balance early supply acquisition on registration errors and link it after device_add. Reuse the HiSilicon NCM table for separate SS and SS+ copies. Keep IPVS's invalid-command fallback alongside the new length check to avoid a GCC 13 uninitialized return.
+
+The x86 KVM NX recovery routine and the NVMe target rearm site in nvmet_start_ctrl are absent here. The local timer start already checks KATO. The supplementary ARM64 build covers 232 objects. Extracted NCM functions passed 10 speed combinations, 160 queue checks and 10 allocation failures. Hardware behavior remains untested.
+
+先应用稳压器约束。具名供电因电压探测延迟时复用原对象重试一次，注册失败会撤销提前取得的供电引用。沿用海思 NCM 表，为 SS 和 SS+ 分别分配描述符。IPVS 保留非法命令的兜底返回值和新增长度检查。
+
+本树没有对应的 x86 KVM NX 恢复函数和 NVMe 控制器启动时的定时器重设语句，本地定时器启动已有 KATO 判断。另编译 232 个 ARM64 对象，用户态提取 NCM 函数验证 10 组速率、160 组队列和 10 处分配失败。尚未实机验证。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.240-241.xz) SHA-256 `187d872372c261648fd1b63007183ab1d63a938423e24c701665f04dfa636848`
