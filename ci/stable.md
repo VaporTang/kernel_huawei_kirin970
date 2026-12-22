@@ -330,3 +330,15 @@ Apply the receive window clamp to both TCP and MPTCP. Complete the mac80211 tail
 常规 TCP 和 MPTCP 都遵守接收窗口上限。补齐 mac80211 克隆缓冲区处理，拓宽 PEAK USB 时间戳运算。Xen 内部共享中断位移到 RX 和 TX 之间，使两个组合掩码都能被 ARM64 指令编码。补编和宿主模拟覆盖这些路径。x86 旧文件缺少对应的 IB 控制逻辑并有历史合并标记，保留原状。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.243-244.xz) SHA-256 `5ff701c4b4f7042059cffc5756425b542f2469d88b80647b565b81fcee2a9502`
+
+## 4.9.245 · Kirin 970 ARM64
+
+Unwind the mac80211 pre-insertion station transitions. Publish the Sun keyboard reset state before queueing work, then wake and cancel it on disable. Give PCA9546 the same four-channel switch descriptor for ID and device-tree matching. Use the embedded i.MX clock notifier, retain the fallback without COMMON_CLK, guard shared IRQ register access and detach both callbacks even on failed resume. Check ACPI GED names and the x86 CLFLUSHOPT entry.
+
+Apply the two independent 8xx accessed-bit corrections. Defer the 17 PowerPC entry and user-access flush paths and their parameter documentation together. This tree lacks the RFI flush infrastructure and security_features.h. Seven of the paths would apply mechanically, but would leave unresolved dependencies. Auxiliary ARM64 objects and host simulations do not establish hardware behavior.
+
+回退 mac80211 插入前的站点状态。Sun 键盘先置复位状态再排队，禁用时唤醒并取消任务。统一 PCA9546 两种匹配方式的四通道配置。i.MX 用嵌入的时钟通知对象，保留无公共时钟框架时的兼容路径，限制共享中断访问，恢复失败时仍解除中断和时钟通知。
+
+单独纳入 PowerPC 8xx 的两处页表访问位修正。本树缺少 RFI 刷新基础和 security_features.h，成组暂缓 17 个 PowerPC 入口和用户访问刷新路径及其参数文档，其中七项虽可直接应用却缺少其余依赖。补编和宿主模拟不代表真机结果。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.244-245.xz) SHA-256 `b34445c36d0be5ad8a25ffc1ccecdb1d9dc3c54d0188cf3264bef1e7110d70f7`
