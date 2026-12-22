@@ -318,3 +318,15 @@ Limit powercap energy_uj to the owner. The normal Kirin configuration leaves POW
 powercap 的 energy_uj 仅允许所有者访问。麒麟正式配置保持关闭 POWERCAP。单独启用并编译后，检查 ARM64 对象中的赋值指令，确认只读模式由 0444 改为 0400，支持重置的模式由 0644 改为 0600。华为充电控制与正式配置均未变动。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.242-243.xz) SHA-256 `5b72b47139af5c591f3e93360e7dec7e9649fcffa141ccccb68cdd920e8fe7be`
+
+## 4.9.244 · Kirin 970 ARM64
+
+Defer all unresolved named pass-through supplies. On ext4 mount failure put the initialized kobject and wait for its release on both the registration and quota error paths. Test inline truncate, XFS rmap ordering and pNFS lock cleanup. Clear unowned pinctrl names on partial allocation failure and reset perf address-space selection for each filter. Preserve rejection of excluded kernel addresses.
+
+Apply the receive window clamp to both TCP and MPTCP. Complete the mac80211 tailroom conversion on cloned buffers. Widen PEAK USB arithmetic before shifting or subtracting 32-bit timestamps. Keep the private Xen common EOI bit between RX and TX so both masks fit the arm64 LL/SC immediate constraint. Extra object builds and host models cover these paths. The inherited x86 CPU bugs file lacks the IB prctl implementation and still contains merge markers. Leave that off-target file untouched.
+
+所有已命名但尚未解析的透传供电均延迟探测。ext4 注册和配额失败共用 kobject 引用归还与释放等待。检查行内截断、XFS 反向映射排序和 pNFS 解锁。pinctrl 分配失败时清空尚未接管的名称。perf 按条件重置地址空间，并在排除内核地址时返回错误。
+
+常规 TCP 和 MPTCP 都遵守接收窗口上限。补齐 mac80211 克隆缓冲区处理，拓宽 PEAK USB 时间戳运算。Xen 内部共享中断位移到 RX 和 TX 之间，使两个组合掩码都能被 ARM64 指令编码。补编和宿主模拟覆盖这些路径。x86 旧文件缺少对应的 IB 控制逻辑并有历史合并标记，保留原状。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.243-244.xz) SHA-256 `5ff701c4b4f7042059cffc5756425b542f2469d88b80647b565b81fcee2a9502`

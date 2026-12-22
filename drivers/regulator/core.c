@@ -3319,8 +3319,7 @@ static int _regulator_get_voltage(struct regulator_dev *rdev)
 		ret = rdev->desc->fixed_uV;
 	} else if (rdev->supply) {
 		ret = _regulator_get_voltage(rdev->supply->rdev);
-	} else if (rdev->supply_name && !device_is_registered(&rdev->dev)) {
-		/* A pass-through switch may need a supply during registration. */
+	} else if (rdev->supply_name) {
 		return -EPROBE_DEFER;
 	} else {
 		return -EINVAL;
