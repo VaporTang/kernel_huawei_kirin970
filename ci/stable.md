@@ -274,3 +274,15 @@ Keep both HiSilicon memory headers next to the khugepaged dependency. Apply the 
 保留海思内存依赖，在既有引用修正上更新 epoll 的遍历与回滚。验证 NCM 末帧交付。可选网络配置沿用本地 IPv6 分片定义，补齐 bonding 嵌套状态并按六字节比较地址。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.238-239.xz) SHA-256 `a7c33f74931a9212cd0c59c07c03f58ad6a4c419565a58837249946f3e1f1f06`
+
+## 4.9.240 · Kirin 970 ARM64
+
+Use the local option driver tables for the Telit FT980-KS and Cellient MPL200 interfaces. The USBTV probe lacks the earlier USB hold. On audio setup failure, hold V4L2 through video teardown and USB cleanup, then leave final disposal to its release callback. Check the Bluetooth completion paths, optional L2CAP filter and both BT_HS configurations.
+
+The 4.9.236–240 review covered the pre-applied epoll, SLUB and kprobe changes. In a userspace model of the NCM receive path, delivery of 320 valid transfers improved from 1,120 to 1,440 out of 1,440 frames at 4.9.239. This covers USB networking. FunctionFS was unchanged. The branch remains untested on hardware.
+
+沿用本地串口接口表。USBTV 的音频初始化失败时，持有 V4L2 引用直到视频与 USB 清理完成，最终释放交由原回调。核对蓝牙完成通知、可选 L2CAP 过滤器和 BT_HS 开关。
+
+本轮复核提前合入的 epoll、SLUB 和 kprobe 改动。USB 网络共享 NCM 接收函数在用户态模拟的 320 组合法输入中，从交付 1,120 帧改善为 4.9.239 起交付全部 1,440 帧。FunctionFS 未改动，尚未进行硬件验证。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.239-240.xz) SHA-256 `3d338a15ec58d32fae9ef81b29c8b8bc82303bdb0f5ccb7d23f99c6859d77fb6`

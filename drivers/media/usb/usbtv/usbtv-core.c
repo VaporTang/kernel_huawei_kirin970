@@ -109,7 +109,14 @@ static int usbtv_probe(struct usb_interface *intf,
 	return 0;
 
 usbtv_audio_fail:
+	/* Keep the registered video device alive until USB cleanup ends. */
+	v4l2_device_get(&usbtv->v4l2_dev);
+	usb_set_intfdata(intf, NULL);
 	usbtv_video_free(usbtv);
+	usb_put_dev(usbtv->udev);
+	usbtv->udev = NULL;
+	v4l2_device_put(&usbtv->v4l2_dev);
+	return ret;
 
 usbtv_video_fail:
 	usb_set_intfdata(intf, NULL);
