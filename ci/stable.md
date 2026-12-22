@@ -310,3 +310,11 @@ The extra ARM64 builds cover KVM, NUMA and both fscrypt consumers. Check CP14 ta
 额外编译 ARM64 KVM、NUMA 与两个文件系统，核对 CP14 映射和 12 位 Git 自动后缀。可选的 Ceph 和 ath10k 仍存在旧接口差异，仅在用户态单独验证断开清理和 VHT 速率函数。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.241-242.xz) SHA-256 `36d318d5aa57cb26f07a34542aac3b4e55ba04a97c072f02652f2a75b9411ad1`
+
+## 4.9.243 · Kirin 970 ARM64
+
+Limit powercap energy_uj to the owner. The normal Kirin configuration leaves POWERCAP off. In an additional ARM64 build, verify the mode assignment in powercap_sys.o, changing read-only 0444 to 0400 and reset-capable 0644 to 0600. The Huawei charging controls and the build configuration are unchanged.
+
+powercap 的 energy_uj 仅允许所有者访问。麒麟正式配置保持关闭 POWERCAP。单独启用并编译后，检查 ARM64 对象中的赋值指令，确认只读模式由 0444 改为 0400，支持重置的模式由 0644 改为 0600。华为充电控制与正式配置均未变动。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.242-243.xz) SHA-256 `5b72b47139af5c591f3e93360e7dec7e9649fcffa141ccccb68cdd920e8fe7be`
