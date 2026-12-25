@@ -2987,8 +2987,15 @@ static inline int pskb_trim_rcsum(struct sk_buff *skb, unsigned int len)
 {
 	if (likely(len >= skb->len))
 		return 0;
-	if (skb->ip_summed == CHECKSUM_COMPLETE)
+	if (skb->ip_summed == CHECKSUM_COMPLETE) {
 		skb->ip_summed = CHECKSUM_NONE;
+	} else if (skb->ip_summed == CHECKSUM_PARTIAL) {
+		unsigned int hdlen = min(skb_headlen(skb), len);
+		int offset = skb_checksum_start_offset(skb) + skb->csum_offset;
+
+		if (offset < 0 || offset + sizeof(__sum16) > hdlen)
+			return -EINVAL;
+	}
 	return __pskb_trim(skb, len);
 }
 

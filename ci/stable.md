@@ -430,3 +430,15 @@ Keep the vendor IPv4 mark expression and apply IPTOS_RT_MASK. Update all four RE
 保留本树 IPv4 标记判断，改用 IPTOS_RT_MASK。同步四处 RED 调用的 Scell_log 参数，按速度限制 UAC2 包长，为 NCM 和 EEM 选择 CRC32。x86 的 pud_free_pmd_page 只判断 pud_none，没有对应的页释放操作，保留原实现。仅做 ARM64 构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.250-251.xz) SHA-256 `5bbb614df6be2197b9b9761ffe861d8f52fb287c4fae0ce0105924983bdb4868`
+
+## 4.9.252 · Kirin 970 ARM64
+
+Port Linux 4.9.252 with the ARM64 PMU guard, partition lifetime changes, XCOPY session and LUN references, network, DMA, SPI, UBIFS and driver updates. Match the new sense codes across the target headers and transport. Carry IPv4 DF information into the tunnel MTU check.
+
+Apply the partial checksum trim check in include/linux/skbuff.h. This tree uses an inline pskb_trim_rcsum with no slow helper in net/core/skbuff.c. Reject a checksum field outside the retained linear data while keeping the existing CHECKSUM_COMPLETE behavior. Extend linker text patterns without dropping Huawei CFI, CFC or ftrace sections. ARM64 build checks only.
+
+移植 Linux 4.9.252 的 ARM64 PMU 判断、分区引用、XCOPY 会话与 LUN 引用，以及网络、DMA、SPI、UBIFS 和驱动更新。核对目标端错误码和传输层映射。隧道检查 MTU 前合并 IPv4 DF 标志。
+
+本树没有 net/core/skbuff.c 中的慢路径函数。在 include/linux/skbuff.h 的内联 pskb_trim_rcsum 中检查部分校验和字段是否仍在线性数据内，保留原有完整校验和处理。扩展链接脚本的代码段匹配，同时保留华为 CFI、CFC 和 ftrace。仅做 ARM64 构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.251-252.xz) SHA-256 `ae8ebc3a2a2b817b24f35cdbfa7ebf25d367c2786b2a01ba227a7d7cb90d82de`
