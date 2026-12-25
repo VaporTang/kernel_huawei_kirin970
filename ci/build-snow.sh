@@ -4,7 +4,9 @@ set -euo pipefail
 controller=$(cd "$(dirname "$0")" && pwd -P)
 cd "$controller/.."
 if [[ $# == 2 && "$1" == --compare-parent ]]; then
-    parent=$(git rev-parse HEAD^)
+    port=$(git rev-list -1 HEAD -- Makefile)
+    git diff --quiet "$port" HEAD -- . ':!ci/build-snow.sh' ':!.github/workflows/snow.yml' ':!README.md' ':!README.zh-CN.md'
+    parent=$(git rev-parse "$port^")
     cd "$2"
     test "$(git rev-parse HEAD)" = "$parent"
     unset GITHUB_OUTPUT GITHUB_STEP_SUMMARY
@@ -50,6 +52,10 @@ mkdir -p out
 printf '%s %s\n' "$version" "$epoch" >out/.snow-build
 python3 --version
 echo "Snow source $(git rev-parse HEAD)"
+# The vendor CFC rules invoke the unversioned cross preprocessor directly.
+cpp_version=$("${CROSS_COMPILE}cpp" -dumpfullversion)
+test "$cpp_version" = "$("${CROSS_COMPILE}gcc-13" -dumpfullversion)"
+echo "Cross cpp $cpp_version"
 "${CROSS_COMPILE}gcc-13" --version
 "${CROSS_COMPILE}ld" --version
 # Keep the diagnostics restored after 4.9.224. The wrapper checks only

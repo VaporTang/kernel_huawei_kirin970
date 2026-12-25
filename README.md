@@ -20,7 +20,7 @@ Use Ubuntu 24.04 on a case-sensitive filesystem. Linux 4.9.254 requires GCC 5.1 
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y bc binutils-aarch64-linux-gnu bison build-essential gcc-13-aarch64-linux-gnu cpio flex git libelf-dev libssl-dev python3 python-is-python3 zlib1g-dev
+sudo apt-get install -y bc binutils-aarch64-linux-gnu bison build-essential gcc-13-aarch64-linux-gnu cpp-aarch64-linux-gnu cpio flex git libelf-dev libssl-dev python3 python-is-python3 zlib1g-dev
 git clone --depth 1 --branch feat/snow-stable-4-9 https://github.com/VaporTang/kernel_huawei_kirin970.git
 cd kernel_huawei_kirin970
 JOBS=4 bash ci/build-snow.sh
