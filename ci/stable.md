@@ -558,3 +558,11 @@ Port Linux 4.9.263. Save timed futex and poll restart state through the common h
 移植 Linux 4.9.263。定时 futex 和 poll 经通用助手记录重启信息。保留独立的 restart_block 头文件，x86 的状态在 thread_struct 中，配套钩子放在 signal.c。ARM64 原生和兼容分发保持不变。USB 字符串复用原缓冲区，统一 126 字节上限并处理空字符串。同步 ext4 系统区域、whiteout 回滚及 RPC 清理。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.262-263.xz) SHA-256 `d1ab3f7e8bfb43fa4135877a4e9f24bff4e6b5d10f90da0b37e3e04a3ad70659`
+
+## 4.9.264 · Kirin 970 ARM64
+
+Port Linux 4.9.264. Bound ARM64 exclusive-store retries at 128 with Snow's software PAN access windows. Keep PI proxy start under wait_lock, recheck late acquisition at cleanup, handle non-PI pending robust words and separate retry from address faults. Restore the upstream sign bit index 11 for both 12-bit WAKE_OP fields. Keep Snow's two layout annotations and explicit exiting reset. Preserve .253 ACPI rollback under the ID allocator, including failed names and final destruction. With NFSv3 and v4.1 enabled the optional flexfiles layout follows NFS_V4. Snow keeps NFS off.
+
+移植 Linux 4.9.264。ARM64 独占写最多重试 128 次，保留软件 PAN 访问保护。PI 代理加锁在 wait_lock 内启动，清理时复查迟到的所有权交接。区别可重试状态和访问错误，处理非 PI 待完成的健壮锁。WAKE_OP 两个 12 位参数恢复上游符号位索引 11。保留两处布局注解与 exiting 清零。ACPI 切换 ID 分配器时保留 .253 的回滚，补齐命名失败和最后一次释放。可选测试配置的 flexfiles 默认值跟随 NFS_V4，Snow 正式配置仍关闭 NFS。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.263-264.xz) SHA-256 `c38c29da1be91ebd5bf418f0a96ad6602ef03f46452a2990e2a4e6cc281e4122`
