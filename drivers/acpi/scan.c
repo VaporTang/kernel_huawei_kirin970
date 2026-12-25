@@ -470,6 +470,19 @@ static void acpi_device_release(struct device *dev)
 	kfree(acpi_dev);
 }
 
+/* Drop the reservation under acpi_device_lock, including failed adds. */
+static void acpi_bus_id_put_locked(struct acpi_device_bus_id *bus_id)
+{
+	if (bus_id->instance_no) {
+		bus_id->instance_no--;
+		return;
+	}
+
+	list_del(&bus_id->node);
+	kfree_const(bus_id->bus_id);
+	kfree(bus_id);
+}
+
 static void acpi_device_del(struct acpi_device *device)
 {
 	struct acpi_device_bus_id *acpi_device_bus_id;
@@ -481,12 +494,7 @@ static void acpi_device_del(struct acpi_device *device)
 	list_for_each_entry(acpi_device_bus_id, &acpi_bus_id_list, node)
 		if (!strcmp(acpi_device_bus_id->bus_id,
 			    acpi_device_hid(device))) {
-			if (acpi_device_bus_id->instance_no > 0)
-				acpi_device_bus_id->instance_no--;
-			else {
-				list_del(&acpi_device_bus_id->node);
-				kfree(acpi_device_bus_id);
-			}
+			acpi_bus_id_put_locked(acpi_device_bus_id);
 			break;
 		}
 
@@ -673,7 +681,14 @@ int acpi_device_add(struct acpi_device *device,
 	}
 	if (!found) {
 		acpi_device_bus_id = new_bus_id;
-		strcpy(acpi_device_bus_id->bus_id, acpi_device_hid(device));
+		acpi_device_bus_id->bus_id =
+			kstrdup_const(acpi_device_hid(device), GFP_KERNEL);
+		if (!acpi_device_bus_id->bus_id) {
+			pr_err(PREFIX "Memory allocation error for bus id\n");
+			result = -ENOMEM;
+			goto err_free_new_bus_id;
+		}
+
 		acpi_device_bus_id->instance_no = 0;
 		list_add_tail(&acpi_device_bus_id->node, &acpi_bus_id_list);
 	}
@@ -708,6 +723,12 @@ int acpi_device_add(struct acpi_device *device,
 	if (device->parent)
 		list_del(&device->node);
 	list_del(&device->wakeup_list);
+	acpi_bus_id_put_locked(acpi_device_bus_id);
+	goto err_unlock;
+
+ err_free_new_bus_id:
+	kfree(new_bus_id);
+ err_unlock:
 	mutex_unlock(&acpi_device_lock);
 
  err_detach:

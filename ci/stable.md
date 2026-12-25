@@ -442,3 +442,21 @@ Apply the partial checksum trim check in include/linux/skbuff.h. This tree uses 
 本树没有 net/core/skbuff.c 中的慢路径函数。在 include/linux/skbuff.h 的内联 pskb_trim_rcsum 中检查部分校验和字段是否仍在线性数据内，保留原有完整校验和处理。扩展链接脚本的代码段匹配，同时保留华为 CFI、CFC 和 ftrace。仅做 ARM64 构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.251-252.xz) SHA-256 `ae8ebc3a2a2b817b24f35cdbfa7ebf25d367c2786b2a01ba227a7d7cb90d82de`
+
+## 4.9.253 · Kirin 970 ARM64
+
+Port Linux 4.9.253 driver, network, filesystem, memory management and architecture updates. Check the force-feedback flush hook, NCM alignment, RNDIS query size, ext4 rename rollback, NFS activity and audit name locking.
+
+Share ACPI bus ID cleanup between device removal and registration failure. Drop the reservation under the same mutex, unlink the last owner before freeing it, and free a never-published allocation separately. Reconcile this local change when moving to per-device instance IDs.
+
+Bring forward only the two TIPC hunks from Linux 4.9.278 so the transmit path checks for an empty queue, fetches the first header and then reads its importance. The unadjusted .253 order triggers a new compiler warning on the optional TIPC build. ARM64 build checks only.
+
+移植 Linux 4.9.253 的驱动、网络、文件系统、内存管理和架构更新。核对力反馈清理、NCM 对齐、RNDIS 查询长度、ext4 重命名回滚、NFS 活跃引用和审计名称锁。
+
+ACPI 设备删除和注册失败共用总线 ID 回收逻辑，在同一互斥锁下归还引用，末次先摘链再释放。尚未入链的分配单独回收。后续引入按设备分配实例 ID 时需要重新核对这处改动。
+
+只提前移入 Linux 4.9.278 的两段 TIPC 修正。发送前先检查空队列，再取包头和优先级，消除原 .253 补丁在补充配置下引入的编译警告。仅做 ARM64 构建检查。
+
+[Linux 4.9.278 TIPC](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.277-278.xz) SHA-256 cf1ca257cc9a33b111fc3fb38d31d7ad4bd6f8201a442b5ce488494da4f20001
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.252-253.xz) SHA-256 `c23d881ea49b3c6838c031512260fea98e15b31221ac69cc39f8375bd2fbc284`
