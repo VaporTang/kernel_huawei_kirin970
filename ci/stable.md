@@ -366,3 +366,19 @@ Use free bit 15 alongside the Snow USB resume flag. Place the Btrfs single-profi
 USB 新标志使用空闲的第 15 位，保留本树的恢复标志。Btrfs 在条带约束前检查单一配置，保留 HDMI 的 ELD 和 PCM 锁改动。efivarfs 已符合撤销后的状态，旧 x86 分支缺少用户 IBPB 状态。仅做 ARM64 构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.246-247.xz) SHA-256 `e9c70e8b5bc05903ab3e32a9d44a7469d869c526961603fba226291566edfe9c`
+
+## 4.9.248 · Kirin 970 ARM64
+
+Take SPI resource management and queue teardown, i.MX arbitration handling, trace instance, TTY, network, filesystem and audio fixes. Hold the FunctionFS endpoint lock through the snapshot only. Accept the two descriptor sizes validated by this tree and check for an absent slot. Keep the Huawei gadget interface.
+
+Initialize the bond slave kobject on allocation and publish it only when device setup is complete. A failed sysfs entry removes the directory without dropping the caller's reference. Release AD storage with the last reference, independently of the parent or the separate notification work. Keep QSPI IRQ data managed until IRQ removal, initialize cookies and completions first, reject a missing MSPI resource and unregister the master before shutdown.
+
+Adapt the controller and serial ID tables, keeping Snow's existing masks. The Fibocom IoT entry targeted by a comment change and the tools copy of the x86 instruction header are absent. ARM64 build validation only.
+
+纳入 SPI 资源与队列回收、i.MX 仲裁、跟踪实例、TTY、网络、文件系统与音频改动。FunctionFS 仅在锁内读取端点快照，检查空指针与两种有效长度，锁外复制给调用方。保留华为设备接口。
+
+绑定网络接口的对象在分配时初始化，完成设备设置后再发布。创建文件失败只撤下目录，外层完成回滚后归还引用。最后一个引用释放聚合状态，不再依赖父对象或独立的通知任务。QSPI 的中断数据与设备一起管理，先初始化中断参数和完成量。缺少必需的 MSPI 资源时报错，关闭硬件前先注销控制器。
+
+按本树表项适配手柄和串口 ID，保留现有掩码。缺少仅需修改注释的 Fibocom 物联网条目和工具目录的 x86 指令头文件。仅做 ARM64 构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.247-248.xz) SHA-256 `d2863606963dcd0a2cd3a4a7ce0203b1723db43c61401c5da8b18bbed4a4d056`
