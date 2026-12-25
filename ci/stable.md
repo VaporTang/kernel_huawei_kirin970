@@ -566,3 +566,11 @@ Port Linux 4.9.264. Bound ARM64 exclusive-store retries at 128 with Snow's softw
 移植 Linux 4.9.264。ARM64 独占写最多重试 128 次，保留软件 PAN 访问保护。PI 代理加锁在 wait_lock 内启动，清理时复查迟到的所有权交接。区别可重试状态和访问错误，处理非 PI 待完成的健壮锁。WAKE_OP 两个 12 位参数恢复上游符号位索引 11。保留两处布局注解与 exiting 清零。ACPI 切换 ID 分配器时保留 .253 的回滚，补齐命名失败和最后一次释放。可选测试配置的 flexfiles 默认值跟随 NFS_V4，Snow 正式配置仍关闭 NFS。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.263-264.xz) SHA-256 `c38c29da1be91ebd5bf418f0a96ad6602ef03f46452a2990e2a4e6cc281e4122`
+
+## 4.9.265 · Kirin 970 ARM64
+
+Port Linux 4.9.265. Preserve the Snow ACM notification counters outside BREAK. Follow asserted BREAK semantics and pair both TTY writers on read_lock. Include only the two dependent CDC ACM hunks from patch-4.9.286-287.xz for the push and serialization, tracked for later deduplication. Keep the interface rollback and DTR log change. Stop the ext4 journal before dropping the whiteout inode, unwind audit workers and move IPv6 connection checks to TCP/DCCP.
+
+移植 Linux 4.9.265。保留 Snow 的其余 ACM 计数规则，按 BREAK 有效位上报。单独补入 patch-4.9.286-287.xz 中 CDC ACM 的两个配套片段，让两个写入端共用 read_lock，并在解锁后主动提交，后续按已合入处理。同步接口回滚和 DTR 日志调整。ext4 先停止事务再释放 whiteout，完善审计线程回滚，并将 IPv6 连接检查移至 TCP 和 DCCP。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.264-265.xz) SHA-256 `d19b975b1968bcd5b88c3b21291267fe9e96143db3484041c487a376f8968147`
