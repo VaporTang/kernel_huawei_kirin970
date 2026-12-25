@@ -1,6 +1,6 @@
 VERSION = 4
 PATCHLEVEL = 9
-SUBLEVEL = 257
+SUBLEVEL = 258
 EXTRAVERSION =
 NAME = Roaring Lionus
 
@@ -954,6 +954,17 @@ endif
 #	endif
 #endif
 #endif
+
+# The vendor tree disables automatic -pg above. Only skip recordmcount
+# when profiling was explicitly enabled and GCC emits __mcount_loc.
+ifdef CONFIG_FTRACE_MCOUNT_RECORD
+ifneq ($(filter -pg,$(KBUILD_CFLAGS)),)
+  ifeq ($(call cc-option-yn,-mrecord-mcount),y)
+    KBUILD_CFLAGS += -mrecord-mcount
+    export CC_USING_RECORD_MCOUNT := 1
+  endif
+endif
+endif
 
 # We trigger additional mismatches with less inlining
 ifdef CONFIG_DEBUG_SECTION_MISMATCH

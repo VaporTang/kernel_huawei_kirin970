@@ -508,3 +508,13 @@ The supplemental ARM64 build caught an uninitialized deboost flag. Propagate PI 
 补充编译检出 deboost 未初始化。唤醒失败时返回实际错误并将桶锁留给调用方释放，注入的访问错误不再写用户字。到 .260 时按新版调用约定同步调整。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.256-257.xz) SHA-256 `bf8828f7453ea876036673f034b9cf1fbe012606bfb0009ff4128e9208115f93`
+
+## 4.9.258 · Kirin 970 ARM64
+
+Port Linux 4.9.258. Keep the .255 busy-owner reference contract by bringing forward only the .259 handle_exit_race busy result. Reload the futex word for a missing or dead owner. Filter xattrs before reading through the local VFS signature. Require actual -pg instrumentation before switching off the recordmcount postprocessor. Keep the local tracing defaults. The DWC3 ULPI file and busy loop are absent in this tree.
+
+移植 Linux 4.9.258。仅提前采用 .259 的忙状态返回值，保留退出中属主的引用。属主已退出或不存在时重新读取 futex 值。按本地 VFS 接口先过滤再读扩展属性。仅在实际启用 -pg 且编译器生成记录时停用 recordmcount 后处理，保留现有跟踪默认值。此树缺少对应的 DWC3 ULPI 文件和轮询函数。
+
+Busy-result hunk only · [4.9.259](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.258-259.xz) SHA-256 `d035212ea28393ff86dd8ba5caa2911a9fecfcd1330e39dd9427b5a56aa1592b`
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.257-258.xz) SHA-256 `c68cda84b7f54f92941c1498f9f5af764bd7b0b73eb739a042b83b6a5e1d0156`
