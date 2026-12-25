@@ -472,3 +472,18 @@ Keep the upstream ARM64 GCC minimum. Use Ubuntu 24.04 AArch64 GCC 13 for this br
 保留上游 ARM64 编译器最低版本要求。实验分支改用 Ubuntu 24.04 的 AArch64 GCC 13，切换时在同一环境重编父提交。4.9.253 严格试编时 53 个目标的 163 条既有诊断被当成错误，重试按目标、源码、类别、消息和次数逐项匹配。保留诊断和原设备配置。检查方法见 ci/stable-process.md。只做构建验证。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.253-254.xz) SHA-256 `d95d95d24552eeafd5eb5459a7aec399b360b0cdc95724c77345dd1fdb063ce3`
+
+## 4.9.255 · Kirin 970 ARM64
+
+Port Linux 4.9.255. Merge the native and compat futex entry points, preserve both Huawei scheduler exit hooks, and drop the removed PF_EXITPIDONE term in the Dubai and UID liveness checks. Both paths still test PF_EXITING and PF_SIGNALED. Keep the local QMI device roster and add the Cinterion DTR quirk.
+
+The original .255 PI owner test assigns FUTEX_STATE_DEAD even when an owner is still exiting. Compare the state instead, keep a reference for -EBUSY, and clear the local waiter pointer before the next lock attempt. This takes only the state and busy-result semantics referenced below. The full exit-race revalidation remains for the later series. Reconcile these hunks on reaching those patches.
+
+移植 Linux 4.9.255。合并原生与兼容 futex 入口，保留华为两处调度退出回调。Dubai 与 UID 存活检查移除已废弃的 PF_EXITPIDONE 项，仍检查 PF_EXITING 与 PF_SIGNALED。保留本树 QMI 设备表，加入 Cinterion 的 DTR 规则。
+
+原增量用赋值改写了仍在退出的持锁任务状态。改为比较状态，遇到 -EBUSY 保留引用供等待路径释放，并在下一轮加锁前清空本地等待指针。仅提前采用下列补丁的状态判定和忙返回值语义。后续移植到对应版本时，需一起复核完整的退出竞态重检逻辑。
+
+- [4.9.258](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.257-258.xz) SHA-256 `c68cda84b7f54f92941c1498f9f5af764bd7b0b73eb739a042b83b6a5e1d0156`
+- [4.9.259](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.258-259.xz) SHA-256 `d035212ea28393ff86dd8ba5caa2911a9fecfcd1330e39dd9427b5a56aa1592b`
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.254-255.xz) SHA-256 `50bb5a79ea2cc5f1ad4900d47133f5270fa19440533db9ace0410ecc503e7a1a`
