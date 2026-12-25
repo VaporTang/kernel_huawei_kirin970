@@ -402,3 +402,19 @@ FunctionFS 的两种超高速使用同一槽位，解绑时清除别名。RNDIS 
 另从 Linux 4.9.271 只引入 SPI 分配归属修复，涉及 spi.c 和 spi.h，并澄清字段注释。分配和注册同时托管时，执行回调之前两条记录都已摘下。此时再搜索分配记录会重复归还引用，改用持久标记。仅做 ARM64 构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.248-249.xz) SHA-256 `8e11914e8678a336039b4da4747c0ffd2b7f46eb4d2ed2aa19ec592293e45250`
+
+## 4.9.250 · Kirin 970 ARM64
+
+Take Linux 4.9.250 bus, networking, driver, filesystem and userspace header updates. Keep the vendor module loader hooks. Issue KOBJ_ADD only after module initialization and the LIVE notification. Set GOING at bug_cleanup before undoing module metadata.
+
+Check Xenbus watch filters with the updated callback signatures, the new pending count and backend event coalescing. Restore the IPv6 peer on a failed route lookup. Reevaluate the L2TP peer family and check the userspace socket state under the socket lock. Use wide quota offsets and validate the USB audio alternate setting before access.
+
+Adapt the Realtek coefficient sequence for ALC236 and ALC256 and add the Dell ALC299 microphone pin chain. The ALC289 codec and the quirk targeted by its one-line change are both absent. Do not register a new codec. ARM64 build validation only.
+
+移植 Linux 4.9.250 总线、网络、驱动、文件系统和用户空间头文件改动。保留华为模块加载路径，初始化完成并通知 LIVE 后再发送 KOBJ_ADD。在 bug_cleanup 设置 GOING，再回收模块元数据。
+
+核对 Xenbus 过滤回调、待处理计数和后端事件合并。IPv6 路由查找失败时恢复原对端，L2TP 发送时重新判断地址类型，并在锁内核对用户套接字状态。配额计算先扩宽偏移，USB 音频访问备用配置前检查接口和数量。
+
+适配 ALC236 与 ALC256 系数顺序，为已有的 ALC299 接入戴尔麦克风引脚修复。本树缺少 ALC289 编解码器和对应的旧匹配项，未新增该型号。仅做 ARM64 构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.249-250.xz) SHA-256 `a644d2deb135476ec25dd8b257797893a13a9ecbbc0adf998b04bd67515c8b7f`
