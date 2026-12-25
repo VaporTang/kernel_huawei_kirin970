@@ -526,3 +526,11 @@ Port Linux 4.9.259. Reconcile the earlier PI busy return and move owner-death ha
 移植 Linux 4.9.259。衔接上一版的 PI 忙状态，在组装 newtid 后处理属主退出标记。纳入 ARM64 MMU 指令屏障与配套 ICMP 改动。按旧版 option 表为 P685M 保留接口 3、4，补入 PowerA 型号。本树缺少对应的 AXP20x 稳压器驱动和 x86 i8042 forcemux 表，不将上游重复的 DMI 初始化项移到其他表。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.258-259.xz) SHA-256 `d035212ea28393ff86dd8ba5caa2911a9fecfcd1330e39dd9427b5a56aa1592b`
+
+## 4.9.260 · Kirin 970 ARM64
+
+Port Linux 4.9.260. Switch both PI wake and its caller to the new lock handoff, keeping the access check before the user write. Carry the ARM64 atomic constraints. Read the atomic compaction counter when snapshotting zsmalloc, keeping the vendor zram statistics and writeback attributes. Keep Huawei's host-tool guard when querying libcrypto. Check iSCSI netlink permission at the receiver entrance so a denied message never enters the multicast reply path with an unset group.
+
+移植 Linux 4.9.260。同步切换 PI 唤醒和调用方的锁交接，保留用户写入前的访问检查。更新 ARM64 原子操作约束。读取 zsmalloc 统计快照时采用原子访问，保留华为 zram 统计和回写属性。查询 libcrypto 时保留华为的构建工具条件。将 iSCSI 权限检查移至接收入口，避免拒绝消息进入组号未赋值的组播回复路径。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.259-260.xz) SHA-256 `f37d636e1013f94bed74cce04af3d65930dc3c947547fd9e4c00c4aa650cc562`
