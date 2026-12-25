@@ -550,3 +550,11 @@ Port Linux 4.9.262. Keep the Huawei MMC decoder and CMD6 default while applying 
 移植 Linux 4.9.262。保留华为 MMC 解码和 CMD6 默认值，补齐分区切换超时回退，按本地表加入三条 CP210x 设备号。USB/IP 的探测和断开路径已有逐项加锁调用，补入配套的 stub.h 和 stub_main.c 并同步 stub_dev 的关闭与套接字处理。手机配置继续关闭 USB/IP。LM90 仅在成功暂停 MAX6657 后恢复配置，消除两条编译警告。这棵树没有 X-Gene MSI 驱动。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.261-262.xz) SHA-256 `2152685c1a294e06e149c8e60bf29c13ee92d8845686f6dbb5004093472e51fe`
+
+## 4.9.263 · Kirin 970 ARM64
+
+Port Linux 4.9.263. Save timed futex and poll restart state through the common helper. Keep the separate restart_block header and implement the x86 hook in signal.c because Snow carries status in thread_struct. Preserve ARM64 native and compat dispatch. Keep the gadget string buffer stable, use the shared 126-byte limit and handle an empty string. Include ext4 system zones, whiteout rollback and RPC cleanup.
+
+移植 Linux 4.9.263。定时 futex 和 poll 经通用助手记录重启信息。保留独立的 restart_block 头文件，x86 的状态在 thread_struct 中，配套钩子放在 signal.c。ARM64 原生和兼容分发保持不变。USB 字符串复用原缓冲区，统一 126 字节上限并处理空字符串。同步 ext4 系统区域、whiteout 回滚及 RPC 清理。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.262-263.xz) SHA-256 `d1ab3f7e8bfb43fa4135877a4e9f24bff4e6b5d10f90da0b37e3e04a3ad70659`
