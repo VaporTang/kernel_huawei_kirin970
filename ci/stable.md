@@ -342,3 +342,15 @@ Apply the two independent 8xx accessed-bit corrections. Defer the 17 PowerPC ent
 单独纳入 PowerPC 8xx 的两处页表访问位修正。本树缺少 RFI 刷新基础和 security_features.h，成组暂缓 17 个 PowerPC 入口和用户访问刷新路径及其参数文档，其中七项虽可直接应用却缺少其余依赖。补编和宿主模拟不代表真机结果。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.244-245.xz) SHA-256 `b34445c36d0be5ad8a25ffc1ccecdb1d9dc3c54d0188cf3264bef1e7110d70f7`
+
+## 4.9.246 · Kirin 970 ARM64
+
+Keep CPU-off free of printk and pick up the filesystem, CAN, SCTP and network fixes. Apply the ext4 index test alongside the vendor metadata checks. Correct the BNXT A2 page and propagate its read result. Free the mac80211 station under sta_mtx on every failed insertion, including allocation and duplicate checks before publication. Clean queues only after the corresponding publication path.
+
+Skip the efivarfs eviction free that .247 reverses. Failed creation and list teardown already own these entries. Snow uses 64-bit PEAK time shifts, retries regulator voltage with one constraints allocation and propagates snd_ctl_add errors directly. Keep these equivalents. The TI ABB driver and the previously deferred PowerPC radix KUP header are absent. ARM64 build validation only.
+
+纳入 CPU 下电、文件系统、CAN、SCTP 和网络改动。ext4 按本树的元数据检查调整索引判断。BNXT 改为读取 A2 第零页，保留读取错误。mac80211 在持有站点锁时统一释放插入失败的站点，覆盖分配失败和重复站点，按需要清理已经发布的队列。
+
+efivarfs 的创建失败和卸载路径已有释放责任，跳过 .247 将撤销的驱逐释放。保留 PEAK 的 64 位移位、稳压器复用约束和声卡添加失败直接返回的实现。TI ABB 驱动和上期暂缓的 PowerPC KUP 头文件缺失。仅做 ARM64 构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.245-246.xz) SHA-256 `40f2a638571b5657f0ba226484cafd71045f1b4ec2fbbbef66c72b1e2e62fe21`
