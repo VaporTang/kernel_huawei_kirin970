@@ -487,3 +487,13 @@ The original .255 PI owner test assigns FUTEX_STATE_DEAD even when an owner is s
 - [4.9.259](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.258-259.xz) SHA-256 `d035212ea28393ff86dd8ba5caa2911a9fecfcd1330e39dd9427b5a56aa1592b`
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.254-255.xz) SHA-256 `50bb5a79ea2cc5f1ad4900d47133f5270fa19440533db9ace0410ecc503e7a1a`
+
+## 4.9.256 · Kirin 970 ARM64
+
+Port Linux 4.9.256. This upstream increment changes only SUBLEVEL. Bring the version-header fix from the next increment forward by one release. Keep the real 4.9.256 release string and pin LINUX_VERSION_CODE to 264703. Without this fix consumers see 4.10.0. Leave the KERNEL_VERSION macro and all unrelated Makefile hunks unchanged. Reconcile the header hunk in .257.
+
+移植 Linux 4.9.256。原增量只更新 SUBLEVEL。提前采用下一版的版本头修正，保留真实 4.9.256 发布字符串，将 LINUX_VERSION_CODE 固定为 264703，避免驱动误判为 4.10.0。保留 KERNEL_VERSION 宏，其他构建改动交给 .257。
+
+Version header only · [4.9.257](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.256-257.xz) SHA-256 `bf8828f7453ea876036673f034b9cf1fbe012606bfb0009ff4128e9208115f93`
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.255-256.xz) SHA-256 `439fbca6fad693f94cddf5ad66a4c9f94603a8b2655a355bc8f512ff73fe23bc`
