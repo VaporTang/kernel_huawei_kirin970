@@ -354,3 +354,15 @@ Skip the efivarfs eviction free that .247 reverses. Failed creation and list tea
 efivarfs 的创建失败和卸载路径已有释放责任，跳过 .247 将撤销的驱逐释放。保留 PEAK 的 64 位移位、稳压器复用约束和声卡添加失败直接返回的实现。TI ABB 驱动和上期暂缓的 PowerPC KUP 头文件缺失。仅做 ARM64 构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.245-246.xz) SHA-256 `40f2a638571b5657f0ba226484cafd71045f1b4ec2fbbbef66c72b1e2e62fe21`
+
+## 4.9.247 · Kirin 970 ARM64
+
+Correct ARM64 PTE accessibility and huge-page fault ordering. Apply PCI attach, USB, storage and filesystem fixes. Drop the lookup reference when a regulator supplies itself and defer if the substitute is unavailable. Hold runtime PM across UFS shutdown and unwind a failed resume before the existing forced-shutdown exit. Retain the platform quiesce sequence.
+
+Use free bit 15 alongside the Snow USB resume flag. Place the Btrfs single-profile check before stripe constraints. Keep the HDMI ELD and PCM lock changes together. The efivarfs eviction revert is already satisfied. This x86 tree lacks the user IBPB state. ARM64 build validation only.
+
+修正 ARM64 页表可访问性和大页缺页处理顺序，纳入 PCI、USB、存储和文件系统改动。稳压器自引用时归还查找引用，替代设备不可用时延后探测。UFS 关机持有运行时电源引用，恢复失败时归还引用，保留平台原有的停队列顺序和强制退出路径。
+
+USB 新标志使用空闲的第 15 位，保留本树的恢复标志。Btrfs 在条带约束前检查单一配置，保留 HDMI 的 ELD 和 PCM 锁改动。efivarfs 已符合撤销后的状态，旧 x86 分支缺少用户 IBPB 状态。仅做 ARM64 构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.246-247.xz) SHA-256 `e9c70e8b5bc05903ab3e32a9d44a7469d869c526961603fba226291566edfe9c`

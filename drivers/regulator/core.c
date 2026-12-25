@@ -1670,6 +1670,8 @@ static int regulator_resolve_supply(struct regulator_dev *rdev,
 			return ret;
 
 		if (have_full_constraints()) {
+			if (IS_ERR_OR_NULL(dummy_regulator_rdev))
+				return -EPROBE_DEFER;
 			r = dummy_regulator_rdev;
 			get_device(&r->dev);
 		} else {
@@ -1677,6 +1679,19 @@ static int regulator_resolve_supply(struct regulator_dev *rdev,
 				rdev->supply_name, rdev->desc->name);
 			return -EPROBE_DEFER;
 		}
+	}
+
+	if (r == rdev) {
+		dev_err(dev, "Supply for %s (%s) resolved to itself\n",
+			rdev->desc->name, rdev->supply_name);
+		/* Drop the reference returned by regulator_dev_lookup(). */
+		put_device(&r->dev);
+		if (!have_full_constraints() || dummy_regulator_rdev == rdev)
+			return -EINVAL;
+		if (IS_ERR_OR_NULL(dummy_regulator_rdev))
+			return -EPROBE_DEFER;
+		r = dummy_regulator_rdev;
+		get_device(&r->dev);
 	}
 
 	/* Recursively resolve the supply of the supply */
