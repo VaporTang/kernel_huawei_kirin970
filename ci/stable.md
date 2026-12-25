@@ -418,3 +418,15 @@ Adapt the Realtek coefficient sequence for ALC236 and ALC256 and add the Dell AL
 适配 ALC236 与 ALC256 系数顺序，为已有的 ALC299 接入戴尔麦克风引脚修复。本树缺少 ALC289 编解码器和对应的旧匹配项，未新增该型号。仅做 ARM64 构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.249-250.xz) SHA-256 `a644d2deb135476ec25dd8b257797893a13a9ecbbc0adf998b04bd67515c8b7f`
+
+## 4.9.251 · Kirin 970 ARM64
+
+Port Linux 4.9.251 USB, network, driver and core updates. Take the UDC read lock, preserve the existing reverse configfs unbind order and use the SuperSpeedPlus cap. Restore periodic endpoint interval checks after selecting each U1 and U2 timeout, before conversion to hub units. Add the M5710 interface match beside the local Fibocom block.
+
+Keep the vendor IPv4 mark expression and apply IPTOS_RT_MASK. Update all four RED callers with Scell_log, bound UAC2 packet sizes by speed and select CRC32 for NCM and EEM. The local x86 pud_free_pmd_page only reports pud_none and never frees a page. No destructor applies there. ARM64 build checks only.
+
+移植 Linux 4.9.251 的 USB、网络、驱动和核心更新。读取 UDC 名称时加锁，保留原有 configfs 逆序解绑，更新最高速度。先决定 U1 和 U2 超时，再按纳秒比较周期端点的服务间隔，最后转换为集线器单位。在本树 Fibocom 表项后加入 M5710 匹配。
+
+保留本树 IPv4 标记判断，改用 IPTOS_RT_MASK。同步四处 RED 调用的 Scell_log 参数，按速度限制 UAC2 包长，为 NCM 和 EEM 选择 CRC32。x86 的 pud_free_pmd_page 只判断 pud_none，没有对应的页释放操作，保留原实现。仅做 ARM64 构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.250-251.xz) SHA-256 `5bbb614df6be2197b9b9761ffe861d8f52fb287c4fae0ce0105924983bdb4868`
