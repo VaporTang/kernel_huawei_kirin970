@@ -497,3 +497,14 @@ Port Linux 4.9.256. This upstream increment changes only SUBLEVEL. Bring the ver
 Version header only · [4.9.257](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.256-257.xz) SHA-256 `bf8828f7453ea876036673f034b9cf1fbe012606bfb0009ff4128e9208115f93`
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.255-256.xz) SHA-256 `439fbca6fad693f94cddf5ad66a4c9f94603a8b2655a355bc8f512ff73fe23bc`
+
+## 4.9.257 · Kirin 970 ARM64
+
+Port Linux 4.9.257. Retain the .256 version header cap, move the retpoline compiler option to x86 and carry the paired futex and rtmutex changes. Keep the .255 PI owner busy reference and the cleared retry pointer. Build the generic ELF dump stubs inline. Merge the new xpad products and vendor entries without replacing Huawei's table. Preserve EXS82 and use the local option driver's reserved-interface records for MV31 MBIM (3) and RMNET (0).
+
+移植 Linux 4.9.257。沿用 .256 的版本头上限，将 retpoline 编译选项限定到 x86。同步移植 futex 与 rtmutex，保留 .255 的忙引用和重试前清空指针逻辑。通用 ELF 转储桩改为内联。按现有表补充 xpad 型号与厂商项，保留 EXS82，按旧版 option 驱动的接口表分别为 MV31 MBIM 和 RMNET 保留接口 3 和 0。
+The supplemental ARM64 build caught an uninitialized deboost flag. Propagate PI wake errors without releasing the hash bucket twice or reporting a successful handoff. Do not write the user word on an injected fault. Keep the previous caller contract until .260 changes both sides.
+
+补充编译检出 deboost 未初始化。唤醒失败时返回实际错误并将桶锁留给调用方释放，注入的访问错误不再写用户字。到 .260 时按新版调用约定同步调整。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.256-257.xz) SHA-256 `bf8828f7453ea876036673f034b9cf1fbe012606bfb0009ff4128e9208115f93`
