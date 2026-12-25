@@ -534,3 +534,11 @@ Port Linux 4.9.260. Switch both PI wake and its caller to the new lock handoff, 
 移植 Linux 4.9.260。同步切换 PI 唤醒和调用方的锁交接，保留用户写入前的访问检查。更新 ARM64 原子操作约束。读取 zsmalloc 统计快照时采用原子访问，保留华为 zram 统计和回写属性。查询 libcrypto 时保留华为的构建工具条件。将 iSCSI 权限检查移至接收入口，避免拒绝消息进入组号未赋值的组播回复路径。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.259-260.xz) SHA-256 `f37d636e1013f94bed74cce04af3d65930dc3c947547fd9e4c00c4aa650cc562`
+
+## 4.9.261 · Kirin 970 ARM64
+
+Port Linux 4.9.261. Insert the 88SE9215 DMA alias after 91a0 in the vendor PCI table without importing unrelated devices. Include the device-mapper queue iteration changes, EEPROM read-cycle quirk and Btrfs parity fixes.
+
+移植 Linux 4.9.261。在华为 PCI 表的 91a0 后补入 88SE9215 的 DMA 别名，保留原有相邻条目。同步设备映射队列遍历、EEPROM 额外读取周期和 Btrfs 奇偶校验改动。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.260-261.xz) SHA-256 `95e300a33e05865c67f599bb40a568703eb59c672dcbacaaffafc25aa4e8d96f`
