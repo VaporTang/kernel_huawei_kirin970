@@ -574,3 +574,11 @@ Port Linux 4.9.265. Preserve the Snow ACM notification counters outside BREAK. F
 移植 Linux 4.9.265。保留 Snow 的其余 ACM 计数规则，按 BREAK 有效位上报。单独补入 patch-4.9.286-287.xz 中 CDC ACM 的两个配套片段，让两个写入端共用 read_lock，并在解锁后主动提交，后续按已合入处理。同步接口回滚和 DTR 日志调整。ext4 先停止事务再释放 whiteout，完善审计线程回滚，并将 IPv6 连接检查移至 TCP 和 DCCP。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.264-265.xz) SHA-256 `d19b975b1968bcd5b88c3b21291267fe9e96143db3484041c487a376f8968147`
+
+### 4.9.265 · ext4 rename
+
+Follow-up for 4.9.265. On a rejected encryption context, release the buffers without stopping a transaction that has not been started. Keep the permission check and its error unchanged. Take only the fs/ext4/namei.c hunk from 4.9.268 and account for it when importing that release.
+
+4.9.265 复查修正。跨目录重命名在加密上下文检查失败时只释放缓冲区，保留原检查和错误码。此时尚未启动日志事务。仅引入 4.9.268 的 fs/ext4/namei.c 片段，后续移植时核对去重。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.267-268.xz) SHA-256 `47efcafbf639de37bce5f60ee4dc2b455dfe5046d554bd48d8d4c39f53f1c86b`
