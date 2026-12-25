@@ -518,3 +518,11 @@ Port Linux 4.9.258. Keep the .255 busy-owner reference contract by bringing forw
 Busy-result hunk only · [4.9.259](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.258-259.xz) SHA-256 `d035212ea28393ff86dd8ba5caa2911a9fecfcd1330e39dd9427b5a56aa1592b`
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.257-258.xz) SHA-256 `c68cda84b7f54f92941c1498f9f5af764bd7b0b73eb739a042b83b6a5e1d0156`
+
+## 4.9.259 · Kirin 970 ARM64
+
+Port Linux 4.9.259. Reconcile the earlier PI busy return and move owner-death handling after newtid is assembled. Take the ARM64 MMU instruction barrier and the paired ICMP changes. Use the existing option table for P685M interfaces 3 and 4. Retain the PowerA addition. Neither the AXP20x regulator driver nor the x86 i8042 forcemux table exists here. Do not attach the duplicate upstream DMI initializer to a different quirk.
+
+移植 Linux 4.9.259。衔接上一版的 PI 忙状态，在组装 newtid 后处理属主退出标记。纳入 ARM64 MMU 指令屏障与配套 ICMP 改动。按旧版 option 表为 P685M 保留接口 3、4，补入 PowerA 型号。本树缺少对应的 AXP20x 稳压器驱动和 x86 i8042 forcemux 表，不将上游重复的 DMI 初始化项移到其他表。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.258-259.xz) SHA-256 `d035212ea28393ff86dd8ba5caa2911a9fecfcd1330e39dd9427b5a56aa1592b`
