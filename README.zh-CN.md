@@ -1,6 +1,6 @@
 # Miku Kernel · 麒麟 970 Snow
 
-**稳定版补丁实验分支 · Linux 4.9.253**。以 Snow 4.9.200 为基线，仅做构建验证，尚未上机。详见[移植记录](ci/stable.md)。
+**稳定版补丁实验分支 · Linux 4.9.254**。以 Snow 4.9.200 为基线，仅做构建验证，尚未上机。详见[移植记录](ci/stable.md)。
 
 [English](README.md) · [自动构建记录](https://github.com/VaporTang/kernel_huawei_kirin970/actions/workflows/snow.yml) · [原版 v2.0](https://github.com/xiaoleGun/kernel_huawei_kirin970/releases/tag/v2.0)
 
@@ -16,12 +16,12 @@
 
 ## 本地构建
 
-推荐 Ubuntu 24.04 x86-64 和区分大小写的文件系统。源码自带 Android GCC 4.9.x 交叉编译器，其包装脚本依赖 python-is-python3 提供的 /usr/bin/python。做对照实验时请使用干净的源码目录。
+推荐使用 Ubuntu 24.04 和区分大小写的文件系统。Linux 4.9.254 要求 ARM64 使用 GCC 5.1 或更新版本，本实验分支使用 AArch64 GCC 13。既有驱动诊断的处理见[编译检查](ci/stable-process.md)。请使用干净的源码目录。
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y bc bison build-essential cpio flex git libelf-dev libssl-dev python3 python-is-python3 zlib1g-dev
-git clone --depth 1 --branch snow https://github.com/VaporTang/kernel_huawei_kirin970.git
+sudo apt-get install -y bc binutils-aarch64-linux-gnu bison build-essential gcc-13-aarch64-linux-gnu cpio flex git libelf-dev libssl-dev python3 python-is-python3 zlib1g-dev
+git clone --depth 1 --branch feat/snow-stable-4-9 https://github.com/VaporTang/kernel_huawei_kirin970.git
 cd kernel_huawei_kirin970
 JOBS=4 bash ci/build-snow.sh
 (cd out/snow && sha256sum -c SHA256SUMS)

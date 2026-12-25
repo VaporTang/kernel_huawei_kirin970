@@ -22,14 +22,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Test version rules and Android image format
         run: |
           python3 ci/test_snow.py -v
           python3 ci/test_stable_gate.py -v
+          python3 -B ci/test_snow_gcc13.py -v
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison build-essential cpio flex libelf-dev libssl-dev python3 python-is-python3 zlib1g-dev
+          sudo apt-get install -y bc binutils-aarch64-linux-gnu bison build-essential gcc-13-aarch64-linux-gnu cpio flex libelf-dev libssl-dev python3 python-is-python3 zlib1g-dev
+      - name: Compare migration parent with GCC 13
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if ! git cat-file -e HEAD^:ci/snow_gcc13.py 2>/dev/null; then
+            parent="$RUNNER_TEMP/snow-parent"
+            git worktree add --detach "$parent" HEAD^
+            bash ci/build-snow.sh --compare-parent "$parent"
+          fi
       - name: Build, package and verify ARM64 kernel
         id: kernel
         run: bash ci/build-snow.sh

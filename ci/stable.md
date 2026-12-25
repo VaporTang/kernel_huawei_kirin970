@@ -460,3 +460,15 @@ ACPI 设备删除和注册失败共用总线 ID 回收逻辑，在同一互斥�
 [Linux 4.9.278 TIPC](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.277-278.xz) SHA-256 cf1ca257cc9a33b111fc3fb38d31d7ad4bd6f8201a442b5ce488494da4f20001
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.252-253.xz) SHA-256 `c23d881ea49b3c6838c031512260fea98e15b31221ac69cc39f8375bd2fbc284`
+
+## 4.9.254 · Kirin 970 ARM64
+
+Port Linux 4.9.254. Derive the UFS reset LUN from the SCSI device even on the Huawei multiqueue path. Check the UDC soft-connect mutex, xHCI write barrier, EHCI restart and device-mapper parsing. Keep the existing SLUB failure path. Restore the missing upstream OSS index helper before checking the MIDI lookup result.
+
+Keep the upstream ARM64 GCC minimum. Use Ubuntu 24.04 AArch64 GCC 13 for this branch and recompile the parent with the same toolchain on transition. The strict 4.9.253 trial promoted 163 existing diagnostics in 53 objects to errors. Restrict retries to the recorded object, source, category, message and count. Preserve diagnostics and the original Kconfig. See ci/stable-process.md for the checks. Build validation only.
+
+移植 Linux 4.9.254。华为单队列和多队列 UFS 复位都从 SCSI 设备取得逻辑单元号。核对 UDC 软连接互斥、xHCI 写屏障、EHCI 启动与设备映射参数，保留已有的 SLUB 错误处理。先补齐上游 OSS 索引检查辅助函数，再检查 MIDI 查询返回值。
+
+保留上游 ARM64 编译器最低版本要求。实验分支改用 Ubuntu 24.04 的 AArch64 GCC 13，切换时在同一环境重编父提交。4.9.253 严格试编时 53 个目标的 163 条既有诊断被当成错误，重试按目标、源码、类别、消息和次数逐项匹配。保留诊断和原设备配置。检查方法见 ci/stable-process.md。只做构建验证。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.253-254.xz) SHA-256 `d95d95d24552eeafd5eb5459a7aec399b360b0cdc95724c77345dd1fdb063ce3`

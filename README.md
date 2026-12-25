@@ -1,6 +1,6 @@
 # Miku Kernel · Kirin 970 Snow
 
-**Experimental stable port · Linux 4.9.253.** Based on Snow 4.9.200. Build validation only. No device tests. See [port notes](ci/stable.md).
+**Experimental stable port · Linux 4.9.254.** Based on Snow 4.9.200. Build validation only. No device tests. See [port notes](ci/stable.md).
 
 [简体中文](README.zh-CN.md) · [Build runs](https://github.com/VaporTang/kernel_huawei_kirin970/actions/workflows/snow.yml) · [Original release](https://github.com/xiaoleGun/kernel_huawei_kirin970/releases/tag/v2.0)
 
@@ -16,12 +16,12 @@ Unofficial maintenance fork of [xiaoleGun's Snow branch](https://github.com/xiao
 
 ## Build
 
-Use Ubuntu 24.04 x86-64 on a case-sensitive filesystem. The tree includes the Android GCC 4.9.x cross-compiler. Its wrapper uses /usr/bin/python, supplied by python-is-python3. Use a fresh checkout for comparisons.
+Use Ubuntu 24.04 on a case-sensitive filesystem. Linux 4.9.254 requires GCC 5.1 or newer on ARM64. This experimental branch uses AArch64 GCC 13. See the [compiler checks](ci/stable-process.md) for the inherited driver diagnostics. Start with a clean checkout.
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y bc bison build-essential cpio flex git libelf-dev libssl-dev python3 python-is-python3 zlib1g-dev
-git clone --depth 1 --branch snow https://github.com/VaporTang/kernel_huawei_kirin970.git
+sudo apt-get install -y bc binutils-aarch64-linux-gnu bison build-essential gcc-13-aarch64-linux-gnu cpio flex git libelf-dev libssl-dev python3 python-is-python3 zlib1g-dev
+git clone --depth 1 --branch feat/snow-stable-4-9 https://github.com/VaporTang/kernel_huawei_kirin970.git
 cd kernel_huawei_kirin970
 JOBS=4 bash ci/build-snow.sh
 (cd out/snow && sha256sum -c SHA256SUMS)
