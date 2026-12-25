@@ -382,3 +382,23 @@ Adapt the controller and serial ID tables, keeping Snow's existing masks. The Fi
 按本树表项适配手柄和串口 ID，保留现有掩码。缺少仅需修改注释的 Fibocom 物联网条目和工具目录的 x86 指令头文件。仅做 ARM64 构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.247-248.xz) SHA-256 `d2863606963dcd0a2cd3a4a7ce0203b1723db43c61401c5da8b18bbed4a4d056`
+
+## 4.9.249 · Kirin 970 ARM64
+
+Port the ARM KVM, SPI, input, USB, TCP, filesystem and sound fixes. Keep the existing ACM tables, separate machine-word serial masks with bounds checks, and the locked Btrfs end-of-scan sentinel. Check OSS sizes before rounding. Validate a window-limited sender even without a new packet, retaining the optional MPTCP callback.
+
+Use the shared FunctionFS descriptor slot for both SuperSpeed rates and clear its alias on unbind. Report RNDIS rates as unsigned values. Give MIDI its own SuperSpeedPlus copy with the HiSilicon companion descriptors and 1024-byte packets, and free all copies on failure.
+
+Adapt Snow's enabled PL022 driver to managed master allocation and one explicit registration pair. Unregister before releasing the IRQ, DMA, tasklet or clock, avoiding register access if the HiSilicon clock cannot be enabled. Preserve the other boards' runtime PM pairing.
+
+Also take only the SPI allocation ownership fix from Linux 4.9.271 (spi.c and spi.h), with a clarified field comment. When allocation and registration are both managed, devres detaches both records before invoking either callback. Looking up the allocation then would drop a reference twice. Check the owner's flag instead. ARM64 build checks only.
+
+合入 ARM KVM、SPI、输入、USB、TCP、文件系统和音频修复。保留现有 ACM 描述符、分别做位宽检查的串口掩码和锁内的 Btrfs 扫描结束标记。OSS 先检查周期大小再取整。发送受拥塞窗口限制时即使未发包也做校验，并保留 MPTCP 可选回调。
+
+FunctionFS 的两种超高速使用同一槽位，解绑时清除别名。RNDIS 使用无符号速率。华为 MIDI 单独复制含伴随描述符的 1024 字节超高速表给 SSP，失败时统一清理。
+
+适配本机启用的 PL022，托管分配控制器，只显式注册和注销一次。先注销再释放中断、DMA、延后任务与时钟。海思时钟未能开启时跳过寄存器复位，保留其他平台的运行时电源管理配对。
+
+另从 Linux 4.9.271 只引入 SPI 分配归属修复，涉及 spi.c 和 spi.h，并澄清字段注释。分配和注册同时托管时，执行回调之前两条记录都已摘下。此时再搜索分配记录会重复归还引用，改用持久标记。仅做 ARM64 构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.248-249.xz) SHA-256 `8e11914e8678a336039b4da4747c0ffd2b7f46eb4d2ed2aa19ec592293e45250`

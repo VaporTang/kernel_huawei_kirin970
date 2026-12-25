@@ -1043,6 +1043,7 @@ static int f_midi_bind(struct usb_configuration *c, struct usb_function *f)
 	 * both speeds
 	 */
 	/* copy descriptors, and track endpoint copies */
+	status = -ENOMEM;
 	f->fs_descriptors = usb_copy_descriptors(midi_function);
 	if (!f->fs_descriptors)
 		goto fail_f_midi;
@@ -1064,6 +1065,15 @@ static int f_midi_bind(struct usb_configuration *c, struct usb_function *f)
 			goto fail_f_midi;
 	}
 #endif
+	if (gadget_is_superspeed_plus(c->cdev->gadget)) {
+#ifdef CONFIG_HISI_USB_FUNC_ADD_SS_DESC
+		f->ssp_descriptors = usb_copy_descriptors(midi_function_ss);
+#else
+		f->ssp_descriptors = usb_copy_descriptors(midi_function);
+#endif
+		if (!f->ssp_descriptors)
+			goto fail_f_midi;
+	}
 
 	kfree(midi_function);
 #ifdef CONFIG_HISI_USB_FUNC_ADD_SS_DESC
@@ -1077,14 +1087,7 @@ fail_f_midi:
 #ifdef CONFIG_HISI_USB_FUNC_ADD_SS_DESC
 	kfree(midi_function_ss);
 #endif
-	if (f->hs_descriptors)
-		usb_free_descriptors(f->hs_descriptors);
-	if (f->fs_descriptors)
-		usb_free_descriptors(f->fs_descriptors);
-#ifdef CONFIG_HISI_USB_FUNC_ADD_SS_DESC
-	if (f->ss_descriptors)
-		usb_free_descriptors(f->ss_descriptors);
-#endif
+	usb_free_all_descriptors(f);
 fail:
 	f_midi_unregister_card(midi);
 fail_register:

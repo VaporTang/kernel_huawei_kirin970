@@ -2307,7 +2307,7 @@ static int pl022_probe(struct amba_device *adev, const struct amba_id *id)
 	}
 
 	/* Allocate master with space for data */
-	master = spi_alloc_master(dev, sizeof(struct pl022));
+	master = devm_spi_alloc_master(dev, sizeof(struct pl022));
 	if (master == NULL) {
 		dev_err(&adev->dev, "probe - cannot alloc SPI master\n");
 		return -ENOMEM;
@@ -2515,7 +2515,7 @@ static int pl022_probe(struct amba_device *adev, const struct amba_id *id)
 
 	/* Register with the SPI framework */
 	amba_set_drvdata(adev, pl022);
-	status = devm_spi_register_master(&adev->dev, master);
+	status = spi_register_master(master);
 	if (status != 0) {
 		dev_err(&adev->dev,
 			"probe - problem registering spi master\n");
@@ -2542,6 +2542,7 @@ static int pl022_probe(struct amba_device *adev, const struct amba_id *id)
 	return 0;
 
  err_spi_register:
+	amba_set_drvdata(adev, NULL);
 	if (platform_info->enable_dma)
 		pl022_dma_remove(pl022);
 #if defined CONFIG_HISI_SPI
@@ -2560,7 +2561,6 @@ static int pl022_probe(struct amba_device *adev, const struct amba_id *id)
  err_no_pinctrl:
 #endif
  err_no_mem:
-	spi_master_put(master);
 	return status;
 }
 
@@ -2568,27 +2568,35 @@ static int
 pl022_remove(struct amba_device *adev)
 {
 	struct pl022 *pl022 = amba_get_drvdata(adev);
+	bool clock_on = true;
 
 	if (!pl022)
 		return 0;
 
-	/*
-	 * undo pm_runtime_put() in probe.  I assume that we're not
-	 * accessing the primecell here.
-	 */
+#ifdef CONFIG_HISI_SPI
+	/* Snow gates this clock at the end of probe, without runtime PM. */
+	if (clk_prepare_enable(pl022->clk)) {
+		dev_warn(&adev->dev, "cannot enable SSP clock for removal\n");
+		clock_on = false;
+	}
+#else
+	/* Balance the non-Hisi probe's pm_runtime_put(). */
 	pm_runtime_get_noresume(&adev->dev);
+#endif
 
-	load_ssp_default_config(pl022);
+	/* Unregister once, with all controller resources still available. */
+	spi_unregister_master(pl022->master);
+	if (clock_on)
+		load_ssp_default_config(pl022);
+	devm_free_irq(&adev->dev, adev->irq[0], pl022);
 	if (pl022->master_info->enable_dma)
 		pl022_dma_remove(pl022);
-
-	clk_disable_unprepare(pl022->clk);
+	tasklet_kill(&pl022->pump_transfers);
+	if (clock_on)
+		clk_disable_unprepare(pl022->clk);
 	amba_release_regions(adev);
-	tasklet_disable(&pl022->pump_transfers);
-#if defined CONFIG_HISI_SPI
-	spi_unregister_master(pl022->master);
 	amba_set_drvdata(adev, NULL);
-#endif
+
 	return 0;
 }
 
