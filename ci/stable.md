@@ -711,3 +711,11 @@ Port Linux 4.9.280. Keep the HCI lifetime changes advanced in .272 and the FEC r
 核对 .272 前置的蓝牙生命周期处理与本树已有的 FEC 释放顺序。光驱事件 3 按介质变化处理。Telit FD980 使用本树的指针式接口规则，管道保留本地配额检查。复核 OTG 延迟任务、V4L2 入队失败回退和 ALSA 断开顺序。仅用于构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.279-280.xz) SHA-256 `e550a6e75bfdf0f6f52d856da2c6b507c6ceadfbad7137448224d08cd414dae0`
+
+## 4.9.281 · Kirin 970 ARM64
+
+Port Linux 4.9.281. Adapt both DesignWare MMC changes to the split HI3xxx tasklet. Use the prepared stop command, issue it once before data-error DMA teardown, skip the DRTO/EBE abort and avoid waiting for an unsent stop. Serialize DMA cleanup ownership with the completion IRQ and allow the external engine to omit reset. Keep Snow CFI and add sanitizer text. Check MSI locking, HIDP wait queues, I2C short reads and PPP naming. Build and host checks only.
+
+沿用 HI3xxx 的停止命令构造与状态机。数据错误时先发必要的停止命令，超时或结束位错误时跳过。中断和任务下半部只清理一次 DMA 映射，外部引擎允许没有复位回调。保留 CFI 段，复查 MSI 锁、HIDP 等待队列、I²C 短读和 PPP 命名。尚未在设备上验证。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.280-281.xz) SHA-256 `592f04ddbb23729317685221e1f3e3820dec61676b46430f1c7a1b597b4bbfd2`

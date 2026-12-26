@@ -403,24 +403,40 @@ static void dw_mci_start_command(struct dw_mci *host,
 	mci_writel(host, CMD, cmd_flags | SDMMC_CMD_START);
 }
 
-static void send_stop_cmd(struct dw_mci *host, struct mmc_data *data)
+/* Use the controller's prepared CMD12 or SDIO abort, even with mrq->stop. */
+static void send_stop_cmd(struct dw_mci *host)
 {
+	if (host->stop_snd)
+		return;
 
-	dw_mci_start_command(host, data->stop, host->stop_cmdr);
-
+	host->stop_snd = true;
+	dw_mci_start_command(host, &host->stop, host->stop_cmdr);
 }
 
-/* DMA interface functions */
-void dw_mci_stop_dma(struct dw_mci *host)
+/*
+ * The transfer-complete IRQ and the error tasklet race to clean up a
+ * mapping. If the IRQ wins it also owns XFER_COMPLETE. Leave DW_DMA_IRQ
+ * set until the next submission so a late error can't claim it again.
+ */
+enum { DW_DMA_IDLE, DW_DMA_ACTIVE, DW_DMA_IRQ };
+
+static bool dw_mci_cancel_dma(struct dw_mci *host)
 {
-	if (host->using_dma) {
+	int owner = cmpxchg(&host->using_dma, DW_DMA_ACTIVE, DW_DMA_IDLE);
+
+	if (owner == DW_DMA_ACTIVE) {
 		host->dma_ops->stop(host);
 		host->dma_ops->cleanup(host);
-		host->dma_ops->reset(host);
-	} else {
-		/* Data transfer was stopped by the interrupt handler */
-		set_bit(EVENT_XFER_COMPLETE, &host->pending_events);
+		if (host->dma_ops->reset)
+			host->dma_ops->reset(host);
 	}
+	return owner != DW_DMA_IRQ;
+}
+
+void dw_mci_stop_dma(struct dw_mci *host)
+{
+	if (dw_mci_cancel_dma(host))
+		set_bit(EVENT_XFER_COMPLETE, &host->pending_events);
 }
 
 static int dw_mci_get_dma_dir(struct mmc_data *data)
@@ -508,8 +524,12 @@ void dw_mci_idmac_reset(struct dw_mci *host)
 static void dw_mci_dmac_complete_dma(void *arg)
 {
 	struct dw_mci *host = arg;
-	struct mmc_data *data = host->data;
+	struct mmc_data *data;
 
+	if (cmpxchg(&host->using_dma, DW_DMA_ACTIVE, DW_DMA_IRQ) !=
+	    DW_DMA_ACTIVE)
+		return;
+	data = host->data;
 	dev_vdbg(host->dev, "DMA complete\n");
 	if ((1 == host->use_dma) &&
 	    data && (data->flags & MMC_DATA_READ))
@@ -1196,7 +1216,7 @@ static int dw_mci_submit_data_dma(struct dw_mci *host, struct mmc_data *data)
 	int sg_len;
 	u32 temp;
 
-	host->using_dma = 0;
+	WRITE_ONCE(host->using_dma, DW_DMA_IDLE);
 
 	/* If we don't have a channel, we can't do DMA */
 	if (!host->use_dma)
@@ -1208,7 +1228,7 @@ static int dw_mci_submit_data_dma(struct dw_mci *host, struct mmc_data *data)
 		return sg_len;
 	}
 
-	host->using_dma = 1;
+	WRITE_ONCE(host->using_dma, DW_DMA_ACTIVE);
 
 	if (host->use_dma == TRANS_MODE_IDMAC)
 		dev_vdbg(host->dev,
@@ -1231,7 +1251,7 @@ static int dw_mci_submit_data_dma(struct dw_mci *host, struct mmc_data *data)
 	mci_writel(host, INTMASK, temp);
 
 	if (host->dma_ops->start(host, sg_len)) {
-		host->dma_ops->stop(host);
+		dw_mci_cancel_dma(host);
 		/* We can't do DMA, try PIO for this one */
 		dev_dbg(host->dev,
 			"%s: fall back to PIO mode for current transfer\n",
@@ -1453,12 +1473,7 @@ static void __dw_mci_start_request(struct dw_mci *host,
 
 	dw_mci_start_command(host, cmd, cmdflags);
 
-	if (mrq->stop)
-		host->stop_cmdr = dw_mci_prepare_command(slot->mmc, mrq->stop);
-	else {
-		if (data)
-			host->stop_cmdr = dw_mci_prep_stop(host, cmd);
-	}
+	host->stop_cmdr = data ? dw_mci_prep_stop(host, cmd) : 0;
 }
 
 static void dw_mci_start_request(struct dw_mci *host,
@@ -2055,7 +2070,7 @@ static int pro_state_send_stop(struct dw_mci *host)
 	host->cmd = NULL;
 	host->data = NULL;
 
-	if (host->mrq->stop)
+	if (!host->mrq->sbc && host->mrq->stop)
 		dw_mci_command_complete(host, host->mrq->stop);
 	else {
 		host->cmd_status = 0;
@@ -2065,26 +2080,20 @@ static int pro_state_send_stop(struct dw_mci *host)
 	return 0;
 }
 /*lint -save -e613 -e570*/
-static int pro_state_send_data(struct dw_mci *host, struct mmc_data *data, enum dw_mci_state state)
+static void dw_mci_data_abort(struct dw_mci *host)
 {
-	int ret = 1;
+	/* CRC recovery must send the abort before disabling DMA. */
+	if (!(host->data_status & (SDMMC_INT_DRTO | SDMMC_INT_EBE)))
+		send_stop_cmd(host);
+	dw_mci_stop_dma(host);
+	dw_mci_fifo_reset(host->dev, host);
+}
 
-	if (test_and_clear_bit(EVENT_DATA_ERROR,
-			       &host->pending_events)) {
-		set_bit(EVENT_XFER_COMPLETE,
-				&host->pending_events);
-		if (data && data->stop)
-			send_stop_cmd(host, data);
-		else {
-			dw_mci_start_command(host,
-					&host->stop,
-					host->stop_cmdr);
-			host->stop_snd = true;
-		}
-		/* To avoid fifo full condition */
-		dw_mci_fifo_reset(host->dev, host);
-		state = STATE_DATA_ERROR;
-		return ret;
+static enum dw_mci_state pro_state_send_data(struct dw_mci *host)
+{
+	if (test_and_clear_bit(EVENT_DATA_ERROR, &host->pending_events)) {
+		dw_mci_data_abort(host);
+		return STATE_DATA_ERROR;
 	}
 
 	if (!test_and_clear_bit(EVENT_XFER_COMPLETE,
@@ -2096,9 +2105,13 @@ static int pro_state_send_data(struct dw_mci *host, struct mmc_data *data, enum 
 		if ((host->quirks & DW_MCI_QUIRK_BROKEN_DTO) &&
 		    (host->dir_status == DW_MCI_RECV_STATUS))
 			dw_mci_set_drto(host);
-		return ret;
+		return STATE_SENDING_DATA;
 	}
-	return 0;
+
+	/* Completion may have raced the first error check. */
+	if (test_and_clear_bit(EVENT_DATA_ERROR, &host->pending_events))
+		dw_mci_data_abort(host);
+	return STATE_DATA_BUSY;
 }
 
 #ifdef CONFIG_SD_TIMEOUT_RESET
@@ -2189,13 +2202,7 @@ static void dw_mci_tasklet_func(unsigned long priv)
 
 			if (data && cmd->error &&
 					cmd != data->stop) {
-				if (host->mrq->data->stop)
-					send_stop_cmd(host, host->mrq->data);
-				else {
-					dw_mci_start_command(host, &host->stop,
-							host->stop_cmdr);
-					host->stop_snd = true;
-				}
+				send_stop_cmd(host);
 				/* To avoid fifo full condition */
 				dw_mci_fifo_reset(host->dev, host);
 				state = STATE_SENDING_STOP;
@@ -2211,12 +2218,12 @@ static void dw_mci_tasklet_func(unsigned long priv)
 			/* fall through */
 
 		case STATE_SENDING_DATA:
-			ret = pro_state_send_data(host, data, state);
-			if (1 == ret)
+			state = pro_state_send_data(host);
+			if (state != STATE_DATA_BUSY)
 				break;
 
 			set_bit(EVENT_XFER_COMPLETE, &host->completed_events);
-			prev_state = state = STATE_DATA_BUSY;
+			prev_state = state;
 			/* fall through */
 
 		case STATE_DATA_BUSY:
@@ -2306,33 +2313,24 @@ static void dw_mci_tasklet_func(unsigned long priv)
 
 			host->data = NULL;
 
-			if (!data->stop && !host->stop_snd) {
-				dw_mci_request_end(host, host->mrq);
-				goto unlock;
-			}
-
-			if (host->mrq->sbc && !data->error) {
-				if (data->stop)
+			if (!data->error) {
+				if (data->stop && !host->mrq->sbc)
+					send_stop_cmd(host);
+				else if (data->stop)
 					data->stop->error = 0;
+			} else if (test_and_clear_bit(EVENT_DATA_ERROR,
+						      &host->pending_events) &&
+				   !(status & (SDMMC_INT_DRTO | SDMMC_INT_EBE))) {
+				/* Late data error after transfer completion. */
+				send_stop_cmd(host);
+			}
+
+			/* Never wait for a stop that was not issued. */
+			if (!host->stop_snd) {
 				dw_mci_request_end(host, host->mrq);
 				goto unlock;
 			}
-
 			prev_state = state = STATE_SENDING_STOP;
-			if (!data->error)
-				send_stop_cmd(host, data);
-
-			if (test_and_clear_bit(EVENT_DATA_ERROR,
-						&host->pending_events)) {
-				if (data->stop)
-					send_stop_cmd(host, data);
-				else {
-					dw_mci_start_command(host,
-							&host->stop,
-							host->stop_cmdr);
-					host->stop_snd = true;
-				}
-			}
 			/* fall through */
 
 		case STATE_SENDING_STOP:
@@ -2347,7 +2345,6 @@ static void dw_mci_tasklet_func(unsigned long priv)
 						&host->pending_events))
 				break;
 
-			dw_mci_stop_dma(host);
 			set_bit(EVENT_XFER_COMPLETE, &host->completed_events);
 
 			state = STATE_DATA_BUSY;
