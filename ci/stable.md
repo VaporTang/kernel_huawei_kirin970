@@ -671,3 +671,11 @@ Port Linux 4.9.275. Use page_to_pgoff(tail) for file-backed futex keys, with PAG
 移植 Linux 4.9.275。文件映射的 futex 键按基础页计算尾页偏移，保留 Snow 的大页冻结、解冻和三参数反向映射接口。按现有宏的字符串化规则指定调试段，延迟工作先取消定时器再检查并发取消。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.274-275.xz) SHA-256 `eef1c3074e25a5590cc74508c27e6193e045f01c2a283bbfd54bc955b9c07a53`
+
+## 4.9.276 · Kirin 970 ARM64
+
+Port Linux 4.9.276. Keep the single SCSI error-thread reset from .273. Finish EMS USB buffer teardown before releasing the netdev. Keep Snow's digested-name layout and copy both hash fields. Pin the writeback css and remove the inode dump hook, retaining block tracing. The DA9052 regulator implementation is absent and disabled. This intermediate upstream HCI shutdown order is reverted in .279. Build checks only, do not deploy.
+
+保留 .273 已引入的 SCSI 错误处理线程复位。先回收 EMS USB 缓冲，再释放网络设备。沿用本树文件名摘要结构并写入两个哈希字段。补齐回写引用管理并移除脏 inode 日志钩子。DA9052 稳压器实现缺失且未启用。此版蓝牙关闭顺序由 .279 撤回，仅用于构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.275-276.xz) SHA-256 `0bf2244287d2b1415ca5384ef889226e25afe18aaef3408797da7a2ad75c9000`
