@@ -781,3 +781,18 @@ The separate blu_schedutil copy is unchanged. Build tests only.
 动态参数的所有权规则。独立的 blu_schedutil 实现未改。尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.284-285.xz) SHA-256 `705a0d824151c023fcadadf93ca18d6bf2a385fb41718e1e96bf4cf0781fddc4`
+
+## 4.9.286 · Kirin 970 ARM64
+
+Port Linux 4.9.286. Keep the specific 860/870 entries before the
+vendor tree's Samsung 8-series fallback so the ATI-only NCQ quirk
+is reachable without changing other models' TRIM flags. Keep sk_uid
+alongside sk_peer_lock. Guard the host testusb speed ioctl for builds
+against the 4.9 USB headers. Build and offline checks only.
+
+移植 Linux 4.9.286。Samsung 860 和 870 优先于 8 系列通配项，
+使 ATI 控制器的 NCQ 限制生效，保留其他型号原来的 TRIM 标记。
+套接字保留 sk_uid 并增加对端凭据锁。为 testusb 兼容没有测速
+命令的 4.9 用户态头文件。仅完成构建及离线检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.285-286.xz) SHA-256 `593a1336e8202bf2b2f283dee6154b6eeb040b0d07142bd74e821759813fc167`
