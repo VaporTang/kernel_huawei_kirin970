@@ -679,3 +679,11 @@ Port Linux 4.9.276. Keep the single SCSI error-thread reset from .273. Finish EM
 保留 .273 已引入的 SCSI 错误处理线程复位。先回收 EMS USB 缓冲，再释放网络设备。沿用本树文件名摘要结构并写入两个哈希字段。补齐回写引用管理并移除脏 inode 日志钩子。DA9052 稳压器实现缺失且未启用。此版蓝牙关闭顺序由 .279 撤回，仅用于构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.275-276.xz) SHA-256 `0bf2244287d2b1415ca5384ef889226e25afe18aaef3408797da7a2ad75c9000`
+
+## 4.9.277 · Kirin 970 ARM64
+
+Port Linux 4.9.277. Keep both Snow MPTCP socket paths while applying the IPv4 and IPv6 PMTU changes with the TCP MSS export. Map the u-blox R6xx reservation to the existing interface-3 blacklist pointer. Recheck iSCSI attribute namespaces, CP210x, USB link-state intervals and reproducible build timestamps. The temporary .276 HCI order remains until .279. Build tests only.
+
+沿用 Snow 的 MPTCP 套接字处理，补齐双栈 PMTU 访问与 MSS 导出。u-blox R6xx 沿用本树的接口 3 保留表。复核 iSCSI 属性分类、CP210x、USB 链路省电判断及构建时间戳。蓝牙关闭顺序仍待 .279 撤回，仅用于构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.276-277.xz) SHA-256 `8350f5dd73eb3e7e64eaef31071981cfd5f5794760babb837d801b9661c92747`
