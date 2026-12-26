@@ -620,3 +620,11 @@ Port Linux 4.9.269. Reject WAIT with CLOCK_REALTIME at futex dispatch. Adapt mas
 Fix the Hi1102A and Hi1103 resume counter declaration after 4.9.269 hides the legacy ASYNCB_SUSPENDED flag in kernel builds. Cover the tty_port_suspended() path on Linux 4.7 and newer as well as the guarded legacy path. Keep the loop limit, delay and user ABI unchanged.
 
 4.9.269 在内核构建中隐藏了旧的 ASYNCB_SUSPENDED 标志。同步修正 Hi1102A 和 Hi1103 的串口恢复计数器声明，覆盖 Linux 4.7 起的 tty_port_suspended() 路径与旧路径，保留原等待次数、间隔和用户接口。
+
+## 4.9.270 · Kirin 970 ARM64
+
+Port Linux 4.9.270. Keep the already reverted LM80 probe and complete the fan-divider prerequisite. Pair GD-ROM allocations with rollback and removal. Propagate NIU read errors without leaving PIO active, include the .278 success-result correction. Complete the RXE response setup unwind and take only the .331 socket cleanup guard. Recheck the remaining .331 destroy hunk separately when reached.
+
+移植 Linux 4.9.270。保留已有的 LM80 探测回退并补齐风扇分频设置的变量声明。修正 GD-ROM 分配失败和移除路径。NIU 退出前关闭 PIO，提前纳入 .278 的成功返回判断。补齐 RXE 接收队列初始化失败时的发送队列清理，仅提前纳入 .331 的空套接字检查，保留其销毁流程修改供后续单独核对。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.269-270.xz) SHA-256 `096f3c831f6c0994e4c686c35bf5b0b18b740fde9c79769dd6db7875600535cd`
