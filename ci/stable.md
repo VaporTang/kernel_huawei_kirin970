@@ -796,3 +796,18 @@ against the 4.9 USB headers. Build and offline checks only.
 命令的 4.9 用户态头文件。仅完成构建及离线检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.285-286.xz) SHA-256 `593a1336e8202bf2b2f283dee6154b6eeb040b0d07142bd74e821759813fc167`
+
+## 4.9.287 · Kirin 970 ARM64
+
+Port Linux 4.9.287. Keep CDC ACM byte-identical: reverse application
+confirms both the BREAK push and read-side locking were already taken
+at 4.9.265. Set UNREGISTERED before mdio registration so the caller
+can free an unsuccessful bus. Check paired PTE/PMD COW handling and
+the USB LED dependency. Build and offline checks only.
+
+移植 Linux 4.9.287。反向检查确认 .265 已有 CDC ACM 的 BREAK
+推送及读取锁，两处均不重复应用。MDIO 在注册前切换状态，失败后
+由调用方释放。同步检查普通页与大页的写时复制处理和 USB 指示灯
+依赖。尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.286-287.xz) SHA-256 `b2732a6d8310cb0e82b09cc74f684857c3d12aa27d1a684e65ca3be344ae886c`
