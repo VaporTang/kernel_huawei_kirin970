@@ -731,3 +731,21 @@ Use started requests for equal DWC3 indices. Build tests only.
 按上游撤销 CH341 长度覆盖，修正 ESD 计数顺序与 DWC3 环满判定。尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.281-282.xz) SHA-256 `c6ab969e665c719488defff26b016395dada348a3d9324260f0a4f943726f6ec`
+
+## 4.9.283 · Kirin 970 ARM64
+
+Port Linux 4.9.283. Keep the inquiry limit and one pre-lock vendor
+shutdown in hci_dev_do_close. A direct application would call it twice.
+Ignore duplicate synchronous connection completions before registration.
+Preserve Huawei's task LRU initialization and USB diagnostic while fixing
+the null endpoint path. Correct PowerPC weak binding despite a spurious
+merge match. Retain Snow's separate 8/16-bit TC358743 accesses: 4b0755e
+addresses the 8-bit helper, not the 16-bit one. Explicitly guard an
+empty IPv4 exception chain before removing the oldest entry. Build tests only.
+
+移植 Linux 4.9.283。保留查询长度限制，只在请求锁之前调用一次蓝牙厂商
+关闭回调。同步连接事件去重，保留本树的 LRU 初始化和 USB 日志。修正
+PowerPC 弱符号，核对主线补丁后保留 TC358743 的 8/16 位访问。增加 IPv4 路由
+例外链表为空时的保护，消除编译器的未初始化指针警告。尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.282-283.xz) SHA-256 `1ee776cc22c9801019d8301d376005fe6c863e35ae94383157444fcf7c61db6a`
