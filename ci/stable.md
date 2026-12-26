@@ -695,3 +695,11 @@ Port Linux 4.9.278. Keep the single NIU completion check from .270 and the TIPC 
 保留 .270 NIU 结束标记及 .253 TIPC 取头顺序，接入 UNIX_SCM 并保留 MPTCP。三个 USB-CAN 驱动同步停止重新提交的接收请求，清空已释放的槽位，处理启动失败及多通道释放次序。明确仅指定端口时的空地址长度，清除新增的 GCC 诊断。默认配置未启用 CAN，蓝牙关闭顺序仍待 .279 撤回。仅用于构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.277-278.xz) SHA-256 `cf1ca257cc9a33b111fc3fb38d31d7ad4bd6f8201a442b5ce488494da4f20001`
+
+## 4.9.279 · Kirin 970 ARM64
+
+Port Linux 4.9.279. Revert the .276 HCI shutdown move while keeping the .272 lifetime fix. Check CAN filter lock ordering, RTL8152 PM balance, SKB head length, Btrfs multi-bio write status, SPI receive timing and RT5033 selector bounds. Build tests only.
+
+完整撤回 .276 的蓝牙关闭顺序变更，保留 .272 的引用管理修复。复核 CAN 过滤器的锁顺序、RTL8152 电源管理、SKB 头长、Btrfs 多请求回写结果、SPI 接收时机和 RT5033 档位数。仅用于构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.278-279.xz) SHA-256 `1ca9878f9b58405d4caed968248ddeccff2b48739299d3b62d4a902c680d2eb1`
