@@ -1990,9 +1990,26 @@ static struct governor_user_attr schedutil_user_attrs[] = {
 	INVALID_ATTR,
 };
 
+static void sugov_tunables_free(struct kobject *kobj)
+{
+	struct gov_attr_set *attr_set = container_of(kobj, struct gov_attr_set, kobj);
+	struct sugov_tunables *tunables = to_sugov_tunables(attr_set);
+
+#ifdef CONFIG_HISI_CPU_FREQ_GOV_SCHEDUTIL
+	if (tunables->target_loads != default_target_loads)
+		kfree(tunables->target_loads);
+	if (tunables->above_hispeed_delay != default_above_hispeed_delay)
+		kfree(tunables->above_hispeed_delay);
+	if (tunables->min_sample_time != default_min_sample_time)
+		kfree(tunables->min_sample_time);
+#endif
+	kfree(tunables);
+}
+
 static struct kobj_type sugov_tunables_ktype = {
 	.default_attrs = sugov_attributes,
 	.sysfs_ops = &governor_sysfs_ops,
+	.release = sugov_tunables_free,
 };
 
 /********************** cpufreq governor interface *********************/
@@ -2084,12 +2101,10 @@ static struct sugov_tunables *sugov_tunables_alloc(struct sugov_policy *sg_polic
 	return tunables;
 }
 
-static void sugov_tunables_free(struct sugov_tunables *tunables)
+static void sugov_clear_global_tunables(void)
 {
 	if (!have_governor_per_policy())
 		global_tunables = NULL;
-
-	kfree(tunables);
 }
 
 #ifdef CONFIG_HISI_CPU_FREQ_GOV_SCHEDUTIL
@@ -2201,7 +2216,8 @@ out:
 
 fail:
 	policy->governor_data = NULL;
-	sugov_tunables_free(tunables);
+	sugov_clear_global_tunables();
+	gov_attr_set_put(&tunables->attr_set, &sg_policy->tunables_hook);
 
 stop_kthread:
 	sugov_kthread_stop(sg_policy);
@@ -2228,7 +2244,7 @@ static void sugov_exit(struct cpufreq_policy *policy)
 	count = gov_attr_set_put(&tunables->attr_set, &sg_policy->tunables_hook);
 	policy->governor_data = NULL;
 	if (!count)
-		sugov_tunables_free(tunables);
+		sugov_clear_global_tunables();
 
 	mutex_unlock(&global_tunables_lock);
 

@@ -764,3 +764,20 @@ value correction (557fb5862c92) and whole-address length check
 调用者，按主线补正 ASCONF 返回值判断和地址参数长度校验。尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.283-284.xz) SHA-256 `47162df257074a28061eef37261f2c91418003cbe01a7320e6b9097bcf660458`
+
+## 4.9.285 · Kirin 970 ARM64
+
+Port Linux 4.9.285. Skip the two HSO mux rollback hunks already in
+Snow since 4.9.268. Classify iSCSI iface_enabled under NET for both
+show and visibility. Map LN920 and Foxconn T99W265 interface flags
+to the local option driver, keeping one ZTE 0094 match. Pair the
+governor attribute put with schedutil release and balance the failed
+kobject add path. Keep Huawei's non-default dynamic array ownership.
+The separate blu_schedutil copy is unchanged. Build tests only.
+
+移植 Linux 4.9.285。跳过 .268 已有的两处 HSO 回滚修改，修正 iSCSI
+接口启用属性的网络参数分类。适配 LN920 和 Foxconn 的接口掩码，去掉
+重复的 ZTE 匹配。补齐标准 schedutil 释放及注册失败回收，保留华为
+动态参数的所有权规则。独立的 blu_schedutil 实现未改。尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.284-285.xz) SHA-256 `705a0d824151c023fcadadf93ca18d6bf2a385fb41718e1e96bf4cf0781fddc4`
