@@ -988,3 +988,18 @@ wait queue on allocation failure. NFS is off on this board.
 Build validation only. Not tested on a phone.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.298-299.xz) SHA-256 `34d914cc879711b9eba7ac899b553266aeb05f3c83c2158b68b1f86fc98189e6`
+
+## 4.9.300 · Kirin 970 ARM64
+
+Port Linux 4.9.300. Pair the two USB HCD use-count updates with
+kill and poison rejection barriers. Keep the LE header check ahead
+of any field read and budget for the count and trailing RSSI before
+delivery. Apply the negative CS guard to Snow's cached selector.
+
+Restore the complete Brainboxes group, including class qualification
+on the two IDs absent from Snow. Update the NAT provider and all
+five callers together. Keep Kirin power and camera drivers intact.
+
+Build validation only. Not tested on a phone.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.299-300.xz) SHA-256 `2a6db074b2dccd0bed11379973ea31bfaee3fe112c9b3434dae7721fd259d6b8`

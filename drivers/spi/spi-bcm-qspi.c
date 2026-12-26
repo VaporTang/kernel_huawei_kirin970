@@ -547,7 +547,7 @@ static void bcm_qspi_chip_select(struct bcm_qspi *qspi, int cs)
 
 	if (qspi->curr_cs == cs)
 		return;
-	if (qspi->base[CHIP_SELECT]) {
+	if (cs >= 0 && qspi->base[CHIP_SELECT]) {
 		data = bcm_qspi_read(qspi, CHIP_SELECT, 0);
 		data = (data & ~0xff) | (1 << cs);
 		bcm_qspi_write(qspi, CHIP_SELECT, 0, data);
