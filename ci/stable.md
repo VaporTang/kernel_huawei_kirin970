@@ -663,3 +663,11 @@ Prerequisite: https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.89-90.
 SHA256: bab9bb8e689d7a6af4b7b688bed7f5ccaaa472916ccaa475b4e2fb9d2e2137e1
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.273-274.xz) SHA-256 `b9b2d7ae0cb8fdecacda52f50581d905fd7ddddd9cf50aa3165669f6d0eed2d2`
+
+## 4.9.275 · Kirin 970 ARM64
+
+Port Linux 4.9.275. Use page_to_pgoff(tail) for file-backed futex keys, with PAGE_SIZE offsets for THP and hugetlb. Preserve Snow's freeze_page / unfreeze_page and three-argument try_to_unmap. Pass an unquoted token to Snow's stringizing __section macro for the VM diagnostic. Cancel the delayed kthread timer before rechecking ownership.
+
+移植 Linux 4.9.275。文件映射的 futex 键按基础页计算尾页偏移，保留 Snow 的大页冻结、解冻和三参数反向映射接口。按现有宏的字符串化规则指定调试段，延迟工作先取消定时器再检查并发取消。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.274-275.xz) SHA-256 `eef1c3074e25a5590cc74508c27e6193e045f01c2a283bbfd54bc955b9c07a53`
