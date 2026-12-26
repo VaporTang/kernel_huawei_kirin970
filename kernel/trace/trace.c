@@ -1815,10 +1815,13 @@ void trace_stop_cmdline_recording(void);
 
 static int trace_save_cmdline(struct task_struct *tsk)
 {
-	unsigned pid, idx;
+	unsigned tpid, idx;
 
-	if (!tsk->pid || unlikely(tsk->pid > PID_MAX_DEFAULT))
-		return 0;
+	/* treat recording of idle task as a success */
+	if (!tsk->pid)
+		return 1;
+
+	tpid = tsk->pid & (PID_MAX_DEFAULT - 1);
 
 	/*
 	 * It's not the end of the world if we don't get
@@ -1829,26 +1832,15 @@ static int trace_save_cmdline(struct task_struct *tsk)
 	if (!arch_spin_trylock(&trace_cmdline_lock))
 		return 0;
 
-	idx = savedcmd->map_pid_to_cmdline[tsk->pid];
+	idx = savedcmd->map_pid_to_cmdline[tpid];
 	if (idx == NO_CMDLINE_MAP) {
 		idx = (savedcmd->cmdline_idx + 1) % savedcmd->cmdline_num;
 
-		/*
-		 * Check whether the cmdline buffer at idx has a pid
-		 * mapped. We are going to overwrite that entry so we
-		 * need to clear the map_pid_to_cmdline. Otherwise we
-		 * would read the new comm for the old pid.
-		 */
-		pid = savedcmd->map_cmdline_to_pid[idx];
-		if (pid != NO_CMDLINE_MAP)
-			savedcmd->map_pid_to_cmdline[pid] = NO_CMDLINE_MAP;
-
-		savedcmd->map_cmdline_to_pid[idx] = tsk->pid;
-		savedcmd->map_pid_to_cmdline[tsk->pid] = idx;
-
+		savedcmd->map_pid_to_cmdline[tpid] = idx;
 		savedcmd->cmdline_idx = idx;
 	}
 
+	savedcmd->map_cmdline_to_pid[idx] = tsk->pid;
 	set_cmdline(idx, tsk->comm);
 	savedcmd->saved_tgids[idx] = tsk->tgid;
 	arch_spin_unlock(&trace_cmdline_lock);
@@ -1859,6 +1851,7 @@ static int trace_save_cmdline(struct task_struct *tsk)
 static void __trace_find_cmdline(int pid, char comm[])
 {
 	unsigned map;
+	int tpid;
 
 	if (!pid) {
 		strcpy(comm, "<idle>");
@@ -1870,16 +1863,16 @@ static void __trace_find_cmdline(int pid, char comm[])
 		return;
 	}
 
-	if (pid > PID_MAX_DEFAULT) {
-		strcpy(comm, "<...>");
-		return;
+	tpid = pid & (PID_MAX_DEFAULT - 1);
+	map = savedcmd->map_pid_to_cmdline[tpid];
+	if (map != NO_CMDLINE_MAP) {
+		tpid = savedcmd->map_cmdline_to_pid[map];
+		if (tpid == pid) {
+			strlcpy(comm, get_saved_cmdlines(map), TASK_COMM_LEN);
+			return;
+		}
 	}
-
-	map = savedcmd->map_pid_to_cmdline[pid];
-	if (map != NO_CMDLINE_MAP)
-		strlcpy(comm, get_saved_cmdlines(map), TASK_COMM_LEN-1);
-	else
-		strcpy(comm, "<...>");
+	strcpy(comm, "<...>");
 }
 
 void trace_find_cmdline(int pid, char comm[])
@@ -1898,10 +1891,13 @@ int trace_find_tgid(int pid)
 	unsigned map;
 	int tgid;
 
+	if (pid <= 0)
+		return -1;
+
 	preempt_disable();
 	arch_spin_lock(&trace_cmdline_lock);
-	map = savedcmd->map_pid_to_cmdline[pid];
-	if (map != NO_CMDLINE_MAP)
+	map = savedcmd->map_pid_to_cmdline[pid & (PID_MAX_DEFAULT - 1)];
+	if (map != NO_CMDLINE_MAP && savedcmd->map_cmdline_to_pid[map] == pid)
 		tgid = savedcmd->saved_tgids[map];
 	else
 		tgid = -1;
@@ -4668,48 +4664,36 @@ static void trace_insert_enum_map(struct module *mod,
 	trace_insert_enum_map_file(mod, start, len);
 }
 
-static ssize_t
-tracing_saved_tgids_read(struct file *file, char __user *ubuf,
-				size_t cnt, loff_t *ppos)
+static int saved_tgids_show(struct seq_file *m, void *v)
 {
-	char *file_buf;
-	char *buf;
-	int len = 0;
-	int pid;
-	int i;
+	unsigned int *pid = v;
+	unsigned int idx = pid - savedcmd->map_cmdline_to_pid;
 
-	file_buf = kmalloc(SAVED_CMDLINES_DEFAULT*(16+1+16), GFP_KERNEL);
-	if (!file_buf)
-		return -ENOMEM;
+	if (savedcmd->map_pid_to_cmdline[*pid & (PID_MAX_DEFAULT - 1)] == idx)
+		seq_printf(m, "%d %d\n", *pid, savedcmd->saved_tgids[idx]);
+	return 0;
+}
 
-	buf = file_buf;
+static const struct seq_operations tracing_saved_tgids_seq_ops = {
+	.start	= saved_cmdlines_start,
+	.next	= saved_cmdlines_next,
+	.stop	= saved_cmdlines_stop,
+	.show	= saved_tgids_show,
+};
 
-	for (i = 0; i < SAVED_CMDLINES_DEFAULT; i++) {
-		int tgid;
-		int r;
+static int tracing_saved_tgids_open(struct inode *inode, struct file *filp)
+{
+	if (tracing_disabled)
+		return -ENODEV;
 
-		pid = savedcmd->map_cmdline_to_pid[i];
-		if (pid == -1 || pid == NO_CMDLINE_MAP)
-			continue;
-
-		tgid = trace_find_tgid(pid);
-		r = sprintf(buf, "%d %d\n", pid, tgid);
-		buf += r;
-		len += r;
-	}
-
-	len = simple_read_from_buffer(ubuf, cnt, ppos,
-				      file_buf, len);
-
-	kfree(file_buf);
-
-	return len;
+	return seq_open(filp, &tracing_saved_tgids_seq_ops);
 }
 
 static const struct file_operations tracing_saved_tgids_fops = {
-	.open	= tracing_open_generic,
-	.read	= tracing_saved_tgids_read,
-	.llseek	= generic_file_llseek,
+	.open	= tracing_saved_tgids_open,
+	.read	= seq_read,
+	.llseek	= seq_lseek,
+	.release = seq_release,
 };
 
 static ssize_t

@@ -606,3 +606,11 @@ Port Linux 4.9.268. Do not reapply the ext4 rename hunk carried by .265 or the V
 移植 Linux 4.9.268。核销 .265 的 ext4 重命名修复与 .267 的 VUDC 发送字段修正。串行化 USB/IP 写入与事件处理，补齐主机断开和创建线程失败的锁配对。保留与 SCTP 定时器一致、.269 将恢复的锁顺序。Snow 缺少 x86 i8042 强制复用表。只补入 patch-4.9.284-285.xz 的 HSO 复用端口清理两处改动，避免重复注销或注销未取得的次设备号，后续移植须去重。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.267-268.xz) SHA-256 `47efcafbf639de37bce5f60ee4dc2b455dfe5046d554bd48d8d4c39f53f1c86b`
+
+## 4.9.269 · Kirin 970 ARM64
+
+Port Linux 4.9.269. Reject WAIT with CLOCK_REALTIME at futex dispatch. Adapt masked PID lookup to Snow's TGID reader, serialize SCTP registration in process context and keep CMD11 retry on the power-cycle path. Restore both DWC3 queue admission and the connected transition after stopping transfers (71ca43f30df9). Retain local ACPI and USB descriptor cleanup. The PPC entry-flush path is absent. Adapt Realtek quirk ordering and AHCI error propagation.
+
+移植 Linux 4.9.269。futex 分派拒绝 WAIT 与 CLOCK_REALTIME 的组合。将 PID 校验扩展至 Snow 的 TGID 读取，保护 SCTP 延迟注册，保留 CMD11 断电重试。参考 71ca43f30df9 补齐 DWC3 复位期间的请求检查和停止传输后的连接状态恢复。保留已有 ACPI、USB 描述符清理。跳过缺失的 PPC 入口刷新逻辑，适配 Realtek 表项排序与 AHCI 错误返回。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.268-269.xz) SHA-256 `a57ee7fea4a0a850bddb134b79094159c816b9adf16a6c9b6f2f81cc34cacd61`
