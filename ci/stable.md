@@ -636,3 +636,11 @@ Port Linux 4.9.271. Keep Snow's managed SPI ownership. Set both HSO control writ
 移植 Linux 4.9.271。沿用 Snow 的 SPI 托管释放逻辑。修正 HSO 两处输出请求的管道方向，保留已提前合入的注册清理。按旧式接口表适配 Telit LE910-S1，仅禁用接口 2 的控制操作。按对应稳定版补齐 ath10k 依赖的接收标志和 mac80211 处理路径，保留本地接入逻辑。mlx4 模块 ID 默认为无效值，响应状态只读一次。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.270-271.xz) SHA-256 `0251186d8d78579cb84637d114b93f8d19ac1a494ef9b0c27a5f6bee65ca40fe`
+
+## 4.9.272 · Kirin 970 ARM64
+
+Port Linux 4.9.272. Include the complete Bluetooth cleanup follow-up from Linux 4.9.280 (upstream e04480920d1e) so the enabled HCI path never calls lock_sock() under the socket list spinlock. Keep cleanup at final device release and let dead sockets rebind. Recheck all four paths when reaching 4.9.280.
+
+移植 Linux 4.9.272。提前合入 4.9.280 的蓝牙注销修正，避免在列表读锁内进行可睡眠操作。保留最终引用释放与重新绑定处理，到 4.9.280 时需按四个文件去重。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.271-272.xz) SHA-256 `5ecd128cd3f4e8a823b9dad468cfe887436cd077bd25d1c61bff42f3f1d3649f`
