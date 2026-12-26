@@ -590,3 +590,11 @@ Port Linux 4.9.266. Check the pSCSI request chain cleanup, the zero-bitrate path
 移植 Linux 4.9.266。检查 pSCSI 请求清理、FlexCAN 零速率处理和 mac80211 默认信道选择。保留 CIFS 映射刷新和机会锁处理周边的华为实现。14 个路径全部直接应用。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.265-266.xz) SHA-256 `b0aa5099d74a76b983f450e9d7d8b61ee33d180bcb33a1defc52f548a2ba07f5`
+
+## 4.9.267 · Kirin 970 ARM64
+
+Port Linux 4.9.267. Keep the missing VUDC device guard ahead of locking. Pick the RX/TX field correction from .268 now. Recheck the gadget and socket state after sleeping, balance worker references and leave IRQ restoration to the outer lock. Check compat table initialization, direct I/O, OCFS2 and Xen lock prerequisites.
+
+移植 Linux 4.9.267。补齐 VUDC 设备判空并提前带入 .268 的收发字段更正。创建线程后重新验证连接条件，失败时释放资源，统一由外锁恢复中断状态。核对兼容表初始化、直接 I/O、OCFS2 及 Xen 锁依赖。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.266-267.xz) SHA-256 `cf20862a21ecd7ff22bd1e5cf8607d15e26476d2b1f8e1bcb994c6ab45499353`
