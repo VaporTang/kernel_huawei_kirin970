@@ -839,3 +839,17 @@ Build and offline checks only.
 状态。核对寄存器缓存、USB 包长及网状网络失败清理。尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.288-289.xz) SHA-256 `40b92a0fbac67e142e4cb76c5c386863cd80f228760db58087f136f38274e8fb`
+
+## 4.9.290 · Kirin 970 ARM64
+
+Port Linux 4.9.290. Unwind HSO allocation failures in reverse and
+handle a full network table before registration. Size VMK80xx TX
+using the TX endpoint, carrying the one-line correction in 4.9.320.
+Check zsmalloc PFN sizing, SCSI module ordering and USB descriptors.
+Build and offline checks only.
+
+移植 Linux 4.9.290。HSO 按资源获取进度回收，网络表满时拒绝
+注册。提前采用 4.9.320 中 VMK80xx 发送端点的一行修正。
+核对 zsmalloc 页帧位宽、SCSI 模块引用及 USB 描述符。尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.289-290.xz) SHA-256 `6a749040cb49a813ba80c56a7c2e9a61e58fb1384e156609a33015580aca48d8`
