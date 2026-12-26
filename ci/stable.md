@@ -652,3 +652,14 @@ Port Linux 4.9.273. Backport the 4.9.276 SCSI error-thread reset (upstream 93aa7
 移植 Linux 4.9.273。提前合入 4.9.276 的 SCSI 线程错误指针修正，按 TMF 队列的创建结果配对主机目录计数，在写入者通过校验后才获取任务引用。保留独立的绑定通知、已有的 NCM/RNDIS 描述符和华为工作队列钩子。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.272-273.xz) SHA-256 `7b6103fd12827c404d7943514698895811f60122d83359a7f4cee637a92ff162`
+
+## 4.9.274 · Kirin 970 ARM64
+
+Port Linux 4.9.274. Restore the missing mac80211 supported-band prerequisite (upstream 21a8e9dd52b6, Linux 4.9.90) before applying 0ee4d55534f8. Handle station resources, beacon copying and the two Minstrel callers on early return. Clear released SCSI transport pointers. Preserve Huawei OTG teardown and keep the unrelated constant warning policy GCC-only.
+
+移植 Linux 4.9.274。补齐 4.9.90 的 mac80211 频段查询及调用方，缺少信道上下文时正确退出，回收未移交的资源。清空已释放的 SCSI 传输指针，保留华为 OTG 退出顺序和现有 GCC 常量警告策略。
+
+Prerequisite: https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.89-90.xz
+SHA256: bab9bb8e689d7a6af4b7b688bed7f5ccaaa472916ccaa475b4e2fb9d2e2137e1
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.273-274.xz) SHA-256 `b9b2d7ae0cb8fdecacda52f50581d905fd7ddddd9cf50aa3165669f6d0eed2d2`

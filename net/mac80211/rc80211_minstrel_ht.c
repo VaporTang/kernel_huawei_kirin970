@@ -962,7 +962,8 @@ minstrel_ht_update_rates(struct minstrel_priv *mp, struct minstrel_ht_sta *mi)
 
 	mi->sta->max_rc_amsdu_len = minstrel_ht_get_max_amsdu_len(mi);
 	rates->rate[i].idx = -1;
-	rate_control_set_rates(mp->hw, mi->sta, rates);
+	if (rate_control_set_rates(mp->hw, mi->sta, rates))
+		kfree(rates);
 }
 
 static inline int

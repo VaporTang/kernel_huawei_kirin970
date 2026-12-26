@@ -150,7 +150,8 @@ minstrel_update_rates(struct minstrel_priv *mp, struct minstrel_sta_info *mi)
 	ratetbl->rate[i].count_cts = mp->max_retry;
 	ratetbl->rate[i].count_rts = mp->max_retry;
 
-	rate_control_set_rates(mp->hw, mi->sta, ratetbl);
+	if (rate_control_set_rates(mp->hw, mi->sta, ratetbl))
+		kfree(ratetbl);
 }
 
 /*
