@@ -697,7 +697,8 @@ void host_send_disallow_msg(struct work_struct *work)
 {
 #define MAX_TTYRESUME_LOOPCNT (300)
 #define MAX_SENSORHUB_LOOPCNT (30)
-#ifdef ASYNCB_SUSPENDED
+#if defined(ASYNCB_SUSPENDED) || \
+    ((LINUX_VERSION_CODE >= KERNEL_VERSION(4, 7, 0)) && (_PRE_OS_VERSION_LINUX == _PRE_OS_VERSION))
     uint32 loop_tty_resume_cnt = 0;
 #endif
 #ifdef CONFIG_INPUTHUB

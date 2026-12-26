@@ -614,3 +614,9 @@ Port Linux 4.9.269. Reject WAIT with CLOCK_REALTIME at futex dispatch. Adapt mas
 移植 Linux 4.9.269。futex 分派拒绝 WAIT 与 CLOCK_REALTIME 的组合。将 PID 校验扩展至 Snow 的 TGID 读取，保护 SCTP 延迟注册，保留 CMD11 断电重试。参考 71ca43f30df9 补齐 DWC3 复位期间的请求检查和停止传输后的连接状态恢复。保留已有 ACPI、USB 描述符清理。跳过缺失的 PPC 入口刷新逻辑，适配 Realtek 表项排序与 AHCI 错误返回。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.268-269.xz) SHA-256 `a57ee7fea4a0a850bddb134b79094159c816b9adf16a6c9b6f2f81cc34cacd61`
+
+### 4.9.269 · Hi11xx TTY
+
+Fix the Hi1102A and Hi1103 resume counter declaration after 4.9.269 hides the legacy ASYNCB_SUSPENDED flag in kernel builds. Cover the tty_port_suspended() path on Linux 4.7 and newer as well as the guarded legacy path. Keep the loop limit, delay and user ABI unchanged.
+
+4.9.269 在内核构建中隐藏了旧的 ASYNCB_SUSPENDED 标志。同步修正 Hi1102A 和 Hi1103 的串口恢复计数器声明，覆盖 Linux 4.7 起的 tty_port_suspended() 路径与旧路径，保留原等待次数、间隔和用户接口。
