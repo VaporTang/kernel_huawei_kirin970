@@ -2172,8 +2172,14 @@ int qlcnic_sriov_alloc_vlans(struct qlcnic_adapter *adapter)
 		vf = &sriov->vf_info[i];
 		vf->sriov_vlans = kcalloc(sriov->num_allowed_vlans,
 					  sizeof(*vf->sriov_vlans), GFP_KERNEL);
-		if (!vf->sriov_vlans)
+		if (!vf->sriov_vlans) {
+			while (i > 0) {
+				vf = &sriov->vf_info[--i];
+				kfree(vf->sriov_vlans);
+				vf->sriov_vlans = NULL;
+			}
 			return -ENOMEM;
+		}
 	}
 
 	return 0;
