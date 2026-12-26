@@ -628,3 +628,11 @@ Port Linux 4.9.270. Keep the already reverted LM80 probe and complete the fan-di
 移植 Linux 4.9.270。保留已有的 LM80 探测回退并补齐风扇分频设置的变量声明。修正 GD-ROM 分配失败和移除路径。NIU 退出前关闭 PIO，提前纳入 .278 的成功返回判断。补齐 RXE 接收队列初始化失败时的发送队列清理，仅提前纳入 .331 的空套接字检查，保留其销毁流程修改供后续单独核对。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.269-270.xz) SHA-256 `096f3c831f6c0994e4c686c35bf5b0b18b740fde9c79769dd6db7875600535cd`
+
+## 4.9.271 · Kirin 970 ARM64
+
+Port Linux 4.9.271. Keep Snow's managed SPI ownership. Set both HSO control writes to OUT while retaining the earlier registration cleanup. Map Telit LE910-S1 IDs to Snow's interface-2 no-control list. Restore the missing shared RX flag and its mac80211 consumers from the matching stable tree, required by the existing ath10k driver. Retain the vendor key-link context. Read the mlx4 response status once and initialize the module ID to a rejected value.
+
+移植 Linux 4.9.271。沿用 Snow 的 SPI 托管释放逻辑。修正 HSO 两处输出请求的管道方向，保留已提前合入的注册清理。按旧式接口表适配 Telit LE910-S1，仅禁用接口 2 的控制操作。按对应稳定版补齐 ath10k 依赖的接收标志和 mac80211 处理路径，保留本地接入逻辑。mlx4 模块 ID 默认为无效值，响应状态只读一次。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.270-271.xz) SHA-256 `0251186d8d78579cb84637d114b93f8d19ac1a494ef9b0c27a5f6bee65ca40fe`
