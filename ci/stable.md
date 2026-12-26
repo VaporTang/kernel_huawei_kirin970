@@ -749,3 +749,18 @@ PowerPC 弱符号，核对主线补丁后保留 TC358743 的 8/16 位访问。�
 例外链表为空时的保护，消除编译器的未初始化指针警告。尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.282-283.xz) SHA-256 `1ee776cc22c9801019d8301d376005fe6c863e35ae94383157444fcf7c61db6a`
+
+## 4.9.284 · Kirin 970 ARM64
+
+Port Linux 4.9.284. Stop the dispatch queue timer before Huawei's
+rescue/idle timers and dispatch work. Keep the earlier ION failure
+return, as this allocator has no live sync on that path. Update both
+SCTP address families and all callers. Include the ASCONF return
+value correction (557fb5862c92) and whole-address length check
+(f8373d7090b7) from mainline. Build tests only.
+
+移植 Linux 4.9.284。先同步停用队列定时器，保留华为救援和空闲定时器
+及工作项的回收。保留 ION 已有的空页返回。同步 SCTP 两种协议族及所有
+调用者，按主线补正 ASCONF 返回值判断和地址参数长度校验。尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.283-284.xz) SHA-256 `47162df257074a28061eef37261f2c91418003cbe01a7320e6b9097bcf660458`
