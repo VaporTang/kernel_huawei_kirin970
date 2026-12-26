@@ -34,6 +34,36 @@ union ion_ioctl_arg {
 	struct ion_map_iommu_data map_iommu;
 };
 
+/*
+ * ALLOC and IMPORT keep a private kref until copyout finishes. All user
+ * references together own one additional kref, never a kernel caller's.
+ */
+static int user_ion_handle_get(struct ion_handle *handle)
+{
+	struct ion_client *client = handle->client;
+	int ret = 0;
+
+	mutex_lock(&client->lock);
+	if (handle->user_ref_count == UINT_MAX)
+		ret = -EOVERFLOW;
+	else if (handle->user_ref_count++ == 0)
+		kref_get(&handle->ref);
+	mutex_unlock(&client->lock);
+	return ret;
+}
+
+/* Caller holds the client lock and an independent reference. */
+static int user_ion_free_nolock(struct ion_client *client,
+				struct ion_handle *handle)
+{
+	if (client != handle->client || !ion_handle_validate(client, handle) ||
+	    !handle->user_ref_count)
+		return -EINVAL;
+	if (--handle->user_ref_count == 0)
+		ion_handle_put_nolock(handle);
+	return 0;
+}
+
 static int validate_ioctl_arg(unsigned int cmd, union ion_ioctl_arg *arg)
 {
 	int ret = 0;
@@ -118,8 +148,14 @@ long ion_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 			return PTR_ERR(handle);
 		}
 
+		ret = user_ion_handle_get(handle);
+		/* Drop the extra reference from __ion_alloc(..., true). */
+		ion_handle_put(handle);
+		if (ret) {
+			ion_handle_put(handle);
+			return ret;
+		}
 		data.allocation.handle = handle->id;
-
 		cleanup_handle = handle;
 		break;
 	}
@@ -133,7 +169,7 @@ long ion_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 			mutex_unlock(&client->lock);
 			return PTR_ERR(handle);
 		}
-		ion_free_nolock(client, handle);
+		ret = user_ion_free_nolock(client, handle);
 		ion_handle_put_nolock(handle);
 		mutex_unlock(&client->lock);
 		break;
@@ -169,9 +205,16 @@ long ion_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 		if (IS_ERR(handle)) {
 			pr_err("handle is error %d\n", __LINE__);
 			ret = PTR_ERR(handle);
+		} else {
+			ret = user_ion_handle_get(handle);
+			if (ret) {
+				ion_handle_put(handle);
+				data.handle.handle = 0;
+			} else {
+				data.handle.handle = handle->id;
+				cleanup_handle = handle;
+			}
 		}
-		else
-			data.handle.handle = handle->id;
         #ifdef CONFIG_HW_FDLEAK
                 fdleak_report(FDLEAK_WP_DMABUF, 2);
         #endif
@@ -245,8 +288,10 @@ long ion_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 			pr_err("%s: copy to user failed! cmd: %d\n",
 					__func__, cmd);
 			if (cleanup_handle) {
-				ion_free(client, cleanup_handle);
-				ion_handle_put(cleanup_handle);
+				mutex_lock(&client->lock);
+				user_ion_free_nolock(client, cleanup_handle);
+				ion_handle_put_nolock(cleanup_handle);
+				mutex_unlock(&client->lock);
 			}
 			return -EFAULT;
 		}

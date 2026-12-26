@@ -1,6 +1,6 @@
 # Miku Kernel · 麒麟 970 Snow
 
-**稳定版补丁实验分支 · Linux 4.9.298**。以 Snow 4.9.200 为基线，仅做构建验证，尚未上机。详见[移植记录](ci/stable.md)。
+**稳定版补丁实验分支 · Linux 4.9.299**。以 Snow 4.9.200 为基线，仅做构建验证，尚未上机。详见[移植记录](ci/stable.md)。
 
 [English](README.md) · [自动构建记录](https://github.com/VaporTang/kernel_huawei_kirin970/actions/workflows/snow.yml) · [原版 v2.0](https://github.com/xiaoleGun/kernel_huawei_kirin970/releases/tag/v2.0)
 

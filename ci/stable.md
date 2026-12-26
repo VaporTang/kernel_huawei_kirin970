@@ -970,3 +970,21 @@ post-FCS gianfar RX accounting order. Add the 9125 alias only.
 Build validation only. Not tested on a phone.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.297-298.xz) SHA-256 `a0cc13f86919a06d75b4e85381095073c150ec2feb9a6fdb1794e7440ebc9f0d`
+
+## 4.9.299 · Kirin 970 ARM64
+
+Port Linux 4.9.299. Retain Snow's __ion_alloc grab and unwind. Use a
+single shared user kref, bounded user count and private copyout pin for
+both ALLOC and IMPORT. Reject unmatched frees and roll back on faults.
+Keep the vendor IOMMU, compat and fdleak paths. For x86 shadow paging
+carry per-level permissions through the older fetch signature.
+
+Set up NFSv4 RPC before publication. Include just the two init_flags
+ordering hunks for fs/nfs/client.c from the 4.9.301-302 incremental
+(archive SHA256 3a07d83ad24d50df855ccfdbc0ecac24c8133543140219795e716b6c468a5da2).
+Reserve a callback ID only for the selected client. Destroy the new
+wait queue on allocation failure. NFS is off on this board.
+
+Build validation only. Not tested on a phone.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.298-299.xz) SHA-256 `34d914cc879711b9eba7ac899b553266aeb05f3c83c2158b68b1f86fc98189e6`
