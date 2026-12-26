@@ -1,6 +1,6 @@
 # Miku Kernel · Kirin 970 Snow
 
-**Experimental stable port · Linux 4.9.287.** Based on Snow 4.9.200. Build validation only. No device tests. See [port notes](ci/stable.md).
+**Experimental stable port · Linux 4.9.288.** Based on Snow 4.9.200. Build validation only. No device tests. See [port notes](ci/stable.md).
 
 [简体中文](README.zh-CN.md) · [Build runs](https://github.com/VaporTang/kernel_huawei_kirin970/actions/workflows/snow.yml) · [Original release](https://github.com/xiaoleGun/kernel_huawei_kirin970/releases/tag/v2.0)
 

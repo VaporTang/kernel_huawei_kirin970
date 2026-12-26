@@ -811,3 +811,17 @@ the USB LED dependency. Build and offline checks only.
 依赖。尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.286-287.xz) SHA-256 `b2732a6d8310cb0e82b09cc74f684857c3d12aa27d1a684e65ca3be344ae886c`
+
+## 4.9.288 · Kirin 970 ARM64
+
+Port Linux 4.9.288. Map Telit 1bc7:1204 to the existing ff-class
+no-setup-0/reserve-1 mask and route Sierra 1199:90d2 via SWI.
+Include both Nacon entries. Omit the temporary MDIO put_device
+reversed in .289 to leave one release at mdiobus_free.
+Build and offline checks only.
+
+移植 Linux 4.9.288。Telit 仅匹配 ff 类，接口 0 跳过控制设置、
+接口 1 保留，Sierra 设备走 SWI 路径。补齐 Nacon 两处表项。
+跳过 .289 撤销的 MDIO 额外引用释放，保留单次释放。尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.287-288.xz) SHA-256 `4c19b926bf70720a8c277750ca488b81418aaec737f3c20b9fb52690985fd4f7`
