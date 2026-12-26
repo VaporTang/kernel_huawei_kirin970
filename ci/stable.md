@@ -644,3 +644,11 @@ Port Linux 4.9.272. Include the complete Bluetooth cleanup follow-up from Linux 
 移植 Linux 4.9.272。提前合入 4.9.280 的蓝牙注销修正，避免在列表读锁内进行可睡眠操作。保留最终引用释放与重新绑定处理，到 4.9.280 时需按四个文件去重。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.271-272.xz) SHA-256 `5ecd128cd3f4e8a823b9dad468cfe887436cd077bd25d1c61bff42f3f1d3649f`
+
+## 4.9.273 · Kirin 970 ARM64
+
+Port Linux 4.9.273. Backport the 4.9.276 SCSI error-thread reset (upstream 93aa71ad7379), pair host-directory accounting with successful TMF creation, and acquire the proc task reference after the opener check. Keep Snow's per-event bonding lifetime, the existing NCM/RNDIS SSP descriptors and the Huawei workqueue hooks.
+
+移植 Linux 4.9.273。提前合入 4.9.276 的 SCSI 线程错误指针修正，按 TMF 队列的创建结果配对主机目录计数，在写入者通过校验后才获取任务引用。保留独立的绑定通知、已有的 NCM/RNDIS 描述符和华为工作队列钩子。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.272-273.xz) SHA-256 `7b6103fd12827c404d7943514698895811f60122d83359a7f4cee637a92ff162`
