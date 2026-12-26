@@ -870,3 +870,21 @@ zsmalloc 迁移和销毁屏障。Binder 凭据保留至进程对象最终释放�
 S5M8767 驱动。尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.290-291.xz) SHA-256 `e41e30595d57d6d7fd51facdb3baa3a199fa9a2affe1b8b51ec3829c3e5c9cb3`
+
+## 4.9.292 · Kirin 970 ARM64
+
+Port Linux 4.9.292. Restore the missing vhost-vsock RCU hash readers
+and teardown from stable before using its zero-length TX completion.
+Copy Xen responses and re-read shared info after pull-tail. Keep Binder
+LSM credentials pinned, restore the task EUID for sender attribution.
+Map Telit LE910S1 to OUT ZLP with interface 0 control disabled. Preserve
+MPTCP file release, thermal passive reset and randomized SysV layout.
+Build validation only, no device test.
+
+移植 Linux 4.9.292。补齐 vhost-vsock 哈希表的读取、注册和释放，
+配套应用发送完成长度修正。Xen 复制响应后再访问。Binder 继续
+使用固定的安全凭据，发送者身份恢复为任务 EUID。按旧版接口
+映射 Telit 和 Fibocom 标志，保留 MPTCP、温控和共享内存布局。
+尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.291-292.xz) SHA-256 `6482d4bf1d9e736ffefedd97aa593d81b21f9b2a77e920a6a52d918e57ad449c`
