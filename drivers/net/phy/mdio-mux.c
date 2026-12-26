@@ -117,14 +117,14 @@ int mdio_mux_init(struct device *dev,
 	} else {
 		parent_bus_node = NULL;
 		parent_bus = mux_bus;
+		get_device(&parent_bus->dev);
 	}
 
 	pb = devm_kzalloc(dev, sizeof(*pb), GFP_KERNEL);
 	if (pb == NULL) {
 		ret_val = -ENOMEM;
-		goto err_parent_bus;
+		goto err_pb_kz;
 	}
-
 
 	pb->switch_data = data;
 	pb->switch_fn = switch_fn;
@@ -154,6 +154,7 @@ int mdio_mux_init(struct device *dev,
 		cb->mii_bus = mdiobus_alloc();
 		if (!cb->mii_bus) {
 			ret_val = -ENOMEM;
+			devm_kfree(dev, cb);
 			of_node_put(child_bus_node);
 			break;
 		}
@@ -176,14 +177,15 @@ int mdio_mux_init(struct device *dev,
 		}
 	}
 	if (pb->children) {
+		of_node_put(parent_bus_node);
 		*mux_handle = pb;
 		dev_info(dev, "Version " DRV_VERSION "\n");
 		return 0;
 	}
 
-	/* balance the reference of_mdio_find_bus() took */
-	put_device(&pb->mii_bus->dev);
-
+	devm_kfree(dev, pb);
+err_pb_kz:
+	put_device(&parent_bus->dev);
 err_parent_bus:
 	of_node_put(parent_bus_node);
 	return ret_val;
@@ -197,11 +199,11 @@ void mdio_mux_uninit(void *mux_handle)
 
 	while (cb) {
 		mdiobus_unregister(cb->mii_bus);
+		of_node_put(cb->mii_bus->dev.of_node);
 		mdiobus_free(cb->mii_bus);
 		cb = cb->next;
 	}
 
-	/* balance the reference of_mdio_find_bus() in mdio_mux_init() took */
 	put_device(&pb->mii_bus->dev);
 }
 EXPORT_SYMBOL_GPL(mdio_mux_uninit);

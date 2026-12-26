@@ -853,3 +853,20 @@ Build and offline checks only.
 核对 zsmalloc 页帧位宽、SCSI 模块引用及 USB 描述符。尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.289-290.xz) SHA-256 `6a749040cb49a813ba80c56a7c2e9a61e58fb1384e156609a33015580aca48d8`
+
+## 4.9.291 · Kirin 970 ARM64
+
+Port Linux 4.9.291. Keep READ LOG timeouts and all seven libata
+index slots together. Pair the last isolated page decrement with
+zsmalloc teardown. Pin Binder LSM credentials until final proc free.
+Preserve Snow's early MMC stop, bonding kobject ownership and MDIO
+bus references. Apply memcg-first page-fault handling. Aardvark and
+S5M8767 are absent here. Build validation only, no device test.
+
+移植 Linux 4.9.291。同步更新 ATA 日志读取超时及七组索引，配对
+zsmalloc 迁移和销毁屏障。Binder 凭据保留至进程对象最终释放。
+沿用华为 MMC 出错即停传和 bonding 对象生命周期，配平 MDIO
+引用。缺页时优先处理内存组，跳过树中不存在的 Aardvark 和
+S5M8767 驱动。尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.290-291.xz) SHA-256 `e41e30595d57d6d7fd51facdb3baa3a199fa9a2affe1b8b51ec3829c3e5c9cb3`
