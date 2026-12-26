@@ -935,3 +935,13 @@ QLCNIC 错误返回、Kvaser 时钟和声卡插孔分配检查。
 仅作构建验证，尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.294-295.xz) SHA-256 `a5b53d4f64054811e491e5f7b85f0ea62e3844ce36eaaa124ed4059efccf17aa`
+
+## 4.9.296 · Kirin 970 ARM64
+
+Port Linux 4.9.296. Drop FunctionFS endpoint and eventfd pointers
+in the common release path. Limit the FL1100 quirk to TX length,
+initialize IPv4 MIBs before TCP without moving Huawei MPTCP, and
+keep the vendor SELinux hooks with the initialized protocol byte.
+Build validation only. Not tested on a phone.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.295-296.xz) SHA-256 `265e331c24c4b1c6bc4d6ac746254019c1016453fbe78bfbac216081404d93ee`
