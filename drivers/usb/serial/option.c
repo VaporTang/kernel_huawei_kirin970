@@ -1363,6 +1363,9 @@ static const struct usb_device_id option_ids[] = {
 	/* Telit FN980 (PCIe) */
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1055, 0xff),
 		.driver_info = (kernel_ulong_t)&telit_noctrl0_res1_blacklist },
+	/* Telit FD980 */
+	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1056, 0xff),
+		.driver_info = (kernel_ulong_t)&telit_noctrl2_res3_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_ME910),
 		.driver_info = (kernel_ulong_t)&telit_me910_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, TELIT_PRODUCT_ME910_DUAL_MODEM),

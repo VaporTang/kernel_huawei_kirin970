@@ -703,3 +703,11 @@ Port Linux 4.9.279. Revert the .276 HCI shutdown move while keeping the .272 lif
 完整撤回 .276 的蓝牙关闭顺序变更，保留 .272 的引用管理修复。复核 CAN 过滤器的锁顺序、RTL8152 电源管理、SKB 头长、Btrfs 多请求回写结果、SPI 接收时机和 RT5033 档位数。仅用于构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.278-279.xz) SHA-256 `1ca9878f9b58405d4caed968248ddeccff2b48739299d3b62d4a902c680d2eb1`
+
+## 4.9.280 · Kirin 970 ARM64
+
+Port Linux 4.9.280. Keep the HCI lifetime changes advanced in .272 and the FEC removal order already in Snow. Treat SCSI optical event 3 as media change. Bind Telit FD980 via Snow's existing control/serial blacklist and retain the local pipe quota checks. Validate USB OTG delayed work, V4L2 unwind and ALSA disconnect ordering. Build tests only.
+
+核对 .272 前置的蓝牙生命周期处理与本树已有的 FEC 释放顺序。光驱事件 3 按介质变化处理。Telit FD980 使用本树的指针式接口规则，管道保留本地配额检查。复核 OTG 延迟任务、V4L2 入队失败回退和 ALSA 断开顺序。仅用于构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.279-280.xz) SHA-256 `e550a6e75bfdf0f6f52d856da2c6b507c6ceadfbad7137448224d08cd414dae0`
