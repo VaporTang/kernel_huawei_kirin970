@@ -920,3 +920,18 @@ Build and source checks only. No device deployment.
 仅完成构建和代码检查，尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.293-294.xz) SHA-256 `aba5143390f8b331b4a68d4e4316094b8349cf86bef992227bdea1ce45ac70de`
+
+## 4.9.295 · Kirin 970 ARM64
+
+Port Linux 4.9.295. Complete the Holtek probe after the .293 USB
+transport guard. Keep the .294 LAN78xx OTP guard while adding the
+AT29M2AF device. Propagate QLCNIC VLAN allocation errors, select
+the reported Kvaser clock and check the jack ID allocation.
+Build validation only. Not tested on a phone.
+
+移植 Linux 4.9.295。补齐 Holtek 鼠标的解析和启动步骤，新增
+AT29M2AF 设备号，保留 .294 的 LAN78xx OTP 保护。配套更新
+QLCNIC 错误返回、Kvaser 时钟和声卡插孔分配检查。
+仅作构建验证，尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.294-295.xz) SHA-256 `a5b53d4f64054811e491e5f7b85f0ea62e3844ce36eaaa124ed4059efccf17aa`
