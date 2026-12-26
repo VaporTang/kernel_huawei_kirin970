@@ -957,3 +957,16 @@ before iSCSI teardown.
 Build validation only. Not tested on a phone.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.296-297.xz) SHA-256 `c8d243091eacaca14381e4964ff6ef8ffbe98a209f36605a481b68130c8fc21f`
+
+## 4.9.298 · Kirin 970 ARM64
+
+Port Linux 4.9.298. Wire FunctionFS stream_open and publish the UFS
+HBA before callbacks, retaining the Kirin timer IRQ, remap and PM
+sequence. Include Bluetooth registration teardown and initial LE
+bounds checks. Preserve vendor trim flags and use the full-width
+mballoc limit. Carry the writable PTE argument through KVM and the
+post-FCS gianfar RX accounting order. Add the 9125 alias only.
+
+Build validation only. Not tested on a phone.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.297-298.xz) SHA-256 `a0cc13f86919a06d75b4e85381095073c150ec2feb9a6fdb1794e7440ebc9f0d`

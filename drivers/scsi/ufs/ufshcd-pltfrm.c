@@ -273,8 +273,6 @@ int ufshcd_pltfrm_probe(struct platform_device *pdev)
 
 #endif
 #endif
-	platform_set_drvdata(pdev, hba);
-
 	return 0;
 
 out_disable_rpm:
