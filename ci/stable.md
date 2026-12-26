@@ -582,3 +582,11 @@ Follow-up for 4.9.265. On a rejected encryption context, release the buffers wit
 4.9.265 复查修正。跨目录重命名在加密上下文检查失败时只释放缓冲区，保留原检查和错误码。此时尚未启动日志事务。仅引入 4.9.268 的 fs/ext4/namei.c 片段，后续移植时核对去重。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.267-268.xz) SHA-256 `47efcafbf639de37bce5f60ee4dc2b455dfe5046d554bd48d8d4c39f53f1c86b`
+
+## 4.9.266 · Kirin 970 ARM64
+
+Port Linux 4.9.266. Check the pSCSI request chain cleanup, the zero-bitrate path in FlexCAN and default channel selection in mac80211. Preserve the vendor tree surrounding the CIFS mapping and oplock updates. All fourteen paths applied directly.
+
+移植 Linux 4.9.266。检查 pSCSI 请求清理、FlexCAN 零速率处理和 mac80211 默认信道选择。保留 CIFS 映射刷新和机会锁处理周边的华为实现。14 个路径全部直接应用。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.265-266.xz) SHA-256 `b0aa5099d74a76b983f450e9d7d8b61ee33d180bcb33a1defc52f548a2ba07f5`
