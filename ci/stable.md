@@ -888,3 +888,19 @@ Build validation only, no device test.
 尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.291-292.xz) SHA-256 `6482d4bf1d9e736ffefedd97aa593d81b21f9b2a77e920a6a52d918e57ad449c`
+
+## 4.9.293 · Kirin 970 ARM64
+
+Port Linux 4.9.293. Match the ASMT109x configuration disk literally.
+Use the common pollfree helper with Binder's local inner lock and wait
+for RCU before dropping the temporary reference. Keep the NFC SE and
+device iterator callbacks distinct. Include the OSS signed bounds and
+USB EP0 buffer limits. Direction handling follows in .294.
+Build and source checks only. Not a device release.
+
+移植 Linux 4.9.293。精确匹配 ASMedia 配置盘，Binder 在原有内部锁
+下通知等待队列，解锁并经过 RCU 宽限期后再释放临时引用。
+分别核对 NFC 安全元件回调、OSS 正值检查和 USB EP0 长度限制。
+方向判断将在 .294 继续修正。尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.292-293.xz) SHA-256 `5a95ec18da8a2815b9a477a5b5f23a4506c76744a34f2780698938b7ee47fb80`
