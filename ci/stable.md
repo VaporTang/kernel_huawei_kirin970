@@ -687,3 +687,11 @@ Port Linux 4.9.277. Keep both Snow MPTCP socket paths while applying the IPv4 an
 沿用 Snow 的 MPTCP 套接字处理，补齐双栈 PMTU 访问与 MSS 导出。u-blox R6xx 沿用本树的接口 3 保留表。复核 iSCSI 属性分类、CP210x、USB 链路省电判断及构建时间戳。蓝牙关闭顺序仍待 .279 撤回，仅用于构建检查。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.276-277.xz) SHA-256 `8350f5dd73eb3e7e64eaef31071981cfd5f5794760babb837d801b9661c92747`
+
+## 4.9.278 · Kirin 970 ARM64
+
+Port Linux 4.9.278. Keep the single NIU completion check from .270 and the TIPC header move from .253. Wire built-in UNIX_SCM without dropping MPTCP. Carry the RX buffer cleanup with local lifetime adjustments for three USB-CAN drivers: hold each resubmitted URB until synchronous kill, clear freed slots, unwind failed starts and drain channels before releasing their private data. CAN is disabled on Snow. Define the unused NAT address length on the port-only path, eliminating a new GCC diagnostic. HCI order is still pending .279. Build tests only.
+
+保留 .270 NIU 结束标记及 .253 TIPC 取头顺序，接入 UNIX_SCM 并保留 MPTCP。三个 USB-CAN 驱动同步停止重新提交的接收请求，清空已释放的槽位，处理启动失败及多通道释放次序。明确仅指定端口时的空地址长度，清除新增的 GCC 诊断。默认配置未启用 CAN，蓝牙关闭顺序仍待 .279 撤回。仅用于构建检查。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.277-278.xz) SHA-256 `cf1ca257cc9a33b111fc3fb38d31d7ad4bd6f8201a442b5ce488494da4f20001`

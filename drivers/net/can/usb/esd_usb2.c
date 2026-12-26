@@ -207,6 +207,9 @@ struct esd_usb2 {
 	int net_count;
 	u32 version;
 	int rxinitdone;
+	struct urb *rx_urb[MAX_RX_URBS];
+	void *rxbuf[MAX_RX_URBS];
+	dma_addr_t rxbuf_dma[MAX_RX_URBS];
 };
 
 struct esd_usb2_net_priv {
@@ -556,6 +559,7 @@ static int esd_usb2_setup_rx_urbs(struct esd_usb2 *dev)
 	for (i = 0; i < MAX_RX_URBS; i++) {
 		struct urb *urb = NULL;
 		u8 *buf = NULL;
+		dma_addr_t buf_dma;
 
 		/* create a URB, and a buffer for it */
 		urb = usb_alloc_urb(0, GFP_KERNEL);
@@ -565,13 +569,15 @@ static int esd_usb2_setup_rx_urbs(struct esd_usb2 *dev)
 		}
 
 		buf = usb_alloc_coherent(dev->udev, RX_BUFFER_SIZE, GFP_KERNEL,
-					 &urb->transfer_dma);
+					 &buf_dma);
 		if (!buf) {
 			dev_warn(dev->udev->dev.parent,
 				 "No memory left for USB buffer\n");
 			err = -ENOMEM;
 			goto freeurb;
 		}
+
+		urb->transfer_dma = buf_dma;
 
 		usb_fill_bulk_urb(urb, dev->udev,
 				  usb_rcvbulkpipe(dev->udev, 1),
@@ -585,7 +591,12 @@ static int esd_usb2_setup_rx_urbs(struct esd_usb2 *dev)
 			usb_unanchor_urb(urb);
 			usb_free_coherent(dev->udev, RX_BUFFER_SIZE, buf,
 					  urb->transfer_dma);
+			goto freeurb;
 		}
+
+		dev->rx_urb[i] = usb_get_urb(urb);
+		dev->rxbuf[i] = buf;
+		dev->rxbuf_dma[i] = buf_dma;
 
 freeurb:
 		/* Drop reference, USB core will take care of freeing it */
@@ -674,6 +685,20 @@ static void unlink_all_urbs(struct esd_usb2 *dev)
 	int i, j;
 
 	usb_kill_anchored_urbs(&dev->rx_submitted);
+
+	/* A resubmitted RX URB may have left the anchor on completion. */
+	for (i = 0; i < MAX_RX_URBS; ++i) {
+		if (!dev->rx_urb[i])
+			continue;
+		usb_kill_urb(dev->rx_urb[i]);
+		usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
+				  dev->rxbuf[i], dev->rxbuf_dma[i]);
+		usb_free_urb(dev->rx_urb[i]);
+		dev->rx_urb[i] = NULL;
+		dev->rxbuf[i] = NULL;
+		dev->rxbuf_dma[i] = 0;
+	}
+
 	for (i = 0; i < dev->net_count; i++) {
 		priv = dev->nets[i];
 		if (priv) {
@@ -1134,10 +1159,12 @@ static void esd_usb2_disconnect(struct usb_interface *intf)
 			if (dev->nets[i]) {
 				netdev = dev->nets[i]->netdev;
 				unregister_netdev(netdev);
-				free_candev(netdev);
 			}
 		}
 		unlink_all_urbs(dev);
+		for (i = 0; i < dev->net_count; i++)
+			if (dev->nets[i])
+				free_candev(dev->nets[i]->netdev);
 		kfree(dev);
 	}
 }

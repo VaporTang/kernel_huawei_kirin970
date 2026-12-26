@@ -148,7 +148,9 @@ struct usb_8dev_priv {
 	u8 *cmd_msg_buffer;
 
 	struct mutex usb_8dev_cmd_lock;
-
+	struct urb *rx_urb[MAX_RX_URBS];
+	void *rxbuf[MAX_RX_URBS];
+	dma_addr_t rxbuf_dma[MAX_RX_URBS];
 };
 
 /* tx frame */
@@ -744,6 +746,7 @@ static int usb_8dev_start(struct usb_8dev_priv *priv)
 	for (i = 0; i < MAX_RX_URBS; i++) {
 		struct urb *urb = NULL;
 		u8 *buf;
+		dma_addr_t buf_dma;
 
 		/* create a URB, and a buffer for it */
 		urb = usb_alloc_urb(0, GFP_KERNEL);
@@ -753,13 +756,15 @@ static int usb_8dev_start(struct usb_8dev_priv *priv)
 		}
 
 		buf = usb_alloc_coherent(priv->udev, RX_BUFFER_SIZE, GFP_KERNEL,
-					 &urb->transfer_dma);
+					 &buf_dma);
 		if (!buf) {
 			netdev_err(netdev, "No memory left for USB buffer\n");
 			usb_free_urb(urb);
 			err = -ENOMEM;
 			break;
 		}
+
+		urb->transfer_dma = buf_dma;
 
 		usb_fill_bulk_urb(urb, priv->udev,
 				  usb_rcvbulkpipe(priv->udev,
@@ -777,6 +782,10 @@ static int usb_8dev_start(struct usb_8dev_priv *priv)
 			usb_free_urb(urb);
 			break;
 		}
+
+		priv->rx_urb[i] = usb_get_urb(urb);
+		priv->rxbuf[i] = buf;
+		priv->rxbuf_dma[i] = buf_dma;
 
 		/* Drop reference, USB core will take care of freeing it */
 		usb_free_urb(urb);
@@ -809,6 +818,8 @@ failed:
 	return err;
 }
 
+static void unlink_all_urbs(struct usb_8dev_priv *priv);
+
 /* Open USB device */
 static int usb_8dev_open(struct net_device *netdev)
 {
@@ -831,6 +842,7 @@ static int usb_8dev_open(struct net_device *netdev)
 		netdev_warn(netdev, "couldn't start device: %d\n",
 			 err);
 
+		unlink_all_urbs(priv);
 		close_candev(netdev);
 
 		return err;
@@ -846,6 +858,19 @@ static void unlink_all_urbs(struct usb_8dev_priv *priv)
 	int i;
 
 	usb_kill_anchored_urbs(&priv->rx_submitted);
+
+	/* A resubmitted RX URB may have left the anchor on completion. */
+	for (i = 0; i < MAX_RX_URBS; ++i) {
+		if (!priv->rx_urb[i])
+			continue;
+		usb_kill_urb(priv->rx_urb[i]);
+		usb_free_coherent(priv->udev, RX_BUFFER_SIZE,
+				  priv->rxbuf[i], priv->rxbuf_dma[i]);
+		usb_free_urb(priv->rx_urb[i]);
+		priv->rx_urb[i] = NULL;
+		priv->rxbuf[i] = NULL;
+		priv->rxbuf_dma[i] = 0;
+	}
 
 	usb_kill_anchored_urbs(&priv->tx_submitted);
 	atomic_set(&priv->active_tx_urbs, 0);
