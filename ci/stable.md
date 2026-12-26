@@ -904,3 +904,19 @@ Build and source checks only. Not a device release.
 方向判断将在 .294 继续修正。尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.292-293.xz) SHA-256 `5a95ec18da8a2815b9a477a5b5f23a4506c76744a34f2780698938b7ee47fb80`
+
+## 4.9.294 · Kirin 970 ARM64
+
+Port Linux 4.9.294. Translate the four class-ff Telit FN990 IDs using
+Snow's interface blacklists. Restore the missing LAN78xx OTP guard so
+a bad signature cannot be masked by the second read. Correct EP0
+direction checks and pair the second NFC iterator cleanup. Use Xen
+late EOI for both split and shared handlers.
+Build and source checks only. No device deployment.
+
+移植 Linux 4.9.294。将四个 Telit FN990 ID 映射到原有接口表。
+补齐 LAN78xx 的 OTP 签名错误处理，避免二次读取覆盖错误。
+同步修正 USB EP0 方向、NFC 迭代器释放和 Xen 中断确认。
+仅完成构建和代码检查，尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.293-294.xz) SHA-256 `aba5143390f8b331b4a68d4e4316094b8349cf86bef992227bdea1ce45ac70de`
