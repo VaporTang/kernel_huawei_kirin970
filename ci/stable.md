@@ -945,3 +945,15 @@ keep the vendor SELinux hooks with the initialized protocol byte.
 Build validation only. Not tested on a phone.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.295-296.xz) SHA-256 `265e331c24c4b1c6bc4d6ac746254019c1016453fbe78bfbac216081404d93ee`
+
+## 4.9.297 · Kirin 970 ARM64
+
+Port Linux 4.9.297. Move EL1 trap programming into the non-VHE
+stub and initialize EL1/EL2 with the explicit reset masks. Retain
+Snow's stronger 64-bit SCTLR checks and existing cpu_setup, including
+IESB and DSSBS handling. Split out linux/build_bug.h. Gate QCA ROM
+patching on the device query, and preserve connection address pointers
+before iSCSI teardown.
+Build validation only. Not tested on a phone.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.296-297.xz) SHA-256 `c8d243091eacaca14381e4964ff6ef8ffbe98a209f36605a481b68130c8fc21f`
