@@ -719,3 +719,15 @@ Port Linux 4.9.281. Adapt both DesignWare MMC changes to the split HI3xxx taskle
 沿用 HI3xxx 的停止命令构造与状态机。数据错误时先发必要的停止命令，超时或结束位错误时跳过。中断和任务下半部只清理一次 DMA 映射，外部引擎允许没有复位回调。保留 CFI 段，复查 MSI 锁、HIDP 等待队列、I²C 短读和 PPP 命名。尚未在设备上验证。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.280-281.xz) SHA-256 `592f04ddbb23729317685221e1f3e3820dec61676b46430f1c7a1b597b4bbfd2`
+
+## 4.9.282 · Kirin 970 ARM64
+
+Port Linux 4.9.282. Keep Snow's interface-6 blacklist while adding just the
+two FG150 matches. Drop .280's CH341 bulk length as reverted upstream.
+Keep .278 ESD receive ownership and correct the two error counters.
+Use started requests for equal DWC3 indices. Build tests only.
+
+移植 Linux 4.9.282。保留本树的接口 6 黑名单，补入 FG150 的两种接口。
+按上游撤销 CH341 长度覆盖，修正 ESD 计数顺序与 DWC3 环满判定。尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.281-282.xz) SHA-256 `c6ab969e665c719488defff26b016395dada348a3d9324260f0a4f943726f6ec`
