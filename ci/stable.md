@@ -825,3 +825,17 @@ Build and offline checks only.
 跳过 .289 撤销的 MDIO 额外引用释放，保留单次释放。尚未上机。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.287-288.xz) SHA-256 `4c19b926bf70720a8c277750ca488b81418aaec737f3c20b9fb52690985fd4f7`
+
+## 4.9.289 · Kirin 970 ARM64
+
+Port Linux 4.9.289. Handle higher SDHCI OCR bits only when advertised
+and preserve Huawei's fixed 1.8 V VMMC override. MDIO already has the
+reverted state because the transient .288 put was omitted. Check
+regmap allocation order, USB maxpacket and batman-adv cleanup.
+Build and offline checks only.
+
+移植 Linux 4.9.289。为声明支持的 SDHCI 平台补齐高端电压区间，
+保留华为强制 1.8 V 分支。MDIO 已处于撤回 .288 额外释放后的
+状态。核对寄存器缓存、USB 包长及网状网络失败清理。尚未上机。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.288-289.xz) SHA-256 `40b92a0fbac67e142e4cb76c5c386863cd80f228760db58087f136f38274e8fb`
