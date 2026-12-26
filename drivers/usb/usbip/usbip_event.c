@@ -84,6 +84,7 @@ static void event_handler(struct work_struct *work)
 	while ((ud = get_event()) != NULL) {
 		usbip_dbg_eh("pending event %lx\n", ud->event);
 
+		mutex_lock(&ud->sysfs_lock);
 		/*
 		 * NOTE: shutdown must come first.
 		 * Shutdown the device.
@@ -109,6 +110,7 @@ static void event_handler(struct work_struct *work)
 		if (ud->event & USBIP_EH_BYE)
 			usbip_dbg_eh("removed %p\n", ud);
 
+		mutex_unlock(&ud->sysfs_lock);
 		wake_up(&ud->eh_waitq);
 	}
 }

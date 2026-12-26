@@ -125,6 +125,7 @@ static ssize_t store_sockfd(struct device *dev,
 		dev_err(dev, "no device");
 		return -ENODEV;
 	}
+	mutex_lock(&udc->ud.sysfs_lock);
 	spin_lock_irqsave(&udc->lock, flags);
 	/* Don't export what we don't have */
 	if (!udc->driver || !udc->pullup) {
@@ -168,13 +169,15 @@ static ssize_t store_sockfd(struct device *dev,
 		tcp_rx = kthread_create(&v_rx_loop, &udc->ud, "vudc_rx");
 		if (IS_ERR(tcp_rx)) {
 			sockfd_put(socket);
-			return -EINVAL;
+			ret = -EINVAL;
+			goto unlock_mutex;
 		}
 		tcp_tx = kthread_create(&v_tx_loop, &udc->ud, "vudc_tx");
 		if (IS_ERR(tcp_tx)) {
 			kthread_stop(tcp_rx);
 			sockfd_put(socket);
-			return -EINVAL;
+			ret = -EINVAL;
+			goto unlock_mutex;
 		}
 
 		/* Creating the workers dropped both locks. Recheck before publish. */
@@ -187,7 +190,8 @@ static ssize_t store_sockfd(struct device *dev,
 			kthread_stop(tcp_tx);
 			kthread_stop(tcp_rx);
 			sockfd_put(socket);
-			return -EBUSY;
+			ret = -EBUSY;
+			goto unlock_mutex;
 		}
 
 		get_task_struct(tcp_rx);
@@ -202,12 +206,12 @@ static ssize_t store_sockfd(struct device *dev,
 		v_start_timer(udc);
 		udc->connected = 1;
 
-		/* Keep teardown from observing a half-started pair. */
-		wake_up_process(tcp_rx);
-		wake_up_process(tcp_tx);
 		spin_unlock(&udc->ud.lock);
 		spin_unlock_irqrestore(&udc->lock, flags);
-		return count;
+
+		wake_up_process(tcp_rx);
+		wake_up_process(tcp_tx);
+		goto success;
 
 	} else {
 		if (!udc->connected) {
@@ -227,19 +231,21 @@ static ssize_t store_sockfd(struct device *dev,
 	}
 
 	spin_unlock_irqrestore(&udc->lock, flags);
-
+success:
+	mutex_unlock(&udc->ud.sysfs_lock);
 	return count;
 
 sock_err:
 	spin_unlock(&udc->ud.lock);
 	spin_unlock_irqrestore(&udc->lock, flags);
 	sockfd_put(socket);
-	return ret;
+	goto unlock_mutex;
 unlock_ud:
 	spin_unlock(&udc->ud.lock);
 unlock:
 	spin_unlock_irqrestore(&udc->lock, flags);
-
+unlock_mutex:
+	mutex_unlock(&udc->ud.sysfs_lock);
 	return ret;
 }
 static DEVICE_ATTR(usbip_sockfd, S_IWUSR, NULL, store_sockfd);

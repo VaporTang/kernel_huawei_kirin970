@@ -598,3 +598,11 @@ Port Linux 4.9.267. Keep the missing VUDC device guard ahead of locking. Pick th
 移植 Linux 4.9.267。补齐 VUDC 设备判空并提前带入 .268 的收发字段更正。创建线程后重新验证连接条件，失败时释放资源，统一由外锁恢复中断状态。核对兼容表初始化、直接 I/O、OCFS2 及 Xen 锁依赖。
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.266-267.xz) SHA-256 `cf20862a21ecd7ff22bd1e5cf8607d15e26476d2b1f8e1bcb994c6ab45499353`
+
+## 4.9.268 · Kirin 970 ARM64
+
+Port Linux 4.9.268. Do not reapply the ext4 rename hunk carried by .265 or the VUDC TX correction in .267. Serialize USB/IP stores and event processing, cover stub down and unwind the mutex on worker failures. Keep SCTP's timer-compatible lock order through the .269 revert. Snow lacks the x86 i8042 force-mux table. Include only the two HSO mux cleanup hunks from patch-4.9.284-285.xz to avoid unregistering an unowned minor. Track them for later deduplication.
+
+移植 Linux 4.9.268。核销 .265 的 ext4 重命名修复与 .267 的 VUDC 发送字段修正。串行化 USB/IP 写入与事件处理，补齐主机断开和创建线程失败的锁配对。保留与 SCTP 定时器一致、.269 将恢复的锁顺序。Snow 缺少 x86 i8042 强制复用表。只补入 patch-4.9.284-285.xz 的 HSO 复用端口清理两处改动，避免重复注销或注销未取得的次设备号，后续移植须去重。
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.267-268.xz) SHA-256 `47efcafbf639de37bce5f60ee4dc2b455dfe5046d554bd48d8d4c39f53f1c86b`

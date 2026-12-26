@@ -72,6 +72,7 @@ static ssize_t store_sockfd(struct device *dev, struct device_attribute *attr,
 	if (rv != 1)
 		return -EINVAL;
 
+	mutex_lock(&sdev->ud.sysfs_lock);
 	if (sockfd != -1) {
 		int err;
 
@@ -101,13 +102,13 @@ static ssize_t store_sockfd(struct device *dev, struct device_attribute *attr,
 		tcp_rx = kthread_create(stub_rx_loop, &sdev->ud, "stub_rx");
 		if (IS_ERR(tcp_rx)) {
 			sockfd_put(socket);
-			return -EINVAL;
+			goto unlock_mutex;
 		}
 		tcp_tx = kthread_create(stub_tx_loop, &sdev->ud, "stub_tx");
 		if (IS_ERR(tcp_tx)) {
 			kthread_stop(tcp_rx);
 			sockfd_put(socket);
-			return -EINVAL;
+			goto unlock_mutex;
 		}
 
 		/* get task structs now */
@@ -125,7 +126,6 @@ static ssize_t store_sockfd(struct device *dev, struct device_attribute *attr,
 
 		wake_up_process(sdev->ud.tcp_rx);
 		wake_up_process(sdev->ud.tcp_tx);
-
 	} else {
 		dev_info(dev, "stub down\n");
 
@@ -137,13 +137,17 @@ static ssize_t store_sockfd(struct device *dev, struct device_attribute *attr,
 
 		usbip_event_add(&sdev->ud, SDEV_EVENT_DOWN);
 	}
-
+	mutex_unlock(&sdev->ud.sysfs_lock);
 	return count;
 
 sock_err:
+	spin_unlock_irq(&sdev->ud.lock);
 	sockfd_put(socket);
+	goto unlock_mutex;
 err:
 	spin_unlock_irq(&sdev->ud.lock);
+unlock_mutex:
+	mutex_unlock(&sdev->ud.sysfs_lock);
 	return -EINVAL;
 }
 static DEVICE_ATTR(usbip_sockfd, S_IWUSR, NULL, store_sockfd);
@@ -309,6 +313,7 @@ static struct stub_device *stub_device_alloc(struct usb_device *udev)
 	sdev->ud.side		= USBIP_STUB;
 	sdev->ud.status		= SDEV_ST_AVAILABLE;
 	spin_lock_init(&sdev->ud.lock);
+	mutex_init(&sdev->ud.sysfs_lock);
 	sdev->ud.tcp_socket	= NULL;
 	sdev->ud.sockfd		= -1;
 
