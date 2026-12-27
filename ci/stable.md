@@ -1014,3 +1014,23 @@ Free the Moxart host after the last register access.
 Build validation only. No device boot or hardware test.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.300-301.xz) SHA-256 `ce8bbf678c086b06bf8039a54577937b5b3f7eab03d5dcfd25b08fe994c5e2d5`
+
+## 4.9.302 · Kirin 970 ARM64
+
+Port Linux 4.9.302. The NFS client flag move and the Xilinx AXI
+Ethernet PHY wait revert are already present from .299 and the
+separate .300 follow-up. Leave those files unchanged.
+
+Take the ASUS no-self-test quirk without adding a force-mux table.
+Bring in the missing VT nospec header and use the legacy option
+interface-5 reservation for the ZTE MF286D.
+
+Reinsert the NFSv4 server on hostname allocation failure, since the
+next migration candidate expects both list links. Keep the .302
+composite OS descriptor checks and add just the RNDIS SET offset
+guard from 4.9.308 before header arithmetic. Account for that line
+when importing .308. Leave the new BPF default switch off.
+
+Build validation only. No device boot or hardware test.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.301-302.xz) SHA-256 `3a07d83ad24d50df855ccfdbc0ecac24c8133543140219795e716b6c468a5da2`
