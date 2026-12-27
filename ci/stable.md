@@ -1103,3 +1103,9 @@ Carry the ARM64 PSCI/SMCCC, BPF and Xen changes. Preserve Huawei's AArch64 wrapp
 Keep the local reciprocal-parent guard and missing-parent diagnostic when matching batman-adv iflinks across namespaces. Preserve the earlier Xilinx PHY reference fix. Propagate both read and preload failures in the new TS4900 GPIO output sequence before asserting output enable. Include the ARM vector-label and optional CPU-report corrections.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.306-307.xz) SHA-256 `fc74cffb397ab0b99873805586e1e94c4863a8d23dfe88cbfaec2cf96b81cdf3`
+
+## 4.9.308 · Kirin 970 ARM64
+
+Skip only the RNDIS SET offset guard. It already landed with the .302 port, as confirmed by unique reverse and forward replay on the immediate parent. Retain per-instance response locking and HALT cleanup. Drop all three controller dev.driver stores in the UDC core without changing the gadget association, rollback handling or HiSilicon disconnect flag. Process the other 16 sections normally.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.307-308.xz) SHA-256 `61341bc73eb081fb2225bff2d8ca0dfbde6625566a65e355d119e5b27ebcb7a0`
