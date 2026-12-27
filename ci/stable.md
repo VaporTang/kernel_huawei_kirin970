@@ -1091,3 +1091,9 @@ that import nf_queue_entry_get_refs.
 Build validation only. No device boot or hardware test.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.304-305.xz) SHA-256 `7dc1be90f7f0d350ec24fb173b39e41902ab5ffa2dc7dbe7a26d98dbdeb5b398`
+
+## 4.9.306 · Kirin 970 ARM64
+
+Carry the ARM64 PSCI/SMCCC, BPF and Xen changes. Preserve Huawei's AArch64 wrappers and pair the ARM32 declarations with their assembly definitions. Supply the missing ARM processor-table, exception and resume prerequisites and pair Xen grant revocation with page references. Keep the init attribute in its local header. This is an ARM port. The x86-only retpoline series and related module plumbing lack their base in this tree and are excluded. No boot claim.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.305-306.xz) SHA-256 `5d8d6d6bb2395343bc12aaf0098839eddb44631a8efdb4aa3427b8c2d8ca9214`

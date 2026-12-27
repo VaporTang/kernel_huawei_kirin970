@@ -5,7 +5,7 @@
 #include <linux/types.h>
 
 /* Built-in __init functions needn't be compiled with retpoline */
-#if defined(RETPOLINE) && !defined(MODULE)
+#if defined(CONFIG_RETPOLINE) && !defined(MODULE)
 #define __noretpoline __attribute__((indirect_branch("keep")))
 #else
 #define __noretpoline
