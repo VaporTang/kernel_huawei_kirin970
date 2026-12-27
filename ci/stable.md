@@ -1003,3 +1003,14 @@ five callers together. Keep Kirin power and camera drivers intact.
 Build validation only. Not tested on a phone.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.299-300.xz) SHA-256 `2a6db074b2dccd0bed11379973ea31bfaee3fe112c9b3434dae7721fd259d6b8`
+
+## 4.9.301 · Kirin 970 ARM64
+
+Port Linux 4.9.301. Check release-agent permissions on cgroup
+creation, remount and writes. Keep the full TIPC link length until
+the monitor boundary and check the domain count against the array.
+Free the Moxart host after the last register access.
+
+Build validation only. No device boot or hardware test.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.300-301.xz) SHA-256 `ce8bbf678c086b06bf8039a54577937b5b3f7eab03d5dcfd25b08fe994c5e2d5`
