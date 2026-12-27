@@ -410,6 +410,15 @@ do {									\
 	__get_user_asm(x, addr, err, ldr)
 #endif
 
+/*
+ * Signal, VFP and OABI callers accumulate faults across reads.
+ * Use the selected accessor, including its address checks on ARMv7.
+ */
+#define __get_user_error(x, ptr, err)					\
+	do {								\
+		if (__get_user((x), (ptr)))				\
+			(err) = -EFAULT;				\
+	} while (0)
 
 #define __put_user_switch(x, ptr, __err, __fn)				\
 	do {								\
