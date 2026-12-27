@@ -1168,3 +1168,18 @@ cleanup and both userfaultfd copy paths. Carry DRBD status casts and
 the Realtek SD power transition sequence.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.313-314.xz) SHA-256 `ea0f91f0518e03af09912dc2ffdf426679535603727e58ef44116c8608f5cd8d`
+
+## 4.9.315 · Kirin 970 ARM64
+
+Add only the four Fibocom matches to the legacy option table. Preserve
+class filtering, existing blacklist pointers and match order. Clear the
+CDC-WDM response state under the existing lock on last connected close.
+
+Keep the adjacent-feature iteration fix and terminate at start zero
+instead of exposing the full mask after visiting bit 0. For ASoC range
+controls take the inclusive maximum from 4.9.324 into account. Check
+the complete request before changing either channel, use native long
+inputs and match the lower platform cap to the advertised offset.
+Review both later ASoC hunks as already addressed.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.314-315.xz) SHA-256 `1f55d105a1b99f77506c6d9ead5b642f1bfc8980016c42b1f6ec13c8be1fdad2`
