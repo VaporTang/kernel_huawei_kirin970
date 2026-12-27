@@ -1331,3 +1331,18 @@ either write. Carry the fault retry, virtio sleep, network, serial and
 codec changes. No device or boot test.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.323-324.xz) SHA-256 `3b6be170244966d5b04f0bca2f95d0a4f440d0d45a1968e7cd5e6da0beb2d052`
+
+## 4.9.325 · Kirin 970 ARM64
+
+Follow upstream child reaping changes in both configurations of
+security.h. Remove the corresponding obsolete task_wait entry in
+Huawei's scanner. With the board configuration the compiled scanner
+retains the previous 171 other entries in order. Keep SELinux enabled.
+
+Commit PTY data under the port lock and migrate the in-tree flip
+callers. The tty_schedule_flip export is gone. Recheck external
+modules before deployment. Keep the Xen invalid-handle check and the
+seven AX88179 TX ZLP settings, and carry the perf, Cadence, RTSX,
+EEPROM, IPv4 and audio updates. No device or boot test.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.324-325.xz) SHA-256 `f4e62046fab09ce31a30a42fce1fe01b38373323406561b803f5a87723b9a3e5`

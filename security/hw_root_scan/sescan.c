@@ -176,7 +176,6 @@ int sescan_hookhash(uint8_t *hash)
 #else
 	DO_ONE_HEAD(bprm_secureexec);
 	DO_ONE_HEAD(task_create);
-	DO_ONE_HEAD(task_wait);
 #endif
 
 	DO_ONE_HEAD(task_fix_setuid);
