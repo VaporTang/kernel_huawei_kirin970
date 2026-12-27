@@ -1315,3 +1315,19 @@ async buffer handoff, SLUB slow path TID updates, IDA guard and Cadence
 probe cleanup. No device, DMA or boot test.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.322-323.xz) SHA-256 `b5f2a83597317066899f329809dadc906172b466ac69bfd2e12b4a63a940810b`
+
+## 4.9.324 · Kirin 970 ARM64
+
+Place the ISB immediately after the ARM64 KPTI map and before
+tramp_load_vectors. Keep Huawei's vector selection and FIQ dispatch.
+With KPTI enabled in two object-only configurations, all 32 trampoline
+slots in each gain one barrier without changing existing instructions.
+The shipping defconfig stays unchanged.
+
+Keep the pending DWC3 event through the final unmask write without
+changing the vendor interrupt tasklet or suspended path. Retain the
+stricter stereo limit already in .315, checked on both channels before
+either write. Carry the fault retry, virtio sleep, network, serial and
+codec changes. No device or boot test.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.323-324.xz) SHA-256 `3b6be170244966d5b04f0bca2f95d0a4f440d0d45a1968e7cd5e6da0beb2d052`
