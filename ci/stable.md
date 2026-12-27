@@ -1073,3 +1073,21 @@ entry. Start DISC on GSM opening timeout without importing ADM mode.
 Build validation only. No device boot or hardware test.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.303-304.xz) SHA-256 `6d9cefc20044c81560f563dc32d492996d57d586e6e44a01cf7c087992efd9ea`
+
+## 4.9.305 · Kirin 970 ARM64
+
+Port Linux 4.9.305. Apply the EFI variable-store checks to the
+vendor entry points. Keep the FN990 MBIM special case ahead of
+the generic match without claiming vendor-class serial interfaces.
+Preserve GadgetFS busy ownership and clear failed descriptors.
+
+Complete the reference handoff from Florian Westphal's upstream
+c3873070247d9e3c7a6b0cf9bf9b45e8018427b1. The stable delta adds a
+conditional reference but leaves the unconditional sock_hold in
+place. Drop the second acquisition so each owned socket has one
+release. Adapt both callers to the bool result and rebuild modules
+that import nf_queue_entry_get_refs.
+
+Build validation only. No device boot or hardware test.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.304-305.xz) SHA-256 `7dc1be90f7f0d350ec24fb173b39e41902ab5ffa2dc7dbe7a26d98dbdeb5b398`
