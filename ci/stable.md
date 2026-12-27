@@ -1156,3 +1156,15 @@ retaining the DMI hook. The .311 SoCFPGA and ASoC inverse pairs have
 no remaining delta.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.312-313.xz) SHA-256 `b29d096d4233cb21af4a7d199d4f903dda0f4253b06a2fb41dee9baced0f0a26`
+
+## 4.9.314 · Kirin 970 ARM64
+
+Keep a single owned reference to the AMBA device tree node in GRCAN.
+The path lookup already returns one. Use the new full RX budget and
+drain TX echoes independently after the timer and DMA fixes in .313.
+
+Bound HCI numbers to fit the existing name array. Preserve registration
+cleanup and both userfaultfd copy paths. Carry DRBD status casts and
+the Realtek SD power transition sequence.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.313-314.xz) SHA-256 `ea0f91f0518e03af09912dc2ffdf426679535603727e58ef44116c8608f5cd8d`
