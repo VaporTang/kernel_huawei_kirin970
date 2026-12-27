@@ -1034,3 +1034,21 @@ when importing .308. Leave the new BPF default switch off.
 Build validation only. No device boot or hardware test.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.301-302.xz) SHA-256 `3a07d83ad24d50df855ccfdbc0ecac24c8133543140219795e716b6c468a5da2`
+
+## 4.9.303 · Kirin 970 ARM64
+
+Port Linux 4.9.303. Match Dell Wireless 5829e QMI on interface zero
+for both SIM variants. Preserve the vendor product table and leave
+serial reservations for the matching .304 option update.
+
+Include only the two AX88179 RX hunks from 4.9.322 on top of .303.
+Match the four-byte metadata width and bounded iteration, handling
+padding and optional dummy entries together. Skip this file at .322.
+
+Take the upstream zram selftest counterparts with shared SKIP handling.
+Check their syntax without running destructive storage tests. The
+added unaligned-access warning option is confined to Clang.
+
+Build validation only. No device boot or hardware test.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.302-303.xz) SHA-256 `85dfe7f3965b123b00a66d7ddf620c6ea88a3e32d408487862c2d3c605d71746`
