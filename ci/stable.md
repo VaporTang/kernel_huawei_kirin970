@@ -1346,3 +1346,23 @@ seven AX88179 TX ZLP settings, and carry the perf, Cadence, RTSX,
 EEPROM, IPv4 and audio updates. No device or boot test.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.324-325.xz) SHA-256 `f4e62046fab09ce31a30a42fce1fe01b38373323406561b803f5a87723b9a3e5`
+
+## 4.9.326 · Kirin 970 ARM64
+
+Separate VSOCK connection and pending jobs, including the VMCI caller
+and the socket declaration needed by the upstream rescheduling change.
+Move delayed-work setup to construction and balance a replaced timeout.
+Take the exact L2CAP lookup follow-up from the checked 4.9.327 increment
+now so a failed reference cannot be returned as a match.
+
+Return real SG requests or NULL while draining active requests during
+detach. Keep Huawei's UFS variant probe (no equivalent phandle lookup)
+and ION free helper (already checks references and returns an explicit
+status). Retain the typed BPF getter, both accounting configurations,
+the NFS reclaim retry and only the new Cirrus quirk.
+
+Follow the AX88179 revert, USB deferred-work ordering, bounded HCD
+giveback, ext4 inode space checks, SELinux label serialization and
+initial stack canary ordering. This is a build candidate only.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.325-326.xz) SHA-256 `5e9f94259403db55a5decef91d6e74bbb104a596d00a976ff31f6845018a3dac`
