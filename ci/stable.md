@@ -1052,3 +1052,24 @@ added unaligned-access warning option is confined to Clang.
 Build validation only. No device boot or hardware test.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.302-303.xz) SHA-256 `85dfe7f3965b123b00a66d7ddf620c6ea88a3e32d408487862c2d3c605d71746`
+
+## 4.9.304 · Kirin 970 ARM64
+
+Port Linux 4.9.304. Preserve the Huawei DWC3 suspend test inside
+the bottom-half exclusion. Keep the .302 TRB write barrier. Apply both
+Xilinx USB endpoint checks independently of the AXI Ethernet revert.
+
+Replace the Huawei global RNDIS lock in both rndis and f_rndis with
+one IRQ-safe queue per instance. Publish only complete responses,
+keep a claimed reply until the copy ends, drain pending replies on
+reset, and notify outside the lock. Limit short GETs to wLength
+and report only the header on unsupported queries. Rebuild consumers
+of rndis_params against the new symbol versions.
+
+Translate Dell 5829e reservations (0 and 6) and Telit LE910R1 control
+and flash flags to the vendor option tables. Drop the CH341 5512
+entry. Start DISC on GSM opening timeout without importing ADM mode.
+
+Build validation only. No device boot or hardware test.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.303-304.xz) SHA-256 `6d9cefc20044c81560f563dc32d492996d57d586e6e44a01cf7c087992efd9ea`

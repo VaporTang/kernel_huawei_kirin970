@@ -76,15 +76,13 @@ MODULE_PARM_DESC (rndis_debug, "enable debugging");
 
 static DEFINE_IDA(rndis_ida);
 
-/* spin lock for response list */
-DEFINE_SPINLOCK(rndis_response_lock);
-
 /* Driver Version */
 static const __le32 rndis_driver_version = cpu_to_le32(1);
 
 /* Function Prototypes */
-static rndis_resp_t *rndis_add_response(struct rndis_params *params,
-					u32 length);
+static rndis_resp_t *rndis_alloc_response(u32 length);
+static void rndis_queue_response(struct rndis_params *params, rndis_resp_t *r);
+static void rndis_drain_responses(struct rndis_params *params, bool stop);
 
 #ifdef CONFIG_USB_GADGET_DEBUG_FILES
 
@@ -541,12 +539,12 @@ static int gen_ndis_set_resp(struct rndis_params *params, u32 OID,
 		 */
 		retval = 0;
 		if (*params->filter) {
-			params->state = RNDIS_DATA_INITIALIZED;
+			WRITE_ONCE(params->state, RNDIS_DATA_INITIALIZED);
 			netif_carrier_on(params->dev);
 			if (netif_running(params->dev))
 				netif_wake_queue(params->dev);
 		} else {
-			params->state = RNDIS_INITIALIZED;
+			WRITE_ONCE(params->state, RNDIS_INITIALIZED);
 			netif_carrier_off(params->dev);
 			netif_stop_queue(params->dev);
 		}
@@ -579,7 +577,7 @@ static int rndis_init_response(struct rndis_params *params,
 	if (!params->dev)
 		return -ENOTSUPP;
 
-	r = rndis_add_response(params, sizeof(rndis_init_cmplt_type));
+	r = rndis_alloc_response(sizeof(rndis_init_cmplt_type));
 	if (!r)
 		return -ENOMEM;
 	resp = (rndis_init_cmplt_type *)r->buf;
@@ -602,7 +600,7 @@ static int rndis_init_response(struct rndis_params *params,
 	resp->AFListOffset = cpu_to_le32(0);
 	resp->AFListSize = cpu_to_le32(0);
 
-	params->resp_avail(params->v);
+	rndis_queue_response(params, r);
 	return 0;
 }
 
@@ -622,7 +620,7 @@ static int rndis_query_response(struct rndis_params *params,
 	 * rndis_query_cmplt_type followed by data.
 	 * oid_supported_list is the largest data reply
 	 */
-	r = rndis_add_response(params,
+	r = rndis_alloc_response(
 		sizeof(oid_supported_list) + sizeof(rndis_query_cmplt_type));
 	if (!r)
 		return -ENOMEM;
@@ -638,13 +636,14 @@ static int rndis_query_response(struct rndis_params *params,
 			r)) {
 		/* OID not supported */
 		resp->Status = cpu_to_le32(RNDIS_STATUS_NOT_SUPPORTED);
-		resp->MessageLength = cpu_to_le32(sizeof *resp);
+		r->length = sizeof(*resp);
+		resp->MessageLength = cpu_to_le32(r->length);
 		resp->InformationBufferLength = cpu_to_le32(0);
 		resp->InformationBufferOffset = cpu_to_le32(0);
 	} else
 		resp->Status = cpu_to_le32(RNDIS_STATUS_SUCCESS);
 
-	params->resp_avail(params->v);
+	rndis_queue_response(params, r);
 	return 0;
 }
 
@@ -662,7 +661,7 @@ static int rndis_set_response(struct rndis_params *params,
 	    (BufOffset + 8 >= RNDIS_MAX_TOTAL_SIZE))
 		    return -EINVAL;
 
-	r = rndis_add_response(params, sizeof(rndis_set_cmplt_type));
+	r = rndis_alloc_response(sizeof(rndis_set_cmplt_type));
 	if (!r)
 		return -ENOMEM;
 	resp = (rndis_set_cmplt_type *)r->buf;
@@ -688,7 +687,7 @@ static int rndis_set_response(struct rndis_params *params,
 	else
 		resp->Status = cpu_to_le32(RNDIS_STATUS_SUCCESS);
 
-	params->resp_avail(params->v);
+	rndis_queue_response(params, r);
 	return 0;
 }
 
@@ -697,17 +696,11 @@ static int rndis_reset_response(struct rndis_params *params,
 {
 	rndis_reset_cmplt_type *resp;
 	rndis_resp_t *r;
-	u8 *xbuf;
-	u32 length;
 
 	pr_info("%s\n", __func__);
-	/* drain the response queue */
-	spin_lock(&rndis_response_lock);
-	while ((xbuf = rndis_get_next_response(params, &length)))
-		rndis_free_response(params, xbuf);
-	spin_unlock(&rndis_response_lock);
+	rndis_drain_responses(params, false);
 
-	r = rndis_add_response(params, sizeof(rndis_reset_cmplt_type));
+	r = rndis_alloc_response(sizeof(rndis_reset_cmplt_type));
 	if (!r)
 		return -ENOMEM;
 	resp = (rndis_reset_cmplt_type *)r->buf;
@@ -718,7 +711,7 @@ static int rndis_reset_response(struct rndis_params *params,
 	/* resent information */
 	resp->AddressingReset = cpu_to_le32(1);
 
-	params->resp_avail(params->v);
+	rndis_queue_response(params, r);
 	return 0;
 }
 
@@ -730,7 +723,7 @@ static int rndis_keepalive_response(struct rndis_params *params,
 
 	/* host "should" check only in RNDIS_DATA_INITIALIZED state */
 
-	r = rndis_add_response(params, sizeof(rndis_keepalive_cmplt_type));
+	r = rndis_alloc_response(sizeof(rndis_keepalive_cmplt_type));
 	if (!r)
 		return -ENOMEM;
 	resp = (rndis_keepalive_cmplt_type *)r->buf;
@@ -740,7 +733,7 @@ static int rndis_keepalive_response(struct rndis_params *params,
 	resp->RequestID = buf->RequestID; /* Still LE in msg buffer */
 	resp->Status = cpu_to_le32(RNDIS_STATUS_SUCCESS);
 
-	params->resp_avail(params->v);
+	rndis_queue_response(params, r);
 	return 0;
 }
 
@@ -753,10 +746,10 @@ static int rndis_indicate_status_msg(struct rndis_params *params, u32 status)
 	rndis_indicate_status_msg_type *resp;
 	rndis_resp_t *r;
 
-	if (params->state == RNDIS_UNINITIALIZED)
+	if (READ_ONCE(params->state) == RNDIS_UNINITIALIZED)
 		return -ENOTSUPP;
 
-	r = rndis_add_response(params, sizeof(rndis_indicate_status_msg_type));
+	r = rndis_alloc_response(sizeof(rndis_indicate_status_msg_type));
 	if (!r)
 		return -ENOMEM;
 	resp = (rndis_indicate_status_msg_type *)r->buf;
@@ -767,7 +760,7 @@ static int rndis_indicate_status_msg(struct rndis_params *params, u32 status)
 	resp->StatusBufferLength = cpu_to_le32(0);
 	resp->StatusBufferOffset = cpu_to_le32(0);
 
-	params->resp_avail(params->v);
+	rndis_queue_response(params, r);
 	return 0;
 }
 
@@ -787,18 +780,8 @@ EXPORT_SYMBOL_GPL(rndis_signal_disconnect);
 
 void rndis_uninit(struct rndis_params *params)
 {
-	u8 *buf;
-	u32 length;
-
-	if (!params)
-		return;
-	params->state = RNDIS_UNINITIALIZED;
-
-	spin_lock(&rndis_response_lock);
-	/* drain the response queue */
-	while ((buf = rndis_get_next_response(params, &length)))
-		rndis_free_response(params, buf);
-	spin_unlock(&rndis_response_lock);
+	if (params)
+		rndis_drain_responses(params, true);
 }
 EXPORT_SYMBOL_GPL(rndis_uninit);
 
@@ -836,13 +819,13 @@ int rndis_msg_parser(struct rndis_params *params, u8 *buf)
 	case RNDIS_MSG_INIT:
 		pr_debug("%s: RNDIS_MSG_INIT\n",
 			__func__);
-		params->state = RNDIS_INITIALIZED;
+		WRITE_ONCE(params->state, RNDIS_INITIALIZED);
 		return rndis_init_response(params, (rndis_init_msg_type *)buf);
 
 	case RNDIS_MSG_HALT:
 		pr_debug("%s: RNDIS_MSG_HALT\n",
 			__func__);
-		params->state = RNDIS_UNINITIALIZED;
+		WRITE_ONCE(params->state, RNDIS_UNINITIALIZED);
 		if (params->dev) {
 			netif_carrier_off(params->dev);
 			netif_stop_queue(params->dev);
@@ -939,10 +922,11 @@ struct rndis_params *rndis_register(void (*resp_avail)(void *v), void *v)
 
 	params->confignr = i;
 	params->used = 1;
-	params->state = RNDIS_UNINITIALIZED;
+	WRITE_ONCE(params->state, RNDIS_UNINITIALIZED);
 	params->media_state = RNDIS_MEDIA_STATE_DISCONNECTED;
 	params->resp_avail = resp_avail;
 	params->v = v;
+	spin_lock_init(&params->resp_lock);
 	INIT_LIST_HEAD(&params->resp_queue);
 	pr_debug("%s: configNr = %d\n", __func__, i);
 
@@ -1045,50 +1029,95 @@ EXPORT_SYMBOL_GPL(rndis_add_hdr);
 void rndis_free_response(struct rndis_params *params, u8 *buf)
 {
 	rndis_resp_t *r, *n;
+	unsigned long flags;
 
+	spin_lock_irqsave(&params->resp_lock, flags);
 	list_for_each_entry_safe(r, n, &params->resp_queue, list) {
 		if (r->buf == buf) {
 			list_del(&r->list);
 			kfree(r);
+			break;
 		}
 	}
+	spin_unlock_irqrestore(&params->resp_lock, flags);
 }
 EXPORT_SYMBOL_GPL(rndis_free_response);
 
 u8 *rndis_get_next_response(struct rndis_params *params, u32 *length)
 {
-	rndis_resp_t *r, *n;
+	rndis_resp_t *r;
+	unsigned long flags;
+	u8 *buf = NULL;
 
-	if (!length) return NULL;
+	if (!length)
+		return NULL;
 
-	list_for_each_entry_safe(r, n, &params->resp_queue, list) {
+	spin_lock_irqsave(&params->resp_lock, flags);
+	list_for_each_entry(r, &params->resp_queue, list) {
 		if (!r->send) {
 			r->send = 1;
 			*length = r->length;
-			return r->buf;
+			buf = r->buf;
+			break;
 		}
 	}
+	spin_unlock_irqrestore(&params->resp_lock, flags);
 
-	return NULL;
+	return buf;
 }
 EXPORT_SYMBOL_GPL(rndis_get_next_response);
 
-static rndis_resp_t *rndis_add_response(struct rndis_params *params, u32 length)
+/* A claimed reply belongs to the copying caller until rndis_free_response(). */
+static void rndis_drain_responses(struct rndis_params *params, bool stop)
+{
+	rndis_resp_t *r, *n;
+	unsigned long flags;
+	LIST_HEAD(discard);
+
+	spin_lock_irqsave(&params->resp_lock, flags);
+	if (stop)
+		WRITE_ONCE(params->state, RNDIS_UNINITIALIZED);
+	list_for_each_entry_safe(r, n, &params->resp_queue, list) {
+		if (!r->send)
+			list_move_tail(&r->list, &discard);
+	}
+	spin_unlock_irqrestore(&params->resp_lock, flags);
+
+	list_for_each_entry_safe(r, n, &discard, list) {
+		list_del(&r->list);
+		kfree(r);
+	}
+}
+
+static rndis_resp_t *rndis_alloc_response(u32 length)
 {
 	rndis_resp_t *r;
 
 	/* NOTE: this gets copied into ether.c USB_BUFSIZ bytes ... */
-	r = kmalloc(sizeof(rndis_resp_t) + length, GFP_ATOMIC);
-	if (!r) return NULL;
+	r = kmalloc(sizeof(*r) + length, GFP_ATOMIC);
+	if (!r)
+		return NULL;
 
 	r->buf = (u8 *)(r + 1);
 	r->length = length;
 	r->send = 0;
-
-	spin_lock(&rndis_response_lock);
-	list_add_tail(&r->list, &params->resp_queue);
-	spin_unlock(&rndis_response_lock);
 	return r;
+}
+
+/* Only publish complete replies. The notification may re-enter the queue. */
+static void rndis_queue_response(struct rndis_params *params, rndis_resp_t *r)
+{
+	unsigned long flags;
+
+	spin_lock_irqsave(&params->resp_lock, flags);
+	if (READ_ONCE(params->state) == RNDIS_UNINITIALIZED) {
+		spin_unlock_irqrestore(&params->resp_lock, flags);
+		kfree(r);
+		return;
+	}
+	list_add_tail(&r->list, &params->resp_queue);
+	spin_unlock_irqrestore(&params->resp_lock, flags);
+	params->resp_avail(params->v);
 }
 
 int rndis_rm_hdr(struct gether *port,

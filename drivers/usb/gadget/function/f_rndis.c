@@ -504,7 +504,6 @@ static void rndis_command_complete(struct usb_ep *ep, struct usb_request *req)
 //	spin_unlock(&dev->lock);
 }
 
-extern spinlock_t rndis_response_lock;
 static int
 rndis_setup(struct usb_function *f, const struct usb_ctrlrequest *ctrl)
 {
@@ -544,16 +543,15 @@ rndis_setup(struct usb_function *f, const struct usb_ctrlrequest *ctrl)
 			u32 n;
 
 			/* return the result */
-			spin_lock(&rndis_response_lock);
 			buf = rndis_get_next_response(rndis->params, &n);
 			if (buf) {
+				n = min_t(u32, n, w_length);
 				memcpy(req->buf, buf, n);
 				req->complete = rndis_response_complete;
 				req->context = rndis;
 				rndis_free_response(rndis->params, buf);
 				value = n;
 			}
-			spin_unlock(&rndis_response_lock);
 			/* else stalls ... spec says to avoid that */
 		}
 		break;

@@ -198,6 +198,8 @@ static void option_instat_callback(struct urb *urb);
 #define DELL_PRODUCT_5800_MINICARD_VZW		0x8195  /* Novatel E362 */
 #define DELL_PRODUCT_5800_V2_MINICARD_VZW	0x8196  /* Novatel E362 */
 #define DELL_PRODUCT_5804_MINICARD_ATT		0x819b  /* Novatel E371 */
+#define DELL_PRODUCT_5829E_ESIM			0x81e4
+#define DELL_PRODUCT_5829E			0x81e6
 
 #define KYOCERA_VENDOR_ID			0x0c88
 #define KYOCERA_PRODUCT_KPC650			0x17da
@@ -604,6 +606,10 @@ static const struct option_blacklist_info cinterion_cls8_blacklist = {
 static const struct option_blacklist_info telit_fn980_sbl_blacklist = {
 	.sendsetup = BIT(0),
 	.use_zlp = true,
+};
+
+static const struct option_blacklist_info dell_5829e_blacklist = {
+	.reserved = BIT(0) | BIT(6),
 };
 
 static const struct option_blacklist_info net_intf016_blacklist = {
@@ -1228,6 +1234,10 @@ static const struct usb_device_id option_ids[] = {
 	{ USB_DEVICE_AND_INTERFACE_INFO(DELL_VENDOR_ID, DELL_PRODUCT_5800_MINICARD_VZW, 0xff, 0xff, 0xff) },
 	{ USB_DEVICE_AND_INTERFACE_INFO(DELL_VENDOR_ID, DELL_PRODUCT_5800_V2_MINICARD_VZW, 0xff, 0xff, 0xff) },
 	{ USB_DEVICE_AND_INTERFACE_INFO(DELL_VENDOR_ID, DELL_PRODUCT_5804_MINICARD_ATT, 0xff, 0xff, 0xff) },
+	{ USB_DEVICE(DELL_VENDOR_ID, DELL_PRODUCT_5829E),
+		.driver_info = (kernel_ulong_t)&dell_5829e_blacklist },
+	{ USB_DEVICE(DELL_VENDOR_ID, DELL_PRODUCT_5829E_ESIM),
+		.driver_info = (kernel_ulong_t)&dell_5829e_blacklist },
 	{ USB_DEVICE(DELL_VENDOR_ID, 0x81e0), /* Dell 5821e eSIM */
 	  .driver_info = (kernel_ulong_t)&net_intf016_blacklist },
 	{ USB_DEVICE(0x0489, 0xe0b4), /* Foxconn T77W968 */
@@ -1353,6 +1363,9 @@ static const struct usb_device_id option_ids[] = {
 		.driver_info = (kernel_ulong_t)&telit_fn980_sbl_blacklist },
 	{ USB_DEVICE(TELIT_VENDOR_ID, 0x9200), /* Telit LE910S1 flashing device */
 		.driver_info = (kernel_ulong_t)&telit_fn980_sbl_blacklist },
+	/* Telit LE910R1 flashing device */
+	{ USB_DEVICE(TELIT_VENDOR_ID, 0x9201),
+		.driver_info = (kernel_ulong_t)&telit_fn980_sbl_blacklist },
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1050, 0xff),	/* Telit FN980 (rmnet) */
 		.driver_info = (kernel_ulong_t)&telit_noctrl0_res12_blacklist },
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x1051, 0xff),	/* Telit FN980 (MBIM) */
@@ -1430,6 +1443,12 @@ static const struct usb_device_id option_ids[] = {
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x7010, 0xff),	/* Telit LE910-S1 (RNDIS) */
 		.driver_info = (kernel_ulong_t)&telit_noctrl2_blacklist },
 	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x7011, 0xff),	/* Telit LE910-S1 (ECM) */
+		.driver_info = (kernel_ulong_t)&telit_noctrl2_blacklist },
+	/* Telit LE910R1 (RNDIS) */
+	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x701a, 0xff),
+		.driver_info = (kernel_ulong_t)&telit_noctrl2_blacklist },
+	/* Telit LE910R1 (ECM) */
+	{ USB_DEVICE_INTERFACE_CLASS(TELIT_VENDOR_ID, 0x701b, 0xff),
 		.driver_info = (kernel_ulong_t)&telit_noctrl2_blacklist },
 	{ USB_DEVICE_AND_INTERFACE_INFO(ZTE_VENDOR_ID, ZTE_PRODUCT_MF622, 0xff, 0xff, 0xff) }, /* ZTE WCDMA products */
 	{ USB_DEVICE_AND_INTERFACE_INFO(ZTE_VENDOR_ID, 0x0002, 0xff, 0xff, 0xff),
