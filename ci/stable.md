@@ -1097,3 +1097,9 @@ Build validation only. No device boot or hardware test.
 Carry the ARM64 PSCI/SMCCC, BPF and Xen changes. Preserve Huawei's AArch64 wrappers and pair the ARM32 declarations with their assembly definitions. Supply the missing ARM processor-table, exception and resume prerequisites and pair Xen grant revocation with page references. Keep the init attribute in its local header. This is an ARM port. The x86-only retpoline series and related module plumbing lack their base in this tree and are excluded. No boot claim.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.305-306.xz) SHA-256 `5d8d6d6bb2395343bc12aaf0098839eddb44631a8efdb4aa3427b8c2d8ca9214`
+
+## 4.9.307 · Kirin 970 ARM64
+
+Keep the local reciprocal-parent guard and missing-parent diagnostic when matching batman-adv iflinks across namespaces. Preserve the earlier Xilinx PHY reference fix. Propagate both read and preload failures in the new TS4900 GPIO output sequence before asserting output enable. Include the ARM vector-label and optional CPU-report corrections.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.306-307.xz) SHA-256 `fc74cffb397ab0b99873805586e1e94c4863a8d23dfe88cbfaec2cf96b81cdf3`
