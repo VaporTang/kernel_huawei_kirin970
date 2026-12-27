@@ -1268,3 +1268,19 @@ variants. The ext4 signed return and VMK80xx change already match.
 Compile and check packages for Kirin ARM64. No hardware tests.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.319-320.xz) SHA-256 `19feed8e31e18d16bb852e3e8774c5c5b46d7233541ec577ce8c9bcc05f2ecf3`
+
+## 4.9.321 · Kirin 970 ARM64
+
+Keep Telit LE910Cx 0x1250 scoped to ff/00/00 without replacing
+the vendor tree's typed interface exclusions. Add only the missing
+pSeries prototype. Preserve the 4.9 master notifier's ownership of
+the peer notification count and recheck the budget after taking RTNL
+to avoid consuming two credits for one notification.
+
+Refresh the device-tree checksum at verification and after removing
+the chosen property. Align modpost with the export section names and
+drop the init-only Xen export. Verify the ChipIdea completion guard,
+legacy VT font handling and dm-era drain on Kirin and optional builds.
+No device or boot test.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.320-321.xz) SHA-256 `fb86bab86f84f3fe6a7325075cc546df25aa1e7b947aeaf55e80eee8df047e9b`
