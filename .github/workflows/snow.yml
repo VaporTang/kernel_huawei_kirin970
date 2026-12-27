@@ -35,11 +35,31 @@ jobs:
       - name: Compare migration parent with GCC 13
         if: github.event_name == 'workflow_dispatch'
         run: |
-          # One recipe-only follow-up may sit above the port.
-          port=$(git rev-list -1 HEAD -- Makefile)
-          if ! git cat-file -e "$port^:ci/snow_gcc13.py" 2>/dev/null; then
+          # A shallow root may look like the last Makefile edit. Find a real
+          # parent before testing whether it predates the compiler migration.
+          head=$(git rev-parse HEAD)
+          parent_commit=
+          for more in 0 8 32 128; do
+            if [ "$more" -gt 0 ]; then
+              shallow=$(git rev-parse --is-shallow-repository)
+              [ "$shallow" = true ] || break
+              echo "Deepening migration history by $more commits"
+              git fetch --no-tags --no-recurse-submodules --deepen="$more" origin "$head"
+            fi
+            port=$(git rev-list -1 "$head" -- Makefile)
+            if [ -n "$port" ] && parent_commit=$(git rev-parse --verify --quiet "$port^"); then
+              break
+            fi
+          done
+          if [ -z "$parent_commit" ]; then
+            echo "::error::Cannot identify the parent of the last kernel version change"
+            exit 1
+          fi
+          echo "Checking migration parent $parent_commit for $port"
+          recipe=$(git ls-tree --name-only "$parent_commit" -- ci/snow_gcc13.py)
+          if [ -z "$recipe" ]; then
             parent="$RUNNER_TEMP/snow-parent"
-            git worktree add --detach "$parent" "$port^"
+            git worktree add --detach "$parent" "$parent_commit"
             bash ci/build-snow.sh --compare-parent "$parent"
           fi
       - name: Build, package and verify ARM64 kernel
