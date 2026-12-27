@@ -695,7 +695,7 @@ static int ufs_qcom_pwr_change_notify(struct ufs_hba *hba,
 		/* enable the device ref clock before changing to HS mode */
 		if (!ufshcd_is_hs_mode(&hba->pwr_info) &&
 			ufshcd_is_hs_mode(dev_req_params))
-			ufs_qcom_dev_ref_clk_ctrl(host, true);
+			ufs_qcom_phy_enable_dev_ref_clk(host->generic_phy);
 		break;
 	case POST_CHANGE:
 		if (!ufs_qcom_cfg_timers(hba, dev_req_params->gear_rx,
@@ -727,7 +727,7 @@ static int ufs_qcom_pwr_change_notify(struct ufs_hba *hba,
 		/* disable the device ref clock if entered PWM mode */
 		if (ufshcd_is_hs_mode(&hba->pwr_info) &&
 			!ufshcd_is_hs_mode(dev_req_params))
-			ufs_qcom_dev_ref_clk_ctrl(host, false);
+			ufs_qcom_phy_disable_dev_ref_clk(host->generic_phy);
 		break;
 	default:
 		ret = -EINVAL;
@@ -897,7 +897,7 @@ static int ufs_qcom_setup_clocks(struct ufs_hba *hba, bool on)
 		}
 		/* enable the device ref clock for HS mode*/
 		if (ufshcd_is_hs_mode(&hba->pwr_info))
-			ufs_qcom_dev_ref_clk_ctrl(host, true);
+			ufs_qcom_phy_enable_dev_ref_clk(host->generic_phy);
 		vote = host->bus_vote.saved_vote;
 		if (vote == host->bus_vote.min_bw_vote)
 			ufs_qcom_update_bus_bw_vote(host);

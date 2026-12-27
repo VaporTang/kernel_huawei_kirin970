@@ -499,8 +499,8 @@ static void ufs_qcom_phy_dev_ref_clk_ctrl(struct phy *generic_phy, bool enable)
 			udelay(1);
 
 		writel_relaxed(temp, phy->dev_ref_clk_ctrl_mmio);
-		/* ensure that ref_clk is enabled/disabled before we return */
-		wmb();
+		/* Drain the posted write before timing Hibern8 or returning. */
+		readl(phy->dev_ref_clk_ctrl_mmio);
 		/*
 		 * If we call hibern8 exit after this, we need to make sure that
 		 * device ref_clk is stable for atleast 1us before the hibern8

@@ -1212,3 +1212,26 @@ multiplication. Keep the stable copy failure exit and non-empty paths.
 Experimental ARM64 build only. No device, boot or storage tests.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.316-317.xz) SHA-256 `a9d9cd92015fa828485632eaf9b6690eb58fed61464546ec628e66fe24c1c26f`
+
+## 4.9.318 · Kirin 970 ARM64
+
+Keep Snow's F2FS flush and thread bookkeeping with the corrected
+writeback accounting. Bring the signed ext4 dx_make_map result from
+4.9.320 forward with the new error path. Check length-delimited dot
+entries and space for the second record before following the offset.
+
+Apply the NOR ready check to Snow's extra final erase verification.
+Route the Qualcomm reference-clock calls to this tree's existing PHY
+and read back the register there. The Kirin UFS host is unchanged.
+Keep the stricter NFC TLV validation from .309. The Qualcomm PCI host
+and PFUZE100 regulator in this increment are absent from this tree.
+
+For RXE, signal the WQE with the opcode error before allocation without
+freeing an uninitialized skb or a previous iteration's transmitted skb.
+Keep packet cleanup on the existing post-allocation error paths.
+
+SCO now locks before validating socket state. Check USB/IP error
+ownership and the configuration lock. Build-tested for Kirin ARM64.
+No device, power-loss or Bluetooth runtime validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.317-318.xz) SHA-256 `5b5c2370cd7b29976e574375f107609de1460e8b2666bea9abecb924d3044fc5`
