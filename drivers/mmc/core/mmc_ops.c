@@ -31,8 +31,6 @@
 #include <linux/mmc/dsm_emmc.h>
 #endif
 
-#define MMC_OPS_TIMEOUT_MS	(10 * 60 * 1000) /* 10 minute timeout */
-#define MMC_REMOVABLE_OPS_TIMEOUT_MS	(5 * 1000) /* 5 second timeout */
 #define SD_OPS_TIMEOUT_MS	(30 * 1000) /* 30 second timeout */
 
 static const u8 tuning_blk_pattern_4bit[] = {
@@ -524,13 +522,6 @@ int mmc_switch_status_error(struct mmc_host *host, u32 status)
 	return 0;
 }
 
-unsigned long timeout_select(struct mmc_card *card)
-{
-	if(mmc_card_removable_mmc(card))
-		return (jiffies + msecs_to_jiffies(MMC_REMOVABLE_OPS_TIMEOUT_MS) + 1);
-	else
-		return (jiffies + msecs_to_jiffies(MMC_OPS_TIMEOUT_MS) + 1);
-}
 /**
  *	__mmc_switch - modify EXT_CSD register
  *	@card: the MMC card associated with the data transfer
@@ -538,7 +529,7 @@ unsigned long timeout_select(struct mmc_card *card)
  *	@index: EXT_CSD register index
  *	@value: value to program into EXT_CSD register
  *	@timeout_ms: timeout (ms) for operation performed by register write,
- *                   timeout of zero implies maximum possible timeout
+ *                   zero requests the generic CMD6 polling timeout
  *	@use_busy_signal: use the busy signal as response type
  *	@send_status: send status cmd to poll for busy
  *	@ignore_crc: ignore CRC errors when sending status cmd to poll for busy
@@ -605,12 +596,17 @@ int __mmc_switch(struct mmc_card *card, u8 set, u8 index, u8 value,
 	if ((host->caps & MMC_CAP_WAIT_WHILE_BUSY) && use_r1b_resp)
 		ignore_crc = false;
 
+	/* Only fall back after a blocking command was submitted. */
+	if (!timeout_ms) {
+		pr_warn("%s: unspecified timeout for CMD6 - use generic\n",
+			mmc_hostname(host));
+		timeout_ms = card->ext_csd.generic_cmd6_time;
+		if (!timeout_ms)
+			timeout_ms = DEFAULT_CMD6_TIMEOUT_MS;
+	}
 
-	/* We have an unspecified cmd timeout, use the fallback value. */
-	if (!timeout_ms)
-		timeout_ms = MMC_OPS_TIMEOUT_MS;
-
-	timeout = timeout_select(card);
+	/* Must check status to be sure of no errors. */
+	timeout = jiffies + msecs_to_jiffies(timeout_ms) + 1;
 
 	do {
 		/*

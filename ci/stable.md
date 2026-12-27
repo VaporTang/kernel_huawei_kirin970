@@ -1183,3 +1183,18 @@ inputs and match the lower platform cap to the advertised offset.
 Review both later ASoC hunks as already addressed.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.314-315.xz) SHA-256 `1f55d105a1b99f77506c6d9ead5b642f1bfc8980016c42b1f6ec13c8be1fdad2`
+
+## 4.9.316 · Kirin 970 ARM64
+
+Honor the supplied CMD6 deadline for status polling, including the 30 s
+cache flush and the iNAND erase steps. The vendor helper selected 5 s
+or 10 min regardless of the request. If both the argument and the card's
+generic time are zero, share the existing 500 ms MMC initialization
+default. Keep SD programming time, Huawei DSM and command submission.
+
+Keep the existing managed STMMAC PCI enable and omit the second disable
+only on removal. Keep suspend and resume balanced. Carry the ARM32 BHB
+branch form, input capability check and perf group revalidation.
+Experimental ARM64 build only. No device or storage tests.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.315-316.xz) SHA-256 `9294ac14f27de98690acc2af77a8b88821548d2c8ce6c949fd46fbb9582bc974`

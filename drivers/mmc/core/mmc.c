@@ -40,8 +40,6 @@
 #include "mmc-kirin-lib.h"
 #endif
 
-#define DEFAULT_CMD6_TIMEOUT_MS	500
-
 static const unsigned int tran_exp[] = {
 	10000,		100000,		1000000,	10000000,
 	0,		0,		0,		0
