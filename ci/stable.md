@@ -1198,3 +1198,17 @@ branch form, input capability check and perf group revalidation.
 Experimental ARM64 build only. No device or storage tests.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.315-316.xz) SHA-256 `9294ac14f27de98690acc2af77a8b88821548d2c8ce6c949fd46fbb9582bc974`
+
+## 4.9.317 · Kirin 970 ARM64
+
+Set DM_TARGET_IMMUTABLE on the local verity 1.4.0 implementation.
+Use the matching 4.9 single-argument completion and read bi_error.
+This also lets the optional OEM FEC path compile against blk_types.h.
+The phone configuration keeps dm-verity disabled.
+
+This tree accounts argv pointers in get_arg_page, before synthesizing
+an empty argument. Count at least one slot and check room before size
+multiplication. Keep the stable copy failure exit and non-empty paths.
+Experimental ARM64 build only. No device, boot or storage tests.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.316-317.xz) SHA-256 `a9d9cd92015fa828485632eaf9b6690eb58fed61464546ec628e66fe24c1c26f`
