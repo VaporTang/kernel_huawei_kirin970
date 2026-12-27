@@ -1284,3 +1284,19 @@ legacy VT font handling and dm-era drain on Kirin and optional builds.
 No device or boot test.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.320-321.xz) SHA-256 `fb86bab86f84f3fe6a7325075cc546df25aa1e7b947aeaf55e80eee8df047e9b`
+
+## 4.9.322 · Kirin 970 ARM64
+
+Leave the exact AX88179 receive fix already carried by the parent.
+Merge six interface-scoped Telit DTR entries. Require sized synchronous
+usbnet reads and reject nonempty writes without backing data.
+
+Keep MPTCP's internal copy_skb_header wrapper over the new common export.
+Port Xen frontend page bouncing without reviving the old timeout. Handle
+grant holes using the removal bitmap, restore PV mmap failure cleanup and
+clear stale flags on a later PV mapping. Account mapped pages only at
+final teardown, without a second unmap dispatch. Xen is optional and off
+on the phone. Defer later upstream partial grant accounting for review.
+No device, Xen runtime or boot test.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.321-322.xz) SHA-256 `c638d79b3ef241f546feb979bdbcb93aa749845e076ede13b139ebfd01ed24b4`
