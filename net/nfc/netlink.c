@@ -516,8 +516,10 @@ int nfc_genl_se_transaction(struct nfc_dev *dev, u8 se_idx,
 	void *hdr;
 
 	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
-	if (!msg)
+	if (!msg) {
+		devm_kfree(&dev->dev, evt_transaction);
 		return -ENOMEM;
+	}
 
 	hdr = genlmsg_put(msg, 0, 0, &nfc_genl_family, 0,
 			  NFC_EVENT_SE_TRANSACTION);

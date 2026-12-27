@@ -1109,3 +1109,9 @@ Keep the local reciprocal-parent guard and missing-parent diagnostic when matchi
 Skip only the RNDIS SET offset guard. It already landed with the .302 port, as confirmed by unique reverse and forward replay on the immediate parent. Retain per-instance response locking and HALT cleanup. Drop all three controller dev.driver stores in the UDC core without changing the gadget association, rollback handling or HiSilicon disconnect flag. Process the other 16 sections normally.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.307-308.xz) SHA-256 `61341bc73eb081fb2225bff2d8ca0dfbde6625566a65e355d119e5b27ebcb7a0`
+
+## 4.9.309 · Kirin 970 ARM64
+
+Keep the device reference local until binding succeeds. Pair explicit LLC bind with its missing socket lock, guard dev_put on this tree and balance autobind's temporary SAP reference after add_socket takes its own. Validate the ST21NFCA fields before allocating the fixed destination and variable parameters, and consume both handled event buffers and netlink-owned transactions on errors. Keep the Huawei PCM timestamp reset under the stream lock. Retain the stable ACPI, network and audio changes.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.308-309.xz) SHA-256 `a7aae23e462d81fbaec803a47b27fe5c2939dc282a3d4ede653717b128d4882c`

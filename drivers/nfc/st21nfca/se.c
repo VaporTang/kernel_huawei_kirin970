@@ -305,6 +305,7 @@ int st21nfca_connectivity_event_received(struct nfc_hci_dev *hdev, u8 host,
 	int r = 0;
 	struct device *dev = &hdev->ndev->dev;
 	struct nfc_evt_transaction *transaction;
+	u8 aid_len, params_len;
 
 	pr_debug("connectivity gate event: %x\n", event);
 
@@ -320,37 +321,37 @@ int st21nfca_connectivity_event_received(struct nfc_hci_dev *hdev, u8 host,
 		 * AID		81	5 to 16
 		 * PARAMETERS	82	0 to 255
 		 */
-		if (skb->len < NFC_MIN_AID_LENGTH + 2 ||
+		r = -EPROTO;
+		if (skb->len < NFC_MIN_AID_LENGTH + 4 ||
 		    skb->data[0] != NFC_EVT_TRANSACTION_AID_TAG)
-			return -EPROTO;
+			goto out;
 
-		/*
-		 * Buffer should have enough space for at least
-		 * two tag fields + two length fields + aid_len (skb->data[1])
-		 */
-		if (skb->len < skb->data[1] + 4)
-			return -EPROTO;
+		aid_len = skb->data[1];
+		if (aid_len < NFC_MIN_AID_LENGTH ||
+		    aid_len > sizeof(transaction->aid)) {
+			r = -EINVAL;
+			goto out;
+		}
+		if (skb->len < aid_len + 4 ||
+		    skb->data[aid_len + 2] != NFC_EVT_TRANSACTION_PARAMS_TAG)
+			goto out;
 
-		transaction = (struct nfc_evt_transaction *)devm_kzalloc(dev,
-						   skb->len - 2, GFP_KERNEL);
-		if (!transaction)
-			return -ENOMEM;
+		params_len = skb->data[aid_len + 3];
+		if (skb->len < aid_len + 4 + params_len)
+			goto out;
 
-		transaction->aid_len = skb->data[1];
-		memcpy(transaction->aid, &skb->data[2],
-		       transaction->aid_len);
-		transaction->params_len = skb->data[transaction->aid_len + 3];
-
-		/* Check next byte is PARAMETERS tag (82) and the length field */
-		if (skb->data[transaction->aid_len + 2] !=
-		    NFC_EVT_TRANSACTION_PARAMS_TAG ||
-		    skb->len < transaction->aid_len + transaction->params_len + 4) {
-			devm_kfree(dev, transaction);
-			return -EPROTO;
+		/* The fixed AID array may be larger than the wire AID. */
+		transaction = devm_kzalloc(dev, sizeof(*transaction) +
+					   params_len, GFP_KERNEL);
+		if (!transaction) {
+			r = -ENOMEM;
+			goto out;
 		}
 
-		memcpy(transaction->params, skb->data +
-		       transaction->aid_len + 4, transaction->params_len);
+		transaction->aid_len = aid_len;
+		memcpy(transaction->aid, &skb->data[2], aid_len);
+		transaction->params_len = params_len;
+		memcpy(transaction->params, &skb->data[aid_len + 4], params_len);
 
 		r = nfc_se_transaction(hdev->ndev, host, transaction);
 	break;
@@ -358,6 +359,7 @@ int st21nfca_connectivity_event_received(struct nfc_hci_dev *hdev, u8 host,
 		nfc_err(&hdev->ndev->dev, "Unexpected event on connectivity gate\n");
 		return 1;
 	}
+out:
 	kfree_skb(skb);
 	return r;
 }
