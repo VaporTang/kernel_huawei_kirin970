@@ -1366,3 +1366,21 @@ giveback, ext4 inode space checks, SELinux label serialization and
 initial stack canary ordering. This is a build candidate only.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.325-326.xz) SHA-256 `5e9f94259403db55a5decef91d6e74bbb104a596d00a976ff31f6845018a3dac`
+
+## 4.9.327 · Kirin 970 ARM64
+
+Map the ARM64 FDT writable only for early fixups, reserve it once
+in setup, and restore the read-only mapping after scanning. Keep
+Huawei's boot flow. Track anon_vma children and active VMAs separately
+and flush PFN/mixed mappings before removing their reverse mapping.
+
+Follow the HID raw close cleanup with wrap-aware indexing, matching
+the driver reader and producer. Record the L2CAP lookup as already
+applied in .326. Retain the .319 ARM scope and its documentation
+notice. The four Intel-only x86 feature files lack the prerequisite
+CPU reporting implementation and remain unchanged.
+
+This is a Kirin 970 test build. No device boot or hardware validation
+is implied.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.326-327.xz) SHA-256 `ee417c789f721ef88f5db8cee700e3eaaf17cf67e5f77ec2f48cfe272c651f10`
