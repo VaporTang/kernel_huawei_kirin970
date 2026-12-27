@@ -138,16 +138,23 @@ el1_hvc_guest:
 	eor	w1, w1, #ARM_SMCCC_ARCH_WORKAROUND_1
 	cbz	w1, wa_epilogue
 
-	/* ARM_SMCCC_ARCH_WORKAROUND_2 handling */
+	/* Only WA2 takes a guest argument and changes the vCPU state. */
 	eor	w1, w1, #(ARM_SMCCC_ARCH_WORKAROUND_1 ^ \
 			  ARM_SMCCC_ARCH_WORKAROUND_2)
-	cbnz	w1, el1_trap
+	cbz	w1, .Lwa2
+
+	/* WA3, like WA1, was already handled on vector entry. */
+	eor	w1, w1, #(ARM_SMCCC_ARCH_WORKAROUND_2 ^ \
+			  ARM_SMCCC_ARCH_WORKAROUND_3)
+	cbz	w1, wa_epilogue
+	b	el1_trap
+.Lwa2:
 
 #ifdef CONFIG_ARM64_SSBD
 alternative_cb	arm64_enable_wa2_handling
 	b	wa2_end
 alternative_cb_end
-	get_vcpu_ptr	x2, x0
+	ldr	x2, [sp, #16 + 8]		// vcpu saved by __guest_enter
 	ldr	x0, [x2, #VCPU_WORKAROUND_FLAGS]
 
 	// Sanitize the argument and update the guest flags
@@ -159,8 +166,7 @@ alternative_cb_end
 	str	x0, [x2, #VCPU_WORKAROUND_FLAGS]
 
 	/* Check that we actually need to perform the call */
-	hyp_ldr_this_cpu x0, arm64_ssbd_callback_required, x2
-	cbz	x0, wa2_end
+	tbz	x0, #VCPU_WA2_HOST_CB_SHIFT, wa2_end
 
 	mov	w0, #ARM_SMCCC_ARCH_WORKAROUND_2
 	smc	#0

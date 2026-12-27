@@ -47,6 +47,10 @@
 #include <asm/kvm_coproc.h>
 #include <asm/sections.h>
 
+#ifdef CONFIG_ARM64_SSBD
+DECLARE_PER_CPU_READ_MOSTLY(u64, arm64_ssbd_callback_required);
+#endif
+
 #ifdef REQUIRES_VIRT
 __asm__(".arch_extension	virt");
 #endif
@@ -645,6 +649,14 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu, struct kvm_run *run)
 		}
 
 		kvm_arm_setup_debug(vcpu);
+
+#ifdef CONFIG_ARM64_SSBD
+		/* EL2 has no per-CPU mapping of the host callback flag. */
+		vcpu->arch.workaround_flags &= ~VCPU_WA2_HOST_CB;
+		if (kvm_arm_have_ssbd() == KVM_SSBD_KERNEL &&
+		    __this_cpu_read(arm64_ssbd_callback_required))
+			vcpu->arch.workaround_flags |= VCPU_WA2_HOST_CB;
+#endif
 
 		/**************************************************************
 		 * Enter the guest

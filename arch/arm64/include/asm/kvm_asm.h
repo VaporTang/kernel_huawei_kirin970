@@ -35,6 +35,8 @@
 
 #define	VCPU_WORKAROUND_2_FLAG_SHIFT	0
 #define	VCPU_WORKAROUND_2_FLAG		(_AC(1, UL) << VCPU_WORKAROUND_2_FLAG_SHIFT)
+#define VCPU_WA2_HOST_CB_SHIFT		1
+#define VCPU_WA2_HOST_CB		(_AC(1, UL) << VCPU_WA2_HOST_CB_SHIFT)
 
 #define kvm_ksym_ref(sym)						\
 	({								\

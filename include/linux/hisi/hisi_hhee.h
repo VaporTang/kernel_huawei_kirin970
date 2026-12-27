@@ -73,7 +73,7 @@
 /*
  * Defines for psci
  */
-#define PSCI_VERSION                    0x84000000
+#define HHEE_PSCI_VERSION               0x84000000
 #define PSCI_CPU_SUSPEND_AARCH32        0x84000001
 #define PSCI_CPU_SUSPEND_AARCH64        0xc4000001
 #define PSCI_CPU_OFF                    0x84000002

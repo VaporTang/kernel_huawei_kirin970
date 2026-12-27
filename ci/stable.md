@@ -1115,3 +1115,9 @@ Skip only the RNDIS SET offset guard. It already landed with the .302 port, as c
 Keep the device reference local until binding succeeds. Pair explicit LLC bind with its missing socket lock, guard dev_put on this tree and balance autobind's temporary SAP reference after add_socket takes its own. Validate the ST21NFCA fields before allocating the fixed destination and variable parameters, and consume both handled event buffers and netlink-owned transactions on errors. Keep the Huawei PCM timestamp reset under the stream lock. Retain the stable ACPI, network and audio changes.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.308-309.xz) SHA-256 `a7aae23e462d81fbaec803a47b27fe5c2939dc282a3d4ede653717b128d4882c`
+
+## 4.9.310 · Kirin 970 ARM64
+
+Carry stable ARM64 capability, timer and BHB changes on the HiSilicon entry ABI. Keep IDs 0..22, HHEE, ENYO, effective CTR, SSBS, TPIDR_EL1, vector alignment, FIQ and the optional PMU path. Populate jump labels only after detection. Keep the two-read counter check and allow partial timer callbacks. Require the branch hardening implementation for BHB. Reconcile the shared PSCI handler with stable to remove an older partial merge. Keep WA2 state changes separate from WA1/WA3, restore the host VBAR on VHE and retain the host callback flag while pinned. Avoid HHEE's PSCI macro collision. Firmware behavior needs hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.309-310.xz) SHA-256 `5fe35faeea9b393031b08fe9457a04d63815206d6b1f002361730928da635f0f`
