@@ -21,6 +21,7 @@
 #include <linux/signal.h>
 #include <linux/module.h>
 #include <linux/netdevice.h>
+#include <linux/rtnetlink.h>
 #include <linux/usb.h>
 
 #include <linux/can.h>
@@ -197,7 +198,8 @@ struct gs_can {
 /* usb interface struct */
 struct gs_usb {
 	struct gs_can *canch[GS_MAX_INTF];
-	struct usb_anchor rx_submitted;
+	struct urb *rx_urbs[GS_MAX_RX_URBS];
+	bool ready;
 	struct usb_device *udev;
 	u8 active_channels;
 };
@@ -327,7 +329,7 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
 	}
 
 	/* device reports out of range channel id */
-	if (hf->channel >= GS_MAX_INTF)
+	if (hf->channel >= GS_MAX_INTF || !usbcan->canch[hf->channel])
 		goto device_detach;
 
 	dev = usbcan->canch[hf->channel];
@@ -584,6 +586,28 @@ static netdev_tx_t gs_can_start_xmit(struct sk_buff *skb,
 	return NETDEV_TX_OK;
 }
 
+/* RX belongs to the interface. First open and last close can refer
+ * to different channels. Keep one reference through callback resubmits
+ * so usb_kill_urb() drains each callback before freeing its buffer.
+ * RTNL serializes this with channel open, close and disconnect.
+ */
+static void gs_usb_stop_rx(struct gs_usb *parent)
+{
+	unsigned int i;
+
+	for (i = 0; i < GS_MAX_RX_URBS; i++) {
+		struct urb *urb = parent->rx_urbs[i];
+
+		if (!urb)
+			continue;
+		usb_kill_urb(urb);
+		usb_free_coherent(parent->udev, sizeof(struct gs_host_frame),
+				  urb->transfer_buffer, urb->transfer_dma);
+		usb_free_urb(urb);
+		parent->rx_urbs[i] = NULL;
+	}
+}
+
 static int gs_can_open(struct net_device *netdev)
 {
 	struct gs_can *dev = netdev_priv(netdev);
@@ -593,6 +617,9 @@ static int gs_can_open(struct net_device *netdev)
 	u32 ctrlmode;
 	u32 flags = 0;
 
+	if (!parent->ready)
+		return -ENODEV;
+
 	rc = open_candev(netdev);
 	if (rc)
 		return rc;
@@ -601,25 +628,31 @@ static int gs_can_open(struct net_device *netdev)
 		for (i = 0; i < GS_MAX_RX_URBS; i++) {
 			struct urb *urb;
 			u8 *buf;
+			dma_addr_t buf_dma;
 
 			/* alloc rx urb */
 			urb = usb_alloc_urb(0, GFP_KERNEL);
-			if (!urb)
-				return -ENOMEM;
+			if (!urb) {
+				rc = -ENOMEM;
+				goto out_close;
+			}
 
 			/* alloc rx buffer */
 			buf = usb_alloc_coherent(dev->udev,
 						 sizeof(struct gs_host_frame),
 						 GFP_KERNEL,
-						 &urb->transfer_dma);
+						 &buf_dma);
 			if (!buf) {
 				netdev_err(netdev,
 					   "No memory left for USB buffer\n");
 				usb_free_urb(urb);
-				return -ENOMEM;
+				rc = -ENOMEM;
+				goto out_close;
 			}
 
-			/* fill, anchor, and submit rx urb */
+			urb->transfer_dma = buf_dma;
+
+			/* fill and submit rx urb */
 			usb_fill_bulk_urb(urb,
 					  dev->udev,
 					  usb_rcvbulkpipe(dev->udev,
@@ -630,7 +663,7 @@ static int gs_can_open(struct net_device *netdev)
 					  parent);
 			urb->transfer_flags |= URB_NO_TRANSFER_DMA_MAP;
 
-			usb_anchor_urb(urb, &parent->rx_submitted);
+			parent->rx_urbs[i] = urb;
 
 			rc = usb_submit_urb(urb, GFP_KERNEL);
 			if (rc) {
@@ -641,21 +674,16 @@ static int gs_can_open(struct net_device *netdev)
 					   "usb_submit failed (err=%d)\n",
 					   rc);
 
-				usb_unanchor_urb(urb);
-				usb_free_urb(urb);
-				break;
+				goto out_close;
 			}
-
-			/* Drop reference,
-			 * USB core will take care of freeing it
-			 */
-			usb_free_urb(urb);
 		}
 	}
 
 	dm = kmalloc(sizeof(*dm), GFP_KERNEL);
-	if (!dm)
-		return -ENOMEM;
+	if (!dm) {
+		rc = -ENOMEM;
+		goto out_close;
+	}
 
 	/* flags */
 	ctrlmode = dev->can.ctrlmode;
@@ -691,7 +719,7 @@ static int gs_can_open(struct net_device *netdev)
 	if (rc < 0) {
 		netdev_err(netdev, "Couldn't start device (err=%d)\n", rc);
 		kfree(dm);
-		return rc;
+		goto out_close;
 	}
 
 	kfree(dm);
@@ -703,6 +731,12 @@ static int gs_can_open(struct net_device *netdev)
 		netif_start_queue(netdev);
 
 	return 0;
+
+out_close:
+	if (!parent->active_channels)
+		gs_usb_stop_rx(parent);
+	close_candev(netdev);
+	return rc;
 }
 
 static int gs_can_close(struct net_device *netdev)
@@ -716,7 +750,7 @@ static int gs_can_close(struct net_device *netdev)
 	/* Stop polling */
 	parent->active_channels--;
 	if (!parent->active_channels)
-		usb_kill_anchored_urbs(&parent->rx_submitted);
+		gs_usb_stop_rx(parent);
 
 	/* Stop sending URBs */
 	usb_kill_anchored_urbs(&dev->tx_submitted);
@@ -863,6 +897,7 @@ static struct gs_can *gs_make_candev(unsigned int channel,
 
 	dev->udev = interface_to_usbdev(intf);
 	dev->iface = intf;
+	dev->parent = usb_get_intfdata(intf);
 	dev->netdev = netdev;
 	dev->channel = channel;
 
@@ -992,8 +1027,6 @@ static int gs_usb_probe(struct usb_interface *intf,
 		return -ENOMEM;
 	}
 
-	init_usb_anchor(&dev->rx_submitted);
-
 	usb_set_intfdata(intf, dev);
 	dev->udev = interface_to_usbdev(intf);
 
@@ -1008,13 +1041,17 @@ static int gs_usb_probe(struct usb_interface *intf,
 			for (i = 0; i < icount; i++)
 				gs_destroy_candev(dev->canch[i]);
 
-			usb_kill_anchored_urbs(&dev->rx_submitted);
+			usb_set_intfdata(intf, NULL);
 			kfree(dconf);
 			kfree(dev);
 			return rc;
 		}
-		dev->canch[i]->parent = dev;
 	}
+
+	/* Publish the complete channel table before enabling RX. */
+	rtnl_lock();
+	dev->ready = true;
+	rtnl_unlock();
 
 	kfree(dconf);
 
@@ -1032,11 +1069,15 @@ static void gs_usb_disconnect(struct usb_interface *intf)
 		return;
 	}
 
+	rtnl_lock();
+	dev->ready = false;
+	gs_usb_stop_rx(dev);
+	rtnl_unlock();
+
 	for (i = 0; i < GS_MAX_INTF; i++)
 		if (dev->canch[i])
 			gs_destroy_candev(dev->canch[i]);
 
-	usb_kill_anchored_urbs(&dev->rx_submitted);
 	kfree(dev);
 }
 

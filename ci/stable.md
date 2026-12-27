@@ -1300,3 +1300,18 @@ on the phone. Defer later upstream partial grant accounting for review.
 No device, Xen runtime or boot test.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.321-322.xz) SHA-256 `c638d79b3ef241f546feb979bdbcb93aa749845e076ede13b139ebfd01ed24b4`
+
+## 4.9.323 · Kirin 970 ARM64
+
+Preserve the existing GRCAN node release. Retain RX URB references
+on the shared gs_usb interface, drain callbacks before freeing coherent
+buffers and unwind partially opened channels. Gate opens on the complete
+channel table under RTNL and stop RX before destroying either channel.
+
+Unwind XDMAC allocation failure through the existing IRQ restore label.
+Balance DRA7 device lookups on success and error and let OF DMA release
+the translated node only after a successful handoff. Check the usbnet
+async buffer handoff, SLUB slow path TID updates, IDA guard and Cadence
+probe cleanup. No device, DMA or boot test.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.322-323.xz) SHA-256 `b5f2a83597317066899f329809dadc906172b466ac69bfd2e12b4a63a940810b`
