@@ -373,7 +373,7 @@ static void mfd_fail_write(int fd)
 			printf("mmap()+mprotect() didn't fail as expected\n");
 			abort();
 		}
-		munmap(p, mfd_def_size);
+		munmap(p, MFD_DEF_SIZE);
 	}
 
 	/* verify PUNCH_HOLE fails */
