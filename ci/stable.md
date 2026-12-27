@@ -1134,3 +1134,11 @@ change/revert pairs with .313. The OMAP DWC3 file is absent.
 The ARM64 build is experimental and has no hardware qualification.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.310-311.xz) SHA-256 `dbbb473267776a9c994ef56cc9acadd26a3da9c84ed81111f0c5dbf5bf8e6a99`
+
+## 4.9.312 · Kirin 970 ARM64
+
+Apply the full incremental set. Use the OVS action-size sum check
+with the tree's existing EMSGSIZE return. Preserve the paired packet
+send error paths, ext4 accounting and USB MIDI drain ordering.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.311-312.xz) SHA-256 `69fdf5f3474020646bf74f40f760f4dccae4a4c822a959691b8d5d8f22934656`
