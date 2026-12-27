@@ -126,9 +126,16 @@ static inline void skb_reset_tc(struct sk_buff *skb)
 }
 #endif
 
+/* 4.9.y gained native random/wait and LE array helpers in .320.
+ * Use the Kbuild sublevel, not the capped UAPI version code. */
+#if COMPAT_VERSION == 4 && COMPAT_PATCHLEVEL == 9 && COMPAT_SUBLEVEL >= 320
+#define COMPAT_HAS_4_9_320_HELPERS
+#endif
+
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 11, 0)
 #include <linux/random.h>
 #include <linux/siphash.h>
+#ifndef COMPAT_HAS_4_9_320_HELPERS
 static inline u32 __compat_get_random_u32(void)
 {
 	static siphash_key_t key;
@@ -145,6 +152,7 @@ static inline u32 __compat_get_random_u32(void)
 	return siphash_2u32(counter++, get_random_int(), &key);
 }
 #define get_random_u32 __compat_get_random_u32
+#endif
 #endif
 
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 18, 0) && !defined(ISRHEL7)
@@ -281,6 +289,7 @@ static const struct in6_addr __compat_in6addr_any = IN6ADDR_ANY_INIT;
 #define in6addr_any __compat_in6addr_any
 #endif
 
+#ifndef COMPAT_HAS_4_9_320_HELPERS
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 13, 0) && LINUX_VERSION_CODE >= KERNEL_VERSION(4, 2, 0)
 #include <linux/completion.h>
 #include <linux/random.h>
@@ -387,6 +396,7 @@ static inline int get_random_bytes_wait(void *buf, int nbytes)
 	return 0;
 }
 #endif
+#endif /* !COMPAT_HAS_4_9_320_HELPERS */
 
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 11, 0) && !defined(ISRHEL7)
 #define system_power_efficient_wq system_unbound_wq
@@ -726,7 +736,7 @@ static inline void *skb_put_data(struct sk_buff *skb, const void *data, unsigned
 #endif
 #endif
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0) && !defined(COMPAT_HAS_4_9_320_HELPERS)
 static inline void le32_to_cpu_array(u32 *buf, unsigned int words)
 {
 	while (words--) {

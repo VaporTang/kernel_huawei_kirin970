@@ -921,6 +921,7 @@ extern struct session_secure_info g_cur_session_secure_info;
 
 static int __generate_random_data(uint8_t *data, uint32_t size)
 {
+	size_t filled;
 	uint32_t i;
 
 	if (memset_s((void *)data, size, 0, size)) {
@@ -928,7 +929,10 @@ static int __generate_random_data(uint8_t *data, uint32_t size)
 		return -EFAULT;
 	}
 
-	get_random_bytes_arch((void *)data, size);
+	/* Since 4.9.320 the arch helper only reports bytes it supplied. */
+	filled = get_random_bytes_arch(data, size);
+	if (filled < size)
+		get_random_bytes(data + filled, size - filled);
 
 	for (i = 0; i < size; i++)
 		if (data[i] != 0)

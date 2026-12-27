@@ -1249,3 +1249,22 @@ prerequisites and has unresolved markers in the x86 features header.
 No claim of Intel mitigation, x86 support or hardware validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.318-319.xz) SHA-256 `90f4b34c98571d014d357cd14ebab1101a69f47ad74b160598c95325f0355a9d`
+
+## 4.9.320 · Kirin 970 ARM64
+
+Keep the vendor ACM menu, FDT command line and SLUB canary mask
+while updating the stable random subsystem and its callers. Match the
+u64 waiting helper's pointer type and undefine the generator itself.
+The ARM64 configuration retains the new stable bootloader trust
+default. Bootloader seed delivery has not been tested.
+
+Handle a partial or empty architecture fill in the HiSilicon TEE
+caller. Use the existing kernel API for the remaining bytes.
+Select native waiting and little-endian array helpers for WireGuard
+by the full Kbuild sublevel. The exported version code caps at .255.
+
+Use the existing typed interface exclusions for the two MV31_2
+variants. The ext4 signed return and VMK80xx change already match.
+Compile and check packages for Kirin ARM64. No hardware tests.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.319-320.xz) SHA-256 `19feed8e31e18d16bb852e3e8774c5c5b46d7233541ec577ce8c9bcc05f2ecf3`
