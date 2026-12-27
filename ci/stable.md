@@ -1235,3 +1235,17 @@ ownership and the configuration lock. Build-tested for Kirin ARM64.
 No device, power-loss or Bluetooth runtime validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.317-318.xz) SHA-256 `5b5c2370cd7b29976e574375f107609de1460e8b2666bea9abecb924d3044fc5`
+
+## 4.9.319 · Kirin 970 ARM64
+
+This increment is Intel specific. Port only the generic CPU status
+entry and declaration on ARM when GENERIC_CPU_VULNERABILITIES is
+selected. The Kirin 970 ARM64 configuration leaves it disabled.
+Mark the reference document with this scope.
+
+Leave eight x86 paths and the Intel boot-option document untouched.
+This vendor baseline lacks the corresponding MDS, VMX and SRBDS
+prerequisites and has unresolved markers in the x86 features header.
+No claim of Intel mitigation, x86 support or hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.318-319.xz) SHA-256 `90f4b34c98571d014d357cd14ebab1101a69f47ad74b160598c95325f0355a9d`

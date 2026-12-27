@@ -54,6 +54,11 @@ extern ssize_t cpu_show_spec_store_bypass(struct device *dev,
 					  struct device_attribute *attr, char *buf);
 extern ssize_t cpu_show_l1tf(struct device *dev,
 			     struct device_attribute *attr, char *buf);
+#if defined(CONFIG_ARM) || defined(CONFIG_ARM64)
+extern ssize_t cpu_show_mmio_stale_data(struct device *dev,
+					struct device_attribute *attr,
+					char *buf);
+#endif
 
 extern __printf(4, 5)
 struct device *cpu_device_create(struct device *parent, void *drvdata,
