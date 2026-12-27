@@ -1142,3 +1142,17 @@ with the tree's existing EMSGSIZE return. Preserve the paired packet
 send error paths, ext4 accounting and USB MIDI drain ordering.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.311-312.xz) SHA-256 `69fdf5f3474020646bf74f40f760f4dccae4a4c822a959691b8d5d8f22934656`
+
+## 4.9.313 · Kirin 970 ARM64
+
+Reset both deactivation states at ConfigFS unbind under the existing
+spinlock. Keep the HiSilicon EP0 handling and request cleanup. Map the
+five serial IDs to the existing pointer-based option tables.
+
+Use the local non-ADM retry initialization. Bound both T1 countdowns
+for the newly valid N2 of zero and keep positive T1 semantics. Skip
+the empty CLD payload copy. Restore microcode before saved MSRs while
+retaining the DMI hook. The .311 SoCFPGA and ASoC inverse pairs have
+no remaining delta.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.312-313.xz) SHA-256 `b29d096d4233cb21af4a7d199d4f903dda0f4253b06a2fb41dee9baced0f0a26`
