@@ -1121,3 +1121,16 @@ Keep the device reference local until binding succeeds. Pair explicit LLC bind w
 Carry stable ARM64 capability, timer and BHB changes on the HiSilicon entry ABI. Keep IDs 0..22, HHEE, ENYO, effective CTR, SSBS, TPIDR_EL1, vector alignment, FIQ and the optional PMU path. Populate jump labels only after detection. Keep the two-read counter check and allow partial timer callbacks. Require the branch hardening implementation for BHB. Reconcile the shared PSCI handler with stable to remove an older partial merge. Keep WA2 state changes separate from WA1/WA3, restore the host VBAR on VHE and retain the host callback flag while pinned. Avoid HHEE's PSCI macro collision. Firmware behavior needs hardware validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.309-310.xz) SHA-256 `5fe35faeea9b393031b08fe9457a04d63815206d6b1f002361730928da635f0f`
+
+## 4.9.311 · Kirin 970 ARM64
+
+Retain the vendor init PLT and ENE dispatch grouping. Use three-cell
+SPEAr DMA descriptors, consume kgdboc setup arguments and expand the
+optional PTP dependency for this Kconfig. Append the x86 MSR save group
+to the DMI list and use the pointer already held by DRBD queues.
+
+Keep the original SoCFPGA and ASoC callbacks across the two exact
+change/revert pairs with .313. The OMAP DWC3 file is absent.
+The ARM64 build is experimental and has no hardware qualification.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.310-311.xz) SHA-256 `dbbb473267776a9c994ef56cc9acadd26a3da9c84ed81111f0c5dbf5bf8e6a99`
