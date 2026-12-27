@@ -78,8 +78,6 @@ int check_user_usb_string(const char *name,
 #define MAX_NAME_LEN	40
 #define MAX_USB_STRING_LANGS 2
 
-static const struct usb_descriptor_header *otg_desc[2];
-
 struct gadget_info {
 	struct config_group group;
 	struct config_group functions_group;
@@ -94,6 +92,7 @@ struct gadget_info {
 
 	struct usb_composite_driver composite;
 	struct usb_composite_dev cdev;
+	const struct usb_descriptor_header *otg_desc[2];
 	bool use_os_desc;
 	char b_vendor_code;
 	char qw_sign[OS_STRING_QW_SIGN_LEN];
@@ -1317,7 +1316,11 @@ static void purge_configs_funcs(struct gadget_info *gi)
 		c->superspeed = 0;
 		c->highspeed = 0;
 		c->fullspeed = 0;
+		if (c->descriptors == gi->otg_desc)
+			c->descriptors = NULL;
 	}
+	kfree(gi->otg_desc[0]);
+	gi->otg_desc[0] = NULL;
 }
 
 static int configfs_composite_bind(struct usb_gadget *gadget,
@@ -1331,14 +1334,19 @@ static int configfs_composite_bind(struct usb_gadget *gadget,
 	struct usb_string		*s;
 	unsigned			i;
 	int				ret;
+	unsigned long			flags;
+	bool				was_deactivated = gadget->deactivated;
 
-	/* the gi->lock is hold by the caller */
-	gi->unbind = false;
+	/* Keep setup, disconnect and PM callbacks out until bind commits. */
+	spin_lock_irqsave(&gi->spinlock, flags);
+	gi->unbind = true;
 	cdev->gadget = gadget;
 	set_gadget_data(gadget, cdev);
+	spin_unlock_irqrestore(&gi->spinlock, flags);
+
 	ret = composite_dev_prepare(composite, cdev);
 	if (ret)
-		return ret;
+		goto err_detach;
 	/* and now the gadget bind */
 	ret = -EINVAL;
 
@@ -1397,7 +1405,7 @@ static int configfs_composite_bind(struct usb_gadget *gadget,
 	} else
 		cdev->use_os_string = false;
 
-	if (gadget_is_otg(gadget) && !otg_desc[0]) {
+	if (gadget_is_otg(gadget)) {
 		struct usb_descriptor_header *usb_desc;
 
 		usb_desc = usb_otg_descriptor_alloc(gadget);
@@ -1406,8 +1414,8 @@ static int configfs_composite_bind(struct usb_gadget *gadget,
 			goto err_comp_cleanup;
 		}
 		usb_otg_descriptor_init(gadget, usb_desc);
-		otg_desc[0] = usb_desc;
-		otg_desc[1] = NULL;
+		gi->otg_desc[0] = usb_desc;
+		gi->otg_desc[1] = NULL;
 	}
 
 	/* Go through all configs, attach all functions */
@@ -1418,7 +1426,7 @@ static int configfs_composite_bind(struct usb_gadget *gadget,
 		struct gadget_config_name *cn;
 
 		if (gadget_is_otg(gadget))
-			c->descriptors = otg_desc;
+			c->descriptors = gi->otg_desc;
 
 		cfg = container_of(c, struct config_usb_cfg, c);
 		if (!list_empty(&cfg->string_list)) {
@@ -1433,7 +1441,7 @@ static int configfs_composite_bind(struct usb_gadget *gadget,
 			s = usb_gstrings_attach(&gi->cdev, cfg->gstrings, 1);
 			if (IS_ERR(s)) {
 				ret = PTR_ERR(s);
-				goto err_comp_cleanup;
+				goto err_purge_funcs;
 			}
 			c->iConfiguration = s[0].id;
 		}
@@ -1460,12 +1468,27 @@ static int configfs_composite_bind(struct usb_gadget *gadget,
 	android_setup_complete = cdev->req->complete;
 #endif
 
+	spin_lock_irqsave(&gi->spinlock, flags);
+	gi->unbind = false;
+	spin_unlock_irqrestore(&gi->spinlock, flags);
 	return 0;
 
 err_purge_funcs:
+	/* A later configuration can fail after earlier functions bound. */
 	purge_configs_funcs(gi);
+	usb_ep_autoconfig_reset(gadget);
 err_comp_cleanup:
 	composite_dev_cleanup(cdev);
+	if (gadget->ep0->driver_data == cdev)
+		gadget->ep0->driver_data = NULL;
+err_detach:
+	/* UDC does not call ->unbind() when ->bind() itself fails. */
+	spin_lock_irqsave(&gi->spinlock, flags);
+	cdev->deactivations = 0;
+	gadget->deactivated = was_deactivated;
+	cdev->gadget = NULL;
+	set_gadget_data(gadget, NULL);
+	spin_unlock_irqrestore(&gi->spinlock, flags);
 	return ret;
 }
 
@@ -1570,8 +1593,6 @@ static void configfs_composite_unbind(struct usb_gadget *gadget)
 	gi->unbind = true;
 	spin_unlock_irqrestore(&gi->spinlock, flags);
 
-	kfree(otg_desc[0]);
-	otg_desc[0] = NULL;
 	purge_configs_funcs(gi);
 #ifdef CONFIG_HISI_USB_CONFIGFS
 	/* cdev->req will be used by functions and do not set setup_pending.
