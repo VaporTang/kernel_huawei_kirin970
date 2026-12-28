@@ -1384,3 +1384,19 @@ This is a Kirin 970 test build. No device boot or hardware validation
 is implied.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.326-327.xz) SHA-256 `ee417c789f721ef88f5db8cee700e3eaaf17cf67e5f77ec2f48cfe272c651f10`
+
+## 4.9.328 · Kirin 970 ARM64
+
+Use the existing shared DWC3 shutdown path for removal and late probe
+failure. Suspend and power off the PHYs before exiting them. Keep both
+xHCI status polling and the controller start deadline. Match MV32 RMNET
+with the local interface-zero reservation and keep the older interface
+three masks. Retain the Icom descriptor quirk before generic ACM matches.
+
+The s390 expoline table is absent from this ARM tree. There is no table
+to align. Both driver-core deferred match paths keep their own return
+semantics.
+
+Build and source checks only. No device boot or hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.327-328.xz) SHA-256 `7e534dd34f86293ade77109a1c0f558ca30924f6c64055001bddba125955f570`
