@@ -1411,3 +1411,15 @@ Reset the MSM reader FIFO on open and keep the cc2520 underflow error.
 Build and source checks only. No device boot or hardware validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.328-329.xz) SHA-256 `89d1ecc90d5aa8a0b8c07791be5cd49f68ce5b8ade0959d0f8575211fc6e61ce`
+
+## 4.9.330 · Kirin 970 ARM64
+
+Move gs_usb channel activation before the start message. On failure set
+the channel to STOPPED before taking the existing 4.9.323 cleanup path.
+Retain shared RX ownership and only count successful starts. Propagate
+SLUB ID allocation errors through the vendor sysfs path. Check the scan
+RCU grace period, team address lifetime and both serial DMA exits.
+
+Build and source checks only. No device boot or hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.329-330.xz) SHA-256 `43bd9407fb55284a0d553af107a6dde9c84f27068ae623f51ecb10283723ceb8`
