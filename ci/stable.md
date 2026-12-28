@@ -1468,3 +1468,20 @@ widths, NFS slot teardown, ext4 inline migration and RED accounting.
 Build and source checks only. No device boot or hardware validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.332-333.xz) SHA-256 `c9af8f53f7a03d9f6cef9ae4ead1b8e05cac05bad28d65ee75477d0daee6b92a`
+
+## 4.9.334 · Kirin 970 ARM64
+
+The Snow 9P cancel loop already restores IRQ state before callbacks.
+Do not add a second unlock. Port nonblocking descriptors. Omit the
+Marvell register clock release because this driver has no such clock.
+Handle macvlan partial sources on the still-live port only, including
+a shared port without destroying it.
+
+Use the existing u-blox 90fa name and reserved-interface pointers.
+Add seven serial matches and the Realforce quirk. Keep the AMD register
+in the shared header for PM. Snow has no F10H_DECFG KVM cases to rename.
+Check the fixed-channel filter, UART DMA, USB timer and write contexts.
+
+Build and source checks only. No device boot or hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.333-334.xz) SHA-256 `968ce74483cac1b7b706bd93b8a74bf12f1a2a64e5419773437ba7508a25470e`

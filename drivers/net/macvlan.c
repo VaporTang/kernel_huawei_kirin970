@@ -1387,8 +1387,12 @@ int macvlan_common_newlink(struct net *src_net, struct net_device *dev,
 unregister_netdev:
 	unregister_netdevice(dev);
 destroy_macvlan_port:
-	if (create)
-		macvlan_port_destroy(port->dev);
+	/* macvlan_uninit() may already have removed the port. */
+	if (macvlan_port_get_rtnl(lowerdev) == port) {
+		macvlan_flush_sources(port, vlan);
+		if (create)
+			macvlan_port_destroy(port->dev);
+	}
 	return err;
 }
 EXPORT_SYMBOL_GPL(macvlan_common_newlink);
