@@ -2,6 +2,18 @@
 
 The experimental branch is separate from snow. It targets the Kirin 970 configuration. No device boot or hardware compatibility claim. The stable series is no longer maintained upstream.
 
+## 4.9.337 feature freeze
+
+The 4.9.337 port commit is the reference for hardware regression. Pin the full commit, generated configuration and artifact digest. Keep the shipping device tree, charging policy and clock settings unchanged. No new features, releases or merge to `snow` during this freeze. Track a regression fix separately, document its reproducer and rollback, rerun the affected matrix and identify the replacement build explicitly. A green build alone never lifts this freeze.
+
+Before a device trial, verify the identity and integrity of the original recovery set. Collect a baseline on the running image, use a supervised independent supply, change one variable and verify boot, storage, USB, suspend, thermal management, camera and rollback. External modules require separate checks against the exact build. No hardware result is claimed here.
+
+## 4.9.337 功能冻结
+
+实机回归以本次移植提交、生成配置和产物摘要为准。冻结期间保持机型设备树、充电管理和频率策略不变，暂停新功能、发版及合入 `snow`。如需修复回归，单独记录复现条件、修复提交和回退路径，重跑受影响的测试并重新标定候选。构建通过不会自动解冻。
+
+上机前单独确认授权，核对原机恢复材料，先在当前系统留基线。使用有人看护的独立电源，一次只改一个变量。回归覆盖启动、存储、USB、休眠、温控、相机和回退。树外模块单独复核。当前没有实机结果。
+
 ## 4.9.200 → 4.9.201
 
 - Base 43d289a37. [Upstream incremental patch](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.200-201.xz), SHA-256 `82820c3944f5294682dcf2aeb34ded2241624e5b129730003d6fe1b25addf689`. The full Linux 4.9.200 tarball was used for three-way comparisons.
@@ -1512,3 +1524,27 @@ HID widths and ALSA callbacks.
 Build and source checks only. No device boot or hardware validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.335-336.xz) SHA-256 `0c0bc8b868040dde9bce162a1d85cd88752291dda93b270107e772d1e834bb67`
+
+## 4.9.337 · Kirin 970 ARM64
+
+Retain the existing power supply cleanup and regulator module reference
+balance. Drop the missing phandle reference. Include the older bounded
+SNVS counter helpers and alarm synchronization required by this increment.
+Use a balanced get_sync/put_noidle pair in the optional Tegra GIC probe.
+The 4.9 PM header lacks pm_runtime_resume_and_get. Keep the original
+success and child failure paths intact.
+
+Return -ENODEV on invalid Broadcom revisions, as the 4.9 mapping API
+reports success on zero. Leave the four ISDN free queues identical to
+Linux 4.9.337. GCC 13 repeats 20 sk_buff_head sentinel diagnostics for
+these optional objects on both trees. No board diagnostic is added.
+
+Guard cache work cancellation on early constructor failures. Check HCI
+completion, L2CAP response limits, UVC, ext4, TLB and signed attributes.
+
+Freeze features here pending a separate, supervised hardware campaign.
+Keep snow and the shipping power policy unchanged.
+
+Build and source checks only. No device boot or hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.336-337.xz) SHA-256 `f2e94ea4ada5824695d3277182f0fb8adc2c6fce1e71be7f7c4b43e0c34ae34e`

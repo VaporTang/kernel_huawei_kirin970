@@ -113,8 +113,10 @@ static int gic_probe(struct platform_device *pdev)
 	pm_runtime_enable(dev);
 
 	ret = pm_runtime_get_sync(dev);
-	if (ret < 0)
+	if (ret < 0) {
+		pm_runtime_put_noidle(dev);
 		goto rpm_disable;
+	}
 
 	ret = gic_of_init_child(dev, &gic, irq);
 	if (ret)
