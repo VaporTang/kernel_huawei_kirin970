@@ -1485,3 +1485,18 @@ Check the fixed-channel filter, UART DMA, USB timer and write contexts.
 Build and source checks only. No device boot or hardware validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.333-334.xz) SHA-256 `968ce74483cac1b7b706bd93b8a74bf12f1a2a64e5419773437ba7508a25470e`
+
+## 4.9.335 · Kirin 970 ARM64
+
+Keep Snow's 9P IRQ restore and set both queue states before callbacks.
+Apply bounded sysctl parsing to both vendor integer handlers. Check the
+ARM64 repeated vector setup, socket allocation cleanup, LE PSM limits, frame
+reference handling and the default 16-bit IPv4 table order.
+
+Do not replace the x86 suspend probe with feature-table enumeration.
+Four feature definitions and the TSX controller are absent from this
+inherited x86 tree. Leave its Kconfig and CPU feature inventory alone.
+
+Build and source checks only. No device boot or hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.334-335.xz) SHA-256 `bd58b860dfe0a7d075e09a6f1772411f402e2dd4de5a5684b4a5e758d74b0cf2`
