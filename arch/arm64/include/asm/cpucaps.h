@@ -45,6 +45,8 @@
 #define ARM64_WORKAROUND_1188873		23
 #define ARM64_SPECTRE_BHB			24
 
-#define ARM64_NCAPS				25
+#define ARM64_WORKAROUND_1742098		25
+
+#define ARM64_NCAPS				26
 
 #endif /* __ASM_CPUCAPS_H */

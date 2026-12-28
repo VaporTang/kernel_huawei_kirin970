@@ -268,14 +268,14 @@ EXPORT_SYMBOL_GPL(sdio_unregister_driver);
 static void sdio_release_func(struct device *dev)
 {
 	struct sdio_func *func = dev_to_sdio_func(dev);
+	bool has_cis = !(func->card->quirks & MMC_QUIRK_NONSTD_SDIO);
 
 #ifdef CONFIG_MMC_EMBEDDED_SDIO
-	/*
-	 * If this device is embedded then we never allocated
-	 * cis tables for this func
-	 */
-	if (!func->card->host->embedded_sdio_data.funcs)
+	if (func->card->host->embedded_sdio_data.funcs)
+		has_cis = false;
 #endif
+	/* Only standard, non-embedded functions read a per-function CIS. */
+	if (has_cis)
 		sdio_free_func_cis(func);
 
 	kfree(func->info);

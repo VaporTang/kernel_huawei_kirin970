@@ -1439,3 +1439,17 @@ table. This tree has no qcom_rpm-regulator.c, outside both profiles.
 Build and source checks only. No device boot or hardware validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.330-331.xz) SHA-256 `1541eee6b7301e46c00b40c2224ca596fbc43d7f9e80814c537c05488c68597c`
+
+## 4.9.332 · Kirin 970 ARM64
+
+Append the AArch32 erratum capability at 25, retaining all local ARM64
+assignments including DIC at 22. Apply the upstream compatibility-only
+capability fixup after enumeration. Combine the SDIO nonstandard test
+with Huawei's embedded-function ownership rule.
+
+Check xHCI bandwidth list teardown, temporary kernfs references, HNS
+registration failure, 802.15.4 bind and TCP SACK follow-ups.
+
+Build and source checks only. No device boot or hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.331-332.xz) SHA-256 `d1c971216e4da46d273054b9b6482040067b6c7491655dcff522a72a755cf124`
