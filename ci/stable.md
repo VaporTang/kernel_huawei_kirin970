@@ -1453,3 +1453,18 @@ registration failure, 802.15.4 bind and TCP SACK follow-ups.
 Build and source checks only. No device boot or hardware validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.331-332.xz) SHA-256 `d1c971216e4da46d273054b9b6482040067b6c7491655dcff522a72a755cf124`
+
+## 4.9.333 · Kirin 970 ARM64
+
+Preserve Snow's x86 CPUID masks and apply the ECX change. For the
+optional FEC driver, the 4.9 TSO helpers return an int. Keep mapping
+failure nonzero until the submit loop stops, then report a consumed
+packet at the outer boundary. Descriptor rollback remains a separate
+pre-existing TODO on this non-Kirin path.
+
+Check Bluetooth A2MP references and saved control state, Btrfs generation
+widths, NFS slot teardown, ext4 inline migration and RED accounting.
+
+Build and source checks only. No device boot or hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.332-333.xz) SHA-256 `c9af8f53f7a03d9f6cef9ae4ead1b8e05cac05bad28d65ee75477d0daee6b92a`

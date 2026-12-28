@@ -577,7 +577,7 @@ fec_enet_txq_put_data_tso(struct fec_enet_priv_tx_q *txq, struct sk_buff *skb,
 		dev_kfree_skb_any(skb);
 		if (net_ratelimit())
 			netdev_err(ndev, "Tx DMA memory map failed\n");
-		return NETDEV_TX_BUSY;
+		return -EIO;
 	}
 
 	bdp->cbd_datlen = cpu_to_fec16(size);
@@ -639,7 +639,7 @@ fec_enet_txq_put_hdr_tso(struct fec_enet_priv_tx_q *txq,
 			dev_kfree_skb_any(skb);
 			if (net_ratelimit())
 				netdev_err(ndev, "Tx DMA memory map failed\n");
-			return NETDEV_TX_BUSY;
+			return -EIO;
 		}
 	}
 
@@ -742,7 +742,8 @@ static int fec_enet_txq_submit_tso(struct fec_enet_priv_tx_q *txq,
 
 err_release:
 	/* TODO: Release all used data descriptors for TSO */
-	return ret;
+	/* Both TSO mapping helpers have consumed the skb on error. */
+	return NETDEV_TX_OK;
 }
 
 static netdev_tx_t
