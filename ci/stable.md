@@ -1423,3 +1423,19 @@ RCU grace period, team address lifetime and both serial DMA exits.
 Build and source checks only. No device boot or hardware validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.329-330.xz) SHA-256 `43bd9407fb55284a0d553af107a6dde9c84f27068ae623f51ecb10283723ceb8`
+
+## 4.9.331 · Kirin 970 ARM64
+
+Move the 3b31cc533665 inline-data fix from the upstream 4.9 SEEK_DATA
+hunk to ext4_direct_IO_write after fallback checks and before block
+allocation. Preserve read and seek behavior and Android tracing.
+
+Match TCP teardown in all Huawei MPTCP copies before cloning the master.
+Pair RCU publication with lookup, preserve cwnd validation, check the
+L2CAP reference and timer changes and drain deferred usbnet transfers.
+Integrate only the new xpad IDs and vendor bindings into the shorter
+table. This tree has no qcom_rpm-regulator.c, outside both profiles.
+
+Build and source checks only. No device boot or hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.330-331.xz) SHA-256 `1541eee6b7301e46c00b40c2224ca596fbc43d7f9e80814c537c05488c68597c`

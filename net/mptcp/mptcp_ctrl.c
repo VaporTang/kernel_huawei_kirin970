@@ -1098,8 +1098,7 @@ static int mptcp_alloc_mpcb(struct sock *meta_sk, __u64 remote_key,
 	struct tcp_sock *master_tp, *meta_tp = tcp_sk(meta_sk);
 	u64 idsn;
 
-	dst_release(meta_sk->sk_rx_dst);
-	meta_sk->sk_rx_dst = NULL;
+	dst_release(xchg((__force struct dst_entry **)&meta_sk->sk_rx_dst, NULL));
 	/* This flag is set to announce sock_lock_init to
 	 * reclassify the lock-class of the master socket.
 	 */
