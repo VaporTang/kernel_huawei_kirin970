@@ -1500,3 +1500,15 @@ inherited x86 tree. Leave its Kconfig and CPU feature inventory alone.
 Build and source checks only. No device boot or hardware validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.334-335.xz) SHA-256 `bd58b860dfe0a7d075e09a6f1772411f402e2dd4de5a5684b4a5e758d74b0cf2`
+
+## 4.9.336 · Kirin 970 ARM64
+
+Adapt SDHCI clock restoration to Snow's HS200/HS400 presets and the
+HiSilicon controller reset path. Preserve HC2 voltage selection, power
+sequencing, PHY setup and both delay-measurement hooks. Check Xen netback
+queue ownership, 6LoWPAN route references, NFC bounds, Ethernet accounting,
+HID widths and ALSA callbacks.
+
+Build and source checks only. No device boot or hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.335-336.xz) SHA-256 `0c0bc8b868040dde9bce162a1d85cd88752291dda93b270107e772d1e834bb67`
