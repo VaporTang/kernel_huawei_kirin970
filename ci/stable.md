@@ -1400,3 +1400,14 @@ semantics.
 Build and source checks only. No device boot or hardware validation.
 
 [Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.327-328.xz) SHA-256 `7e534dd34f86293ade77109a1c0f558ca30924f6c64055001bddba125955f570`
+
+## 4.9.329 · Kirin 970 ARM64
+
+Apply the eight upstream file deltas as written. Walk the detached VMA
+chain before freeing page tables, preserve omitted tracefs remount
+options and keep shutdown cancellation ahead of RTNL in the tg3 driver.
+Reset the MSM reader FIFO on open and keep the cc2520 underflow error.
+
+Build and source checks only. No device boot or hardware validation.
+
+[Source](https://cdn.kernel.org/pub/linux/kernel/v4.x/incr/patch-4.9.328-329.xz) SHA-256 `89d1ecc90d5aa8a0b8c07791be5cd49f68ce5b8ade0959d0f8575211fc6e61ce`
